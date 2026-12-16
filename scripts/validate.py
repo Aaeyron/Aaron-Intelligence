@@ -89,6 +89,7 @@ def check_skill(skill_dir):
 def main():
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     seen = set()
+    agents = []
     for p in market["plugins"]:
         pdir = (ROOT / p["source"]).resolve()
         pj = pdir / ".claude-plugin" / "plugin.json"
@@ -105,6 +106,14 @@ def main():
                 errors.append(f"duplicate skill name across plugins: {s.parent.name}")
             seen.add(s.parent.name)
             check_skill(s.parent)
+        for a in sorted((pdir / "agents").glob("*.md")):
+            fm = frontmatter(a.read_text(encoding="utf-8"))
+            rel = a.relative_to(ROOT)
+            if fm is None or not fm.get("description"):
+                errors.append(f"{rel}: agent needs frontmatter with name and description")
+            elif fm.get("name") != a.stem:
+                errors.append(f"{rel}: agent name '{fm.get('name')}' does not match file name")
+            agents.append(a.stem)
 
     up = json.loads((ROOT / "external-skills" / "skills.json").read_text(encoding="utf-8"))
     profiles = up.get("profiles", {})
@@ -137,7 +146,7 @@ def main():
         print("WARN ", w)
     for e in errors:
         print("ERROR", e)
-    print(f"\n{len(seen)} skills checked, {len(errors)} errors, {len(warnings)} warnings")
+    print(f"\n{len(seen)} skills and {len(agents)} agents checked, {len(errors)} errors, {len(warnings)} warnings")
     return 1 if errors else 0
 
 

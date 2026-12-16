@@ -18,6 +18,10 @@ step by step, the way an experienced developer would:
 7. build it in small, tested pieces,
 8. check the finished work before it reaches real users.
 
+It also helps with **research and capstone papers**: deep research on real academic
+papers, a Review of Related Literature (RRL) with citations checked by
+[scite](https://scite.ai), and Chapters 1 to 5 that match the app you actually built.
+
 It works in **Claude Code**, and in any other AI coding assistant that supports the open
 [Agent Skills](https://agentskills.io) format.
 
@@ -39,6 +43,9 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | See the decision record it creates in my project | [DECISIONS.md template](plugins/aaeyron-core/skills/aaeyron-start/assets/DECISIONS.md) |
 | See the AI safety checklist | [checklist.md](plugins/aaeyron-llm/skills/llm-feature-safety/references/checklist.md) |
 | See the design rules: colors, fonts, spacing, shapes, motion | [design-tokens.md](plugins/aaeyron-behavior/skills/ui-ux-design/references/design-tokens.md) |
+| Do deep research or an RRL with checked citations | [Research and capstone papers](#research-and-capstone-papers-with-scite) |
+| Write my capstone or thesis paper | [capstone-paper](plugins/aaeyron-research/skills/capstone-paper/SKILL.md) and the [capstone-researcher agent](plugins/aaeyron-research/agents/capstone-researcher.md) |
+| Connect scite | [rrl-guide.md](plugins/aaeyron-research/skills/literature-review/references/rrl-guide.md#connect-scite) |
 | See the UI/UX and consistency checklist | [review-checklist.md](plugins/aaeyron-behavior/skills/ui-ux-design/references/review-checklist.md) |
 | Use it with Cursor, Codex, Copilot or another assistant that can't load skills | [AGENTS.md](AGENTS.md) |
 | See which external skills are used and their exact versions | [external-skills/skills.json](external-skills/skills.json) |
@@ -53,13 +60,14 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 4. [The AI ladder](#the-ai-ladder-how-much-ai-does-a-feature-need)
 5. [The default tools (stack)](#the-default-tools-stack)
 6. [How it designs: clean and consistent screens](#how-it-designs-clean-and-consistent-screens)
-7. [All my skills](#all-my-skills)
-8. [The external skills it uses](#the-external-skills-it-uses-the-hands)
-9. [How to install](#how-to-install)
-10. [Use only the parts you want](#use-only-the-parts-you-want)
-11. [How to use it](#how-to-use-it)
-12. [Keeping it fast and cheap](#keeping-it-fast-and-cheap-token-budget)
-13. [What's in this repo](#whats-in-this-repo)
+7. [Research and capstone papers (with scite)](#research-and-capstone-papers-with-scite)
+8. [All my skills](#all-my-skills)
+9. [The external skills it uses](#the-external-skills-it-uses-the-hands)
+10. [How to install](#how-to-install)
+11. [Use only the parts you want](#use-only-the-parts-you-want)
+12. [How to use it](#how-to-use-it)
+13. [Keeping it fast and cheap](#keeping-it-fast-and-cheap-token-budget)
+14. [What's in this repo](#whats-in-this-repo)
 
 ---
 
@@ -75,6 +83,10 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | **MVP** | Minimum viable product: the smallest version of your app that is still useful. |
 | **Eval** | A small test for an AI feature: sample questions, the expected answers, and a passing score. |
 | **Gate** | A check the work must pass before moving to the next step. |
+| **Agent (helper agent)** | A ready-made AI helper with one role, like `capstone-researcher`. Your assistant can hand it a whole task. |
+| **RRL** | Review of Related Literature: the chapter that summarizes what earlier books and studies say about your topic. |
+| **scite** | A research tool ([scite.ai](https://scite.ai)) that shows whether later studies **support**, **contrast** or only **mention** a paper ("Smart Citations"), and checks references for retractions and fake or wrong DOIs. |
+| **Capstone** | The final project of a degree: usually an app plus a research paper (Chapters 1 to 5) and a defense. |
 | **UI / UX** | UI (user interface) is how the app looks: screens, buttons, colors. UX (user experience) is how easy and pleasant it is to use. |
 | **Design system** | One set of rules for colors, fonts, spacing, shapes and components, used the same way on every screen. |
 | **Design tokens** | The named values in a design system (like `primary` color or `medium` corner size), used in code instead of raw numbers. |
@@ -298,6 +310,53 @@ and the full checklist is in [review-checklist.md](plugins/aaeyron-behavior/skil
 
 ---
 
+## Research and capstone papers (with scite)
+
+The `aaeyron-research` plugin helps with the writing side of a project, especially a
+capstone or thesis. It is built around **scite**, so every source is real and checked.
+
+**Why scite?** A normal search only finds papers. scite also shows what *later* studies
+say about each paper: whether they **support** it, **contrast** it, or only **mention**
+it. It also catches retracted papers, wrong DOIs and predatory journals. This makes your
+RRL stronger and protects you from citing bad or fake sources.
+
+**`literature-review`: deep research and RRL**
+1. Turns your topic into 2 to 4 research questions and a written search plan.
+2. Searches papers with scite (or Google Scholar, Semantic Scholar, OpenAlex and Crossref
+   if scite isn't connected), and logs how many were found, screened and kept.
+3. Checks each paper with scite: supporting and contrasting citations, retractions.
+4. Fills a **synthesis matrix** (author, method, findings, scite result, theme).
+5. Writes the RRL **by theme**, in the common Philippine format (foreign and local
+   literature and studies, synthesis, theoretical and conceptual framework), in APA 7th
+   edition, and states the **research gap**.
+6. Verifies every reference and the main claims before giving it to you.
+
+**`capstone-paper`: Chapters 1 to 5**
+- Uses your school's template first.
+- Reads your project (`DECISIONS.md`, `SPEC.md`, the code) so the paper describes
+  the app you **really** built.
+- Guides each chapter: the problem, RRL, methodology, results, and conclusions.
+- Uses standard evaluation tools: ISO/IEC 25010 (software quality), the System
+  Usability Scale (SUS), the Technology Acceptance Model (TAM), and `llm-eval` results
+  for AI features. Includes the weighted mean and the usual 5-point interpretation table.
+- Prepares 15 to 25 likely panel questions for your defense, with answers.
+
+**The `capstone-researcher` agent** is a ready-made helper that uses both skills. Ask
+your assistant something like *"use the capstone-researcher agent to make our RRL"*, and
+it does the research, writes the files and checks every citation.
+
+**Honesty rules built in:** it never invents a paper, quote, DOI, survey answer or
+result; it shows studies that disagree too; it describes only what you really built;
+and it reminds you to follow your school's rules on AI use. You still need to read the
+key papers and understand every sentence, because you will defend it.
+
+**Connect scite** (needs a scite paid plan or free trial):
+- Claude (web or desktop): open the connectors directory, find **Scite**, and connect.
+- Claude Code: `claude mcp add --transport http scite https://api.scite.ai/mcp`, then
+  run `/mcp` to sign in.
+
+---
+
 ## All my skills
 
 | Plugin | Skill | What it does, in plain words |
@@ -315,6 +374,9 @@ and the full checklist is in [review-checklist.md](plugins/aaeyron-behavior/skil
 | **aaeyron-behavior** | [`behavior-insights`](plugins/aaeyron-behavior/skills/behavior-insights/SKILL.md) | Describes who will use the app, predicts how they'll really behave, and decides what to measure. |
 | | [`ui-ux-design`](plugins/aaeyron-behavior/skills/ui-ux-design/SKILL.md) | Designs clean, consistent screens for web and mobile (Google Material 3, Apple design rules, WCAG 2.2 accessibility), then checks every screen before launch. |
 | **aaeyron-mobile** | [`flutter-app`](plugins/aaeyron-mobile/skills/flutter-app/SKILL.md) | How to structure, test and release a Flutter mobile app, including AI features inside it. |
+| **aaeyron-research** | [`literature-review`](plugins/aaeyron-research/skills/literature-review/SKILL.md) | Deep research on real academic papers and an RRL with citations checked by scite. |
+| | [`capstone-paper`](plugins/aaeyron-research/skills/capstone-paper/SKILL.md) | Capstone or thesis Chapters 1 to 5 that match the app you built, with methodology, statistics and defense questions. |
+| | agent: [`capstone-researcher`](plugins/aaeyron-research/agents/capstone-researcher.md) | A ready-made research helper for capstone teams that uses both skills above. |
 
 ## The external skills it uses (the hands)
 
@@ -355,6 +417,7 @@ In Claude Code, type:
 /plugin install aaeyron-strategy@aaron-intelligence
 /plugin install aaeyron-behavior@aaron-intelligence
 /plugin install aaeyron-mobile@aaron-intelligence
+/plugin install aaeyron-research@aaron-intelligence
 ```
 
 Using a different AI coding assistant? Run `npx skills add Aaeyron/Aaron-Intelligence`.
@@ -418,6 +481,7 @@ assistant loads it whenever your request matches what the skill is for.
 | Safety and quality tests for an AI feature | the `aaeyron-llm` plugin ([`llm-feature-safety`](plugins/aaeyron-llm/skills/llm-feature-safety/SKILL.md), [`llm-eval`](plugins/aaeyron-llm/skills/llm-eval/SKILL.md)) |
 | Project planning: deadline, budget, running cost | the `aaeyron-strategy` plugin |
 | Clean, consistent UI/UX design and a design check | [`ui-ux-design`](plugins/aaeyron-behavior/skills/ui-ux-design/SKILL.md) (in the `aaeyron-behavior` plugin) |
+| Research, an RRL or a capstone paper | the `aaeyron-research` plugin (plus scite) |
 | User personas and analytics | the `aaeyron-behavior` plugin |
 | Flutter guidance | the `aaeyron-mobile` plugin |
 
@@ -475,6 +539,12 @@ What you'll see:
 5. The building, one tested piece at a time.
 6. A final GO or NO-GO from `ship-check`.
 
+For research or a capstone paper, just ask:
+
+> Make the RRL for our capstone about an AI study planner app for senior high school students.
+
+or use the agent directly: *"Use the capstone-researcher agent to write our Chapter 3."*
+
 ---
 
 ## Keeping it fast and cheap (token budget)
@@ -499,8 +569,9 @@ Aaron Intelligence keeps that low **without ever skipping a check**:
 Aaron-Intelligence/
 ├── .claude-plugin/marketplace.json   Plugin catalog: what /plugin marketplace add reads
 ├── plugins/                          The brain: my own skills
-│   └── aaeyron-<area>/               One installable plugin per area (core, strategy, llm, behavior, mobile)
+│   └── aaeyron-<area>/               One installable plugin per area (core, strategy, llm, behavior, mobile, research)
 │       ├── .claude-plugin/plugin.json    Plugin name, version, description
+│       ├── agents/                       Ready-made helper agents (research plugin)
 │       └── skills/<skill-name>/          One skill
 │           ├── SKILL.md                  The instructions the assistant reads
 │           ├── evals/evals.json          Test requests and the expected behavior

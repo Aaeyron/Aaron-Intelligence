@@ -33,6 +33,11 @@
       "name": "aaeyron-mobile",
       "source": "./plugins/aaeyron-mobile",
       "description": "Aaron Intelligence mobile: Flutter app building, the gap no official pack covers."
+    },
+    {
+      "name": "aaeyron-research",
+      "source": "./plugins/aaeyron-research",
+      "description": "Aaron Intelligence research: deep research and RRL with scite-checked citations, capstone and thesis chapters, and the capstone-researcher agent."
     }
   ]
 }

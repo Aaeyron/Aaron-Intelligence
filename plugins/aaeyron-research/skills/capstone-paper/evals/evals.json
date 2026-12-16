@@ -1,0 +1,29 @@
+{
+  "skill_name": "capstone-paper",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "write chapter 1 of our capstone for the app in this repo",
+      "expected_output": "Asks for the school template first; reads DECISIONS.md, SPEC.md and the code; statement of the problem with a general problem and measurable specific questions; scope and limitations taken from DECISIONS.md including the Later list; cited background facts only via literature-review rules; flags any mismatch between paper and app.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "make the results of our ISO 25010 survey for chapter 4, we have 30 respondents",
+      "expected_output": "Asks for the real survey data and which ISO/IEC 25010 edition the school uses; computes weighted mean and standard deviation per characteristic with the 5-point interpretation table; never invents answers; uses placeholders if data is missing; answers each specific question in order and compares with RRL.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "help us prepare for our capstone final defense next week",
+      "expected_output": "Lists 15 to 25 likely panel questions (scope, method, sample size, limitations, AI accuracy, privacy, cost, future work) with short answers pointing to pages, tables or sources in the paper.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "our methodology says we used Scrum but we just built it straight, what do we write",
+      "expected_output": "Says to describe the method actually used honestly (for example prototyping or iterative development), not claim Scrum; explains each phase as it happened; does not fabricate sprint records.",
+      "files": []
+    }
+  ]
+}

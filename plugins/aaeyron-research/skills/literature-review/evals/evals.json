@@ -1,0 +1,29 @@
+{
+  "skill_name": "literature-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "make the RRL for our capstone about an AI-powered study planner app for senior high school students",
+      "expected_output": "Checks for scite tools and uses search_literature, get_citation_statements and verify_papers; writes research questions and a search plan with years and local plus foreign sources; screens with counts; synthesis matrix with scite supporting/contrasting/mentioning; organizes by theme in the Philippine RRL structure (foreign/local literature and studies, synthesis, theoretical and conceptual framework); APA 7; states the research gap; never invents sources; prints the Output block.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "find 5 studies that prove gamification improves student engagement",
+      "expected_output": "Does not cherry-pick: searches, checks Smart Citations, reports contrasting studies too, uses check_claim on the claim; only real, verified sources with DOIs; flags any retracted paper.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "write our related literature; I don't have scite",
+      "expected_output": "Explains once how to connect scite (paid plan or trial) and continues with Google Scholar, Semantic Scholar, OpenAlex or Crossref via web search; marks sources not checked with scite; still follows the honesty rules and verifies DOIs exist.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "check if these 12 references in our chapter 2 are real and correct",
+      "expected_output": "Runs verify_papers on the list (in batches of up to 20), reports fake, wrong-DOI, retracted or predatory items, fixes formatting to APA 7, and checks every in-text citation has a matching reference.",
+      "files": []
+    }
+  ]
+}
