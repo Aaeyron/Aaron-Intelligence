@@ -13,8 +13,10 @@ step by step, the way an experienced developer would:
 3. pick simple, proven tools,
 4. use only as much AI as the feature truly needs,
 5. stop the project from growing too big or too complicated,
-6. build it in small, tested pieces,
-7. check the finished work before it reaches real users.
+6. design clean, consistent screens using Google's Material 3, Apple's design rules and
+   accessibility standards,
+7. build it in small, tested pieces,
+8. check the finished work before it reaches real users.
 
 It works in **Claude Code**, and in any other AI coding assistant that supports the open
 [Agent Skills](https://agentskills.io) format.
@@ -28,6 +30,7 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | Understand what this is in 2 minutes | [How it works](#how-it-works-the-brain-and-the-hands) |
 | Install everything | [How to install](#how-to-install) |
 | Use only some of the skills in my own workflow | [Use only the parts you want](#use-only-the-parts-you-want) |
+| See how it designs clean, consistent screens | [How it designs](#how-it-designs-clean-and-consistent-screens) |
 | See every skill and what it does | [All my skills](#all-my-skills) |
 | Read the exact instructions a skill gives the AI | the skill's `SKILL.md`, linked in [All my skills](#all-my-skills) |
 | See the full step-by-step workflow | [My workflow, step by step](#my-workflow-step-by-step) |
@@ -35,6 +38,8 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | See the questions asked for a new product | [core-questions.md](plugins/aaeyron-core/skills/aaeyron-start/references/core-questions.md) |
 | See the decision record it creates in my project | [DECISIONS.md template](plugins/aaeyron-core/skills/aaeyron-start/assets/DECISIONS.md) |
 | See the AI safety checklist | [checklist.md](plugins/aaeyron-llm/skills/llm-feature-safety/references/checklist.md) |
+| See the design rules: colors, fonts, spacing, shapes, motion | [design-tokens.md](plugins/aaeyron-behavior/skills/ui-ux-design/references/design-tokens.md) |
+| See the UI/UX and consistency checklist | [review-checklist.md](plugins/aaeyron-behavior/skills/ui-ux-design/references/review-checklist.md) |
 | Use it with Cursor, Codex, Copilot or another assistant that can't load skills | [AGENTS.md](AGENTS.md) |
 | See which external skills are used and their exact versions | [external-skills/skills.json](external-skills/skills.json) |
 | See who wrote the external skills and their licenses | [CREDITS.md](CREDITS.md) |
@@ -47,13 +52,14 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 3. [My workflow, step by step](#my-workflow-step-by-step)
 4. [The AI ladder](#the-ai-ladder-how-much-ai-does-a-feature-need)
 5. [The default tools (stack)](#the-default-tools-stack)
-6. [All my skills](#all-my-skills)
-7. [The external skills it uses](#the-external-skills-it-uses-the-hands)
-8. [How to install](#how-to-install)
-9. [Use only the parts you want](#use-only-the-parts-you-want)
-10. [How to use it](#how-to-use-it)
-11. [Keeping it fast and cheap](#keeping-it-fast-and-cheap-token-budget)
-12. [What's in this repo](#whats-in-this-repo)
+6. [How it designs: clean and consistent screens](#how-it-designs-clean-and-consistent-screens)
+7. [All my skills](#all-my-skills)
+8. [The external skills it uses](#the-external-skills-it-uses-the-hands)
+9. [How to install](#how-to-install)
+10. [Use only the parts you want](#use-only-the-parts-you-want)
+11. [How to use it](#how-to-use-it)
+12. [Keeping it fast and cheap](#keeping-it-fast-and-cheap-token-budget)
+13. [What's in this repo](#whats-in-this-repo)
 
 ---
 
@@ -69,6 +75,9 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | **MVP** | Minimum viable product: the smallest version of your app that is still useful. |
 | **Eval** | A small test for an AI feature: sample questions, the expected answers, and a passing score. |
 | **Gate** | A check the work must pass before moving to the next step. |
+| **UI / UX** | UI (user interface) is how the app looks: screens, buttons, colors. UX (user experience) is how easy and pleasant it is to use. |
+| **Design system** | One set of rules for colors, fonts, spacing, shapes and components, used the same way on every screen. |
+| **Design tokens** | The named values in a design system (like `primary` color or `medium` corner size), used in code instead of raw numbers. |
 | **`DECISIONS.md`** | A file Aaron Intelligence creates in your project. It records what was decided and why, so the assistant remembers it next time. |
 
 ---
@@ -103,7 +112,7 @@ are credited in [CREDITS.md](CREDITS.md).
                  │
   ┌──────────────▼───────────────────────────────────────────┐
   │  BRAIN: check it                                         │
-  │  llm-feature-safety · llm-eval · output-auditor · ship-check │
+  │  ui-ux-design · llm-feature-safety · llm-eval · output-auditor · ship-check │
   └──────────────────────────────────────────────────────────┘
 ```
 
@@ -151,7 +160,8 @@ sensible default, which it tells you.
 
 **One feature** (one new capability in an existing app):
 decide the AI level (if AI is involved) → check it isn't too complicated → short plan →
-**you approve the plan** → build → check the result → launch check (if real users will see it).
+**you approve the plan** → build → design check (if screens changed) → check the result →
+launch check (if real users will see it).
 
 **New product:**
 
@@ -162,13 +172,15 @@ decide the AI level (if AI is involved) → check it isn't too complicated → s
 | 3 | Decide how much AI is needed. | `ai-ladder` |
 | 4 | Remove anything too complicated for now. | `scope-guard` |
 | 5 | Describe the real users and what to measure. | `behavior-insights` |
-| 6 | Write the plan (`SPEC.md`) and a numbered task list. | |
-| 7 | **You approve the plan.** | |
-| 8 | Build it, one task at a time (see Step 4). | external skills |
-| 9 | Make the AI features safe and test their quality. | `llm-feature-safety`, `llm-eval` |
-| 10 | Check the monthly cost and upkeep. | `sustainability-check` |
-| 11 | Compare what was built with what was asked. | `output-auditor` |
-| 12 | Final go / no-go before launch. | `ship-check` |
+| 6 | Create the design system and plan the main screens. | `ui-ux-design` |
+| 7 | Write the plan (`SPEC.md`) and a numbered task list. | |
+| 8 | **You approve the plan.** | |
+| 9 | Build it, one task at a time (see Step 4). | external skills |
+| 10 | Make the AI features safe and test their quality. | `llm-feature-safety`, `llm-eval` |
+| 11 | Check the monthly cost and upkeep. | `sustainability-check` |
+| 12 | Check the design, ease of use and consistency of every screen. | `ui-ux-design` |
+| 13 | Compare what was built with what was asked. | `output-auditor` |
+| 14 | Final go / no-go before launch. | `ship-check` |
 
 Every path that writes code stops once so **you** can approve the plan, except tiny fixes.
 
@@ -178,8 +190,8 @@ For each task in the list:
 
 1. Build one small piece that works end to end (`incremental-implementation`).
 2. Write a test first, then the code that passes it (`test-driven-development`).
-3. Use the right expert skill for the job: screen design (`frontend-design`,
-   `web-design-guidelines`), React and Next.js (`vercel-react-best-practices`), mobile
+3. Use the right expert skill for the job: screens built with the design system
+   (`ui-ux-design`, plus `frontend-design` and `web-design-guidelines` on the web), React and Next.js (`vercel-react-best-practices`), mobile
    (`flutter-app` or `expo-native-ui`), or model training (`trl-training`, only for AI
    level L5 or L6).
 4. If something breaks, find the real cause before changing code (`systematic-debugging`).
@@ -187,11 +199,15 @@ For each task in the list:
 
 ### Step 5: Check before launch
 
+- **`ui-ux-design`** (review) checks every changed screen on a small phone, a tablet and
+  a desktop, in dark mode and with large text. It looks for missing loading, empty and
+  error states, hard-to-use forms, accessibility problems, and anything that doesn't
+  match the rest of the app.
 - **`output-auditor`** compares what was built with what you asked for, and explains it
   in plain words so you can trust it or spot what's missing.
 - **`ship-check`** is the final gate. It **blocks** the launch if tests fail, secret keys
-  are exposed, user data isn't protected, the security review finds a problem, AI
-  features haven't passed their safety and quality checks, or there's no way to undo the
+  are exposed, user data isn't protected, the security review finds a problem, the design
+  check found a blocking problem, AI features haven't passed their safety and quality checks, or there's no way to undo the
   release. Small cosmetic issues are reported but do not block.
 
 ---
@@ -230,12 +246,49 @@ it keeps yours.
 | AI search over your documents | pgvector, inside the same database |
 | AI model | a hosted AI service, called only from the server |
 | Payments | a hosted checkout such as Stripe or PayMongo |
-| Styling | Tailwind with one component library |
+| Styling | Tailwind with one component library, themed with the design system |
+| Design system | Google Material 3 (Apple's rules for iOS-only apps), made by `ui-ux-design` |
 
 **Things it blocks unless there's written proof they're needed:** splitting the app into
 many small services, Kubernetes, a second database, message queues, building your own
 login system, multi-agent AI, training a model before testing simpler options, and extra
 layers of code that serve only one use.
+
+---
+
+## How it designs: clean and consistent screens
+
+The `ui-ux-design` skill combines four well-known standards:
+
+| Standard | What it brings |
+|---|---|
+| **Google Material 3** (with the newer **Material 3 Expressive** style where supported) | the base design system: colors, fonts, spacing, shapes, shadows, motion, layouts and components |
+| **Apple Human Interface Guidelines** | how iPhone apps should behave: safe areas, back swipe, tab bars, text that grows with the user's settings |
+| **WCAG 2.2 (level AA)** | accessibility: readable contrast, keyboard use, big enough tap areas, screen reader labels |
+| **Nielsen's 10 usability rules** | ease of use: clear status, plain words, preventing mistakes, easy undo |
+
+It works in two modes:
+
+**1. Design (before screens are built)**
+- Picks the base: Material 3 for Android, Flutter and the web; Apple's rules for iOS-only apps.
+- Makes the full color palette from **one brand color**, in light and dark mode.
+- Sets up one design system: the Material 3 font sizes, spacing on a 4-point grid,
+  one set of corner shapes, shadows and motion, and a layout for phone, tablet and desktop.
+- Plans each main screen: its one main action, its layout on each screen size, and every
+  state (loading, empty, error, success, offline).
+- Follows rules for a clean look: plenty of space, one accent color, one main button per
+  screen, one icon set, and short, meaningful motion.
+
+**2. Review (before launch)**
+- Opens every changed screen on a small phone, a tablet and a desktop, in dark mode and
+  with large text.
+- Checks ease of use, forms, accessibility and how fast it feels.
+- Checks **consistency** across the whole app: the same colors, sizes, buttons, wording
+  and error messages everywhere, with no one-off values.
+- Serious problems block the launch through `ship-check`.
+
+The exact values are in [design-tokens.md](plugins/aaeyron-behavior/skills/ui-ux-design/references/design-tokens.md),
+and the full checklist is in [review-checklist.md](plugins/aaeyron-behavior/skills/ui-ux-design/references/review-checklist.md).
 
 ---
 
@@ -254,6 +307,7 @@ layers of code that serve only one use.
 | **aaeyron-llm** | [`llm-feature-safety`](plugins/aaeyron-llm/skills/llm-feature-safety/SKILL.md) | A safety checklist for any AI feature: protects against tricky inputs, data leaks and wrong answers. |
 | | [`llm-eval`](plugins/aaeyron-llm/skills/llm-eval/SKILL.md) | Builds a small test set for an AI feature and sets the score it must reach before launch. |
 | **aaeyron-behavior** | [`behavior-insights`](plugins/aaeyron-behavior/skills/behavior-insights/SKILL.md) | Describes who will use the app, predicts how they'll really behave, and decides what to measure. |
+| | [`ui-ux-design`](plugins/aaeyron-behavior/skills/ui-ux-design/SKILL.md) | Designs clean, consistent screens for web and mobile (Google Material 3, Apple design rules, WCAG 2.2 accessibility), then checks every screen before launch. |
 | **aaeyron-mobile** | [`flutter-app`](plugins/aaeyron-mobile/skills/flutter-app/SKILL.md) | How to structure, test and release a Flutter mobile app, including AI features inside it. |
 
 ## The external skills it uses (the hands)
@@ -357,6 +411,7 @@ assistant loads it whenever your request matches what the skill is for.
 | A launch checklist | [`ship-check`](plugins/aaeyron-core/skills/ship-check/SKILL.md) |
 | Safety and quality tests for an AI feature | the `aaeyron-llm` plugin ([`llm-feature-safety`](plugins/aaeyron-llm/skills/llm-feature-safety/SKILL.md), [`llm-eval`](plugins/aaeyron-llm/skills/llm-eval/SKILL.md)) |
 | Project planning: deadline, budget, running cost | the `aaeyron-strategy` plugin |
+| Clean, consistent UI/UX design and a design check | [`ui-ux-design`](plugins/aaeyron-behavior/skills/ui-ux-design/SKILL.md) (in the `aaeyron-behavior` plugin) |
 | User personas and analytics | the `aaeyron-behavior` plugin |
 | Flutter guidance | the `aaeyron-mobile` plugin |
 

@@ -22,12 +22,14 @@ anything that could hurt users or leak data. Small visual issues do not stop it.
    redirects.
 6. **AI features:** the `llm-feature-safety` checklist is complete and the latest prompt
    or model meets the `llm-eval` passing score.
-7. **Undo plan:** you know how to undo this release (go back to the previous deploy, undo
+7. **UI/UX:** for changes users can see, the `ui-ux-design` review is PASS or PASS
+   WITH FIXES, with no blocking item left.
+8. **Undo plan:** you know how to undo this release (go back to the previous deploy, undo
    the database migration, or turn off a feature flag).
 
 ## Checks to report (they do not stop the launch)
 
-- `web-design-guidelines` or accessibility check findings
+- `web-design-guidelines` findings not already covered by the `ui-ux-design` review
 - speed of the main pages (Lighthouse or similar)
 - `sustainability-check` cost estimate reviewed
 - analytics events from `behavior-insights` are being recorded

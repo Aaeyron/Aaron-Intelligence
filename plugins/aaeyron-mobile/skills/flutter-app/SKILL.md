@@ -18,6 +18,7 @@ Simple folders, few packages, and easy to test from the start.
 | Data classes | plain Dart classes with `fromJson`/`toJson`; add freezed only when they get big | — |
 | Saving on the phone | shared_preferences for settings; drift or sqflite for offline data | — |
 | Secret keys | none in the app; call your backend for anything that needs a key | — |
+| Design | a Material 3 theme made with `ui-ux-design` (`ColorScheme.fromSeed`, the M3 type scale); widgets use `Theme.of(context)`, never fixed colors or font sizes | — |
 | Code style checks (lints) | flutter_lints (or very_good_analysis) from day one | — |
 
 Prefer official and widely used packages. Every new package needs a reason in

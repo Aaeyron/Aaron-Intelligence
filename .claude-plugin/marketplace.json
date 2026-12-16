@@ -27,7 +27,7 @@
     {
       "name": "aaeyron-behavior",
       "source": "./plugins/aaeyron-behavior",
-      "description": "Aaron Intelligence behavior: personas, analytics events and how real users will use the product."
+      "description": "Aaron Intelligence behavior and design: personas, analytics events, and clean, consistent UI/UX design and review using Material 3, Apple HIG and WCAG 2.2."
     },
     {
       "name": "aaeyron-mobile",

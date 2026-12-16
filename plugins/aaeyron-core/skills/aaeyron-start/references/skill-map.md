@@ -25,6 +25,7 @@ then use that skill at its step. A tiny request may go straight to the skill it 
 | How much AI | `ai-ladder` | any AI, LLM or ML |
 | Stop over-complicated plans | `scope-guard` | every plan for a feature or product |
 | Users and what to measure | `behavior-insights` | new product, analytics, user reactions |
+| Design system, screens, UX and consistency check | `ui-ux-design` | any screen users see: design before building, review before `output-auditor` |
 | LLM feature safety | `llm-feature-safety` | any LLM feature, before it ships |
 | AI quality | `llm-eval` | any AI feature; before climbing the ladder |
 | Running cost, upkeep | `sustainability-check` | before launch, paid services, AI costs |
@@ -44,8 +45,8 @@ then use that skill at its step. A tiny request may go straight to the skill it 
 | Task is done | `verification-before-completion` | | core |
 | Security of a change | `differential-review` | Claude Code `/security-review`, unless the user asks | core |
 | Launch details | `shipping-and-launch`, under `ship-check` | other launch checklists | core |
-| Screen design | `frontend-design` | other design style skills | web |
-| UI and accessibility audit | `web-design-guidelines` | other usability or accessibility check skills | web |
+| Web look and feel | `frontend-design`, inside the `ui-ux-design` tokens | other design style skills | web |
+| Web code check against UI rules | `web-design-guidelines`, as part of the `ui-ux-design` review | other usability or accessibility check skills | web |
 | React / Next.js | `vercel-react-best-practices` | other React style guides | web |
 | Browser tests | `webapp-testing` | other Playwright or browser skills | web |
 | Expo / React Native UI | `expo-native-ui`, only in an existing Expo app | `flutter-app` (never both) | mobile |
@@ -61,6 +62,9 @@ then use that skill at its step. A tiny request may go straight to the skill it 
   sizes: one task, one feature, one release.
 - `ship-check` decides GO / NO-GO; `shipping-and-launch` adds detail on releasing,
   watching and undoing the release.
+- `ui-ux-design` owns the design system and the UI/UX check on every platform. On the
+  web, `frontend-design` adds the visual style and `web-design-guidelines` checks the
+  code, both inside it. `flutter-app` and `expo-native-ui` build screens with its tokens.
 - `feasibility-check` asks whether it can be built in time; `sustainability-check` asks
   whether it can be paid for and kept running.
 

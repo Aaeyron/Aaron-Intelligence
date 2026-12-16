@@ -21,6 +21,7 @@ For any request to build or change an app, API, AI feature or ML model, start wi
 | llm-feature-safety | plugins/aaeyron-llm/skills/llm-feature-safety/SKILL.md | designing or reviewing an LLM feature |
 | llm-eval | plugins/aaeyron-llm/skills/llm-eval/SKILL.md | measuring AI quality, before shipping AI |
 | behavior-insights | plugins/aaeyron-behavior/skills/behavior-insights/SKILL.md | personas, analytics, user reactions |
+| ui-ux-design | plugins/aaeyron-behavior/skills/ui-ux-design/SKILL.md | designing screens, colors, fonts, design system; reviewing UI/UX and consistency |
 | flutter-app | plugins/aaeyron-mobile/skills/flutter-app/SKILL.md | Flutter apps |
 
 ## Working on this repo itself

@@ -34,9 +34,8 @@ needed external skill is missing, give the user the one install command from the
 
 ## Step 3: Clarify only what changes the decision
 
-A question is worth asking only if a different answer would change the stack, the AI
-level, the data handling, or the scope. Everything else gets a sensible default that you
-state.
+Ask only if a different answer would change the stack, AI level, data handling or scope.
+Everything else gets a sensible default that you state.
 
 - tiny: ask nothing; state your assumption in one line.
 - feature: at most 3 questions.
@@ -55,8 +54,8 @@ once for the user to confirm the plan, except tiny fixes.
 **tiny** → build directly → `verification-before-completion` → done.
 
 **feature** → `ai-ladder` (only if AI is involved) → `scope-guard` → short plan
-(SPEC.md or a 5-line plan) → user confirms → build loop → `output-auditor` → `ship-check`
-if it goes to users.
+(SPEC.md or a 5-line plan) → user confirms → build loop → `ui-ux-design` review (if
+screens changed) → `output-auditor` → `ship-check` if it goes to users.
 
 **new product** →
 1. `feasibility-check`
@@ -64,21 +63,23 @@ if it goes to users.
 3. `ai-ladder` (if any AI)
 4. `scope-guard`
 5. `behavior-insights` (personas and the events to measure)
-6. write SPEC.md and a numbered task list. If the project uses an issue tracker, suggest
-   the user type `/to-spec` and `/to-tickets` to publish them (user-only commands)
-7. user confirms the spec
-8. build loop (below), task by task
-9. `llm-feature-safety` and `llm-eval` (if any AI)
-10. `sustainability-check`
-11. `output-auditor`
-12. `ship-check`
+6. `ui-ux-design` (design system and main screens, if there is a UI)
+7. write SPEC.md and a numbered task list. With an issue tracker, suggest the user
+   type `/to-spec` and `/to-tickets` (user-only commands)
+8. user confirms the spec
+9. build loop (below), task by task
+10. `llm-feature-safety` and `llm-eval` (if any AI)
+11. `sustainability-check`
+12. `ui-ux-design` review, then `output-auditor`
+13. `ship-check`
 
 ## Step 5: The build loop (for each task)
 
 1. `incremental-implementation`: one small vertical slice at a time.
 2. `test-driven-development`: failing test first for logic. For pure UI, a Playwright or
    widget test after, via `webapp-testing` or `flutter-app`.
-3. Domain skills as relevant: `frontend-design` and `web-design-guidelines` for UI,
+3. Domain skills as relevant: `ui-ux-design` tokens for every screen (plus
+   `frontend-design` and `web-design-guidelines` on the web),
    `vercel-react-best-practices` for React/Next, `flutter-app` or `expo-native-ui`
    for mobile, `trl-training` only if `ai-ladder` reached L5 or L6.
 4. On any bug or failing test: `systematic-debugging` before changing code.
@@ -96,8 +97,7 @@ End your routing reply with:
 
 ## Token budget: use less text, but run every check
 
-Save tokens on reading and writing, never by skipping checks (gates). Skipping a required
-skill to save tokens is a bug.
+Save tokens on reading and writing, never by skipping checks (gates).
 
 - Load each skill when its step comes up, not the whole path up front; open `references/`
   only when a skill sends you there. Tiny path: load no other Aaron Intelligence skill.
@@ -114,7 +114,6 @@ skill to save tokens is a bug.
 
 ## Rules
 
-- Prefer the project's existing tools and habits over any default.
 - Never skip `scope-guard` for feature or new-product work.
 - Never let AI features ship without `llm-feature-safety` and `llm-eval`.
 - When two skills give conflicting instructions, `DECISIONS.md` wins, then this skill.
