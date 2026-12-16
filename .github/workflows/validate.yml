@@ -14,6 +14,8 @@ jobs:
           python-version: "3.12"
       - name: Validate skills, plugins and marketplace
         run: python scripts/validate.py
+      - name: Check the one-command setup installs every skill and agent
+        run: python setup.py --project /tmp/setup-check --skip-external
       - name: Self-test the plain-writing checker
         run: python plugins/aaeyron-research/skills/plain-writing/scripts/check_writing.py --self-test
       - name: Check upstream installer resolves every skill

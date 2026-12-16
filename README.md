@@ -33,7 +33,7 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | I want to... | Go to |
 |---|---|
 | Understand what this is in 2 minutes | [How it works](#how-it-works-the-brain-and-the-hands) |
-| Install everything | [How to install](#how-to-install) |
+| Install everything with one command | [The quick way](#the-quick-way-one-command-for-everything): `python setup.py` |
 | Use only some of the skills in my own workflow | [Use only the parts you want](#use-only-the-parts-you-want) |
 | See how it designs clean, consistent screens | [How it designs](#how-it-designs-clean-and-consistent-screens) |
 | See every skill and what it does | [All my skills](#all-my-skills) |
@@ -450,7 +450,45 @@ The full list, with exact versions, is in [`external-skills/skills.json`](extern
 
 ## How to install
 
-### 1. Install the brain (my skills)
+### The quick way: one command for everything
+
+You need [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads).
+
+```
+git clone https://github.com/Aaeyron/Aaron-Intelligence
+cd Aaron-Intelligence
+python setup.py
+```
+
+This installs **all 16 skills, the `capstone-researcher` agent, and the external skills**
+for all your projects. Then restart your AI assistant.
+
+| If you want to... | Run |
+|---|---|
+| Install everything for all projects | `python setup.py` |
+| Install everything for one project only | `python setup.py --project PATH` |
+| Use Copilot, Cursor, Codex or another assistant that reads `AGENTS.md` | `python setup.py --agents-md PATH` |
+| Install only my skills and the agent, not the external skills | `python setup.py --skip-external` |
+| Install only the external skills your project needs | `python setup.py --profile web security` |
+| See what it would do first | `python setup.py --dry-run` |
+| Update to the newest version | `git pull`, then run the same command again |
+| Remove what it installed | `python setup.py --uninstall` (add `--project PATH` if you used it) |
+
+Good to know:
+- It only replaces or removes folders it created itself (each has a `.aaron-intelligence`
+  marker file). If you already have a different skill with the same name, it skips it
+  and tells you.
+- `--agents-md PATH` copies the skills into `PATH/.aaron-intelligence/` and adds an
+  Aaron Intelligence section to `PATH/AGENTS.md`, keeping anything already in that file.
+  Running it again updates that section instead of adding a second one.
+- Use **either** this script **or** the Claude Code plugins below, not both, so the
+  skills are not loaded twice.
+- The scite connection for the research skills is set up separately (see
+  [Connect scite](#research-and-capstone-papers-with-scite)).
+
+### The plugin way (Claude Code only)
+
+#### 1. Install the brain (my skills)
 
 In Claude Code, type:
 
@@ -466,7 +504,7 @@ In Claude Code, type:
 
 Using a different AI coding assistant? Run `npx skills add Aaeyron/Aaron-Intelligence`.
 
-### 2. Install the hands (external skills)
+#### 2. Install the hands (external skills)
 
 You need [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads).
 
@@ -477,7 +515,7 @@ python external-skills/install.py                 # install for all your project
 python external-skills/install.py --project PATH  # install for one project only
 ```
 
-### 3. Restart your AI coding assistant
+#### 3. Restart your AI coding assistant
 
 It loads new skills when it starts.
 
@@ -624,6 +662,7 @@ Aaron-Intelligence/
 ├── external-skills/                  The hands: skills from other trusted authors
 │   ├── skills.json                   Which skills, from which repo, exact version, profile
 │   └── install.py                    Downloads and installs them
+├── setup.py                          One command to install everything (see How to install)
 ├── scripts/validate.py               Checks every skill follows the rules (runs on every push)
 ├── .github/workflows/validate.yml    Runs the checks automatically on GitHub
 ├── AGENTS.md                         Guide for AI assistants that can't load skills on their own
