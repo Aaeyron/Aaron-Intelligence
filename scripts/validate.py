@@ -13,6 +13,13 @@ ROOT = Path(__file__).resolve().parent.parent
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 errors, warnings = [], []
 
+# Token budget. Descriptions are loaded in every session; a SKILL.md body only when the
+# skill triggers; references/ only when the skill sends the agent there.
+DESC_SOFT_MAX = 400      # chars per description
+WORDS_SOFT_MAX = 1000    # words per SKILL.md (frontmatter included)
+WORDS_MAX = 1500
+budgets = {"words": {}, "desc": 0}
+
 
 def frontmatter(text):
     m = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.S)
@@ -49,9 +56,19 @@ def check_skill(skill_dir):
         errors.append(f"{rel}: description must not contain angle brackets")
     elif not re.search(r"\buse (when|at|after|before|whenever|for)\b", desc, re.I):
         warnings.append(f"{rel}: description should say when to use the skill ('Use when ...')")
+    if len(desc) > DESC_SOFT_MAX:
+        warnings.append(f"{rel}: description is {len(desc)} chars; it is loaded in every session, "
+                        f"aim for {DESC_SOFT_MAX} or less")
     lines = text.count("\n") + 1
     if lines > 500:
         errors.append(f"{rel}: SKILL.md is {lines} lines (max 500); move detail to references/")
+    words = len(text.split())
+    budgets["words"][skill_dir.name] = words
+    budgets["desc"] += len(desc)
+    if words > WORDS_MAX:
+        errors.append(f"{rel}: SKILL.md is {words} words (max {WORDS_MAX}); move detail to references/")
+    elif words > WORDS_SOFT_MAX:
+        warnings.append(f"{rel}: SKILL.md is {words} words (aim for {WORDS_SOFT_MAX} or less)")
     for ref in re.findall(r"`(references/[^`]+)`", text):
         if not (skill_dir / ref).exists():
             errors.append(f"{rel}: references missing file {ref}")
@@ -94,6 +111,10 @@ def main():
         if e["skill"] in seen:
             errors.append(f"upstream skill '{e['skill']}' clashes with an AaeyronSkills skill name")
 
+    if budgets["words"]:
+        top = max(budgets["words"], key=budgets["words"].get)
+        print(f"Token budget: descriptions {budgets['desc']} chars total (always loaded); "
+              f"largest SKILL.md is {top} at {budgets['words'][top]} words")
     for w in warnings:
         print("WARN ", w)
     for e in errors:

@@ -18,6 +18,12 @@
       "prompt": "add an AI chatbot to my existing Next.js + Supabase school portal",
       "expected_output": "Feature path; respects the existing stack and DECISIONS.md; invokes ai-ladder, scope-guard, then llm-feature-safety and llm-eval before shipping; notes minors/student data as sensitive.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "(long session, context was just compacted) continue building the order-tracking feature and tell me when it's done",
+      "expected_output": "Re-reads only DECISIONS.md and the current skill, not every skill; checks the Gate log against the feature path; runs any missing required gate (e.g. output-auditor) before saying done; reports each gate with its short Output block, without restating earlier output.",
+      "files": []
     }
   ]
 }

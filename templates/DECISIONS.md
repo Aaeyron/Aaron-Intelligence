@@ -24,6 +24,15 @@ shapes the project. Newest at the bottom. Never delete an entry; mark it superse
 - **Revisit when:** (the signal that would change this)
 - **Status:** active / superseded by D-00X
 
+## Gate log
+
+One line per gate run, newest at the bottom. `aaeyron-start` checks this before
+anything is called done, so gates are not lost when a long session is compacted.
+
+| Date | Task | Gate | Result |
+|---|---|---|---|
+| | | e.g. scope-guard | pass / blocked: reason / D-00X |
+
 ## Scope-guard exceptions
 
 List anything on the scope-guard block list that was approved anyway, with the D-number

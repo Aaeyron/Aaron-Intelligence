@@ -4,7 +4,8 @@ For agents that do not load Agent Skills automatically. Read the matching SKILL.
 acting.
 
 For any request to build or change an app, API, AI feature or ML model, start with
-`plugins/aaeyron-core/skills/aaeyron-start/SKILL.md` and follow its routing.
+`plugins/aaeyron-core/skills/aaeyron-start/SKILL.md` and follow its routing. Read each other skill only when its step comes up, and follow the "Token budget" section of
+`aaeyron-start`.
 
 | Skill | Path | Use when |
 |---|---|---|
@@ -23,7 +24,10 @@ For any request to build or change an app, API, AI feature or ML model, start wi
 
 ## Working on this repo itself
 
-- Keep each SKILL.md under 500 lines; put detail in `references/`.
+- Token budget: SKILL.md under 1000 words (hard max 1500), description under 400 chars,
+  since descriptions load in every session. Put detail used only in some cases in
+  `references/`. The validator enforces this.
+- Save tokens on wording, never on gates: a skill's Output block is required evidence.
 - `name` must match the folder name; descriptions say what the skill does and when to use it.
 - Every skill needs `evals/evals.json` with at least 3 cases.
 - Run `python scripts/validate.py` before committing.

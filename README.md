@@ -90,6 +90,18 @@ Then restart your agent session.
 Just describe what you want. `aaeyron-start` triggers on build requests. You can also call
 it directly: `/aaeyron-core:aaeyron-start build a canteen pre-order app with AI menu suggestions`.
 
+## Token budget
+
+AaeyronSkills saves tokens on reading and writing, never on checks:
+
+- Skills load only when their step comes up, and `references/` only when needed.
+  A tiny fix loads nothing beyond the router.
+- `DECISIONS.md` is the project's memory, so the stack and scope are not re-derived.
+- Each gate answers with a short Output block, which is the proof that it ran.
+- A **Gate log** in `DECISIONS.md` survives context compaction. Before anything is
+  called done, the router checks the log against the chosen path and runs any missing gate.
+- `scripts/validate.py` enforces size budgets for each SKILL.md and description.
+
 ## Develop
 
 ```
