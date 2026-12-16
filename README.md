@@ -39,7 +39,6 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | See which external skills are used and their exact versions | [external-skills/skills.json](external-skills/skills.json) |
 | See who wrote the external skills and their licenses | [CREDITS.md](CREDITS.md) |
 | Understand the folders and files | [What's in this repo](#whats-in-this-repo) |
-| Change or add a skill | [For contributors](#for-contributors) and [AGENTS.md](AGENTS.md) |
 
 ### Contents
 
@@ -55,7 +54,6 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 10. [How to use it](#how-to-use-it)
 11. [Keeping it fast and cheap](#keeping-it-fast-and-cheap-token-budget)
 12. [What's in this repo](#whats-in-this-repo)
-13. [For contributors](#for-contributors)
 
 ---
 
@@ -461,19 +459,6 @@ Names inside `plugins/` follow the official Claude Code plugin and Agent Skills 
 so they can't be renamed freely: each skill's folder name must match its `name:`.
 
 ---
-
-## For contributors
-
-```
-python scripts/validate.py                  # check every skill (also runs on GitHub)
-python external-skills/install.py --pin     # lock external skills to the exact versions you tested
-```
-
-- Each skill has `evals/evals.json` with test requests and the expected behavior. Use
-  the `skill-creator` skill to run them and compare results with and without the skill.
-- `aaeyron-start/references/skill-map.md` lists one skill per job, the overlapping skills
-  to ignore, and when each applies. The checker fails if a skill is missing from it.
-- Rules for editing skills are in [AGENTS.md](AGENTS.md).
 
 ## License
 
