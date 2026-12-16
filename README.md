@@ -85,6 +85,24 @@ Then restart your agent session.
 > Do not also install whole upstream bundles such as the full superpowers plugin. Their
 > own router skill would compete with `aaeyron-start`. Install only the listed skills.
 
+## One skill per job
+
+`aaeyron-start/references/skill-map.md` lists one skill for each job, the overlapping
+skills to ignore, and when each applies. The router opens it only when two skills could
+fit a job, or when another skill triggered first. The validator fails if any skill is
+missing from the map.
+
+Install only what a project needs. `core` is always included:
+
+```
+python upstream/install.py --list-profiles
+python upstream/install.py --profile web security --project .   # web app with sensitive data
+python upstream/install.py --profile mobile ml --project .       # Expo app that fine-tunes a model
+```
+
+Profiles: `web`, `mobile` (Expo), `ml` (AI level L5-L6), `security` (sensitive data or a
+team in production), `authoring` (writing skills). With no `--profile`, everything is installed.
+
 ## Use
 
 Just describe what you want. `aaeyron-start` triggers on build requests. You can also call

@@ -107,9 +107,27 @@ def main():
             check_skill(s.parent)
 
     up = json.loads((ROOT / "upstream" / "upstream.json").read_text(encoding="utf-8"))
+    profiles = up.get("profiles", {})
+    if "core" not in profiles:
+        errors.append("upstream.json: profiles must include 'core'")
     for e in up["skills"]:
         if e["skill"] in seen:
             errors.append(f"upstream skill '{e['skill']}' clashes with an AaeyronSkills skill name")
+        if e.get("profile") not in profiles:
+            errors.append(f"upstream skill '{e['skill']}': profile '{e.get('profile')}' is not in profiles")
+
+    # The skill map is how the router avoids confusion: every skill must be on it.
+    smap = ROOT / "plugins/aaeyron-core/skills/aaeyron-start/references/skill-map.md"
+    if not smap.exists():
+        errors.append("missing aaeyron-start/references/skill-map.md")
+    else:
+        mapped = set(re.findall(r"`/?([a-z0-9-]+)`", smap.read_text(encoding="utf-8")))
+        for name in sorted(seen | {e["skill"] for e in up["skills"]}):
+            if name not in mapped:
+                errors.append(f"skill-map.md does not mention '{name}'")
+        for p in profiles:
+            if p not in smap.read_text(encoding="utf-8"):
+                warnings.append(f"skill-map.md does not mention profile '{p}'")
 
     if budgets["words"]:
         top = max(budgets["words"], key=budgets["words"].get)

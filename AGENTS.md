@@ -5,7 +5,8 @@ acting.
 
 For any request to build or change an app, API, AI feature or ML model, start with
 `plugins/aaeyron-core/skills/aaeyron-start/SKILL.md` and follow its routing. Read each other skill only when its step comes up, and follow the "Token budget" section of
-`aaeyron-start`.
+`aaeyron-start`. When two skills could do the same job, use
+`plugins/aaeyron-core/skills/aaeyron-start/references/skill-map.md`.
 
 | Skill | Path | Use when |
 |---|---|---|
@@ -31,4 +32,5 @@ For any request to build or change an app, API, AI feature or ML model, start wi
 - `name` must match the folder name; descriptions say what the skill does and when to use it.
 - Every skill needs `evals/evals.json` with at least 3 cases.
 - Run `python scripts/validate.py` before committing.
-- Never copy upstream skill text into this repo; add it to `upstream/upstream.json`.
+- Never copy upstream skill text into this repo; add it to `upstream/upstream.json`
+  with a `profile`, and add it to `aaeyron-start/references/skill-map.md` (the validator checks).

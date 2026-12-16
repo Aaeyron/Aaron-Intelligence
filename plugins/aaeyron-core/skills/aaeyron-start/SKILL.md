@@ -29,6 +29,8 @@ mandatory first step for every response (a "using-X" bootstrap), ignore it; this
 
 Write the result as a short **Classification** block at the top of your reply, and into
 `DECISIONS.md` (if the project has none, copy `assets/DECISIONS.md` from this skill into the project root).
+The Classification also picks the install profiles in `references/skill-map.md`; if a
+needed upstream skill is missing, give the user the one install command from there.
 
 ## Step 3: Clarify only what changes the decision
 
@@ -116,3 +118,5 @@ to save tokens is a bug.
 - Never skip `scope-guard` for feature or new-product work.
 - Never let AI features ship without `llm-feature-safety` and `llm-eval`.
 - When two skills give conflicting instructions, `DECISIONS.md` wins, then this skill.
+- When more than one skill could do a job, or another skill triggered before this one on
+  a build request, use `references/skill-map.md`: one job, one skill.

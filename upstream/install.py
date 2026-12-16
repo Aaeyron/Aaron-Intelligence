@@ -4,6 +4,8 @@
 Works on Windows (PowerShell), macOS and Linux. Needs Python 3.8+ and git.
 
   python upstream/install.py                  # install into ~/.claude/skills (all projects)
+  python upstream/install.py --profile web --project .   # core + web skills, this project only
+  python upstream/install.py --list-profiles  # show profiles and when to pick each
   python upstream/install.py --project .      # install into ./.claude/skills (this project only)
   python upstream/install.py --skip-optional  # leave out Expo, extra security and ML skills
   python upstream/install.py --only grill-me frontend-design
@@ -59,6 +61,9 @@ def find_skill(root, name):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--project", metavar="DIR", help="install into DIR/.claude/skills instead of ~/.claude/skills")
+    ap.add_argument("--profile", nargs="+", metavar="NAME",
+                    help="install only core plus these profiles (see --list-profiles)")
+    ap.add_argument("--list-profiles", action="store_true")
     ap.add_argument("--skip-optional", action="store_true")
     ap.add_argument("--only", nargs="+", metavar="SKILL", help="install only these skill names")
     ap.add_argument("--pin", action="store_true", help="save fetched commit SHAs back into upstream.json")
@@ -70,9 +75,24 @@ def main():
         sys.exit("git is not installed or not on PATH.")
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    profiles = manifest.get("profiles", {})
+    if a.list_profiles:
+        for name, when in profiles.items():
+            skills = [e["skill"] for e in manifest["skills"] if e.get("profile") == name]
+            print(f"{name:10} {when}\n{'':10} -> {', '.join(skills)}")
+        return 0
+    wanted = None
+    if a.profile:
+        unknown = [p for p in a.profile if p not in profiles]
+        if unknown:
+            sys.exit(f"Unknown profile(s): {', '.join(unknown)}. Known: {', '.join(profiles)}")
+        wanted = set(a.profile) | {"core"}
     entries = [e for e in manifest["skills"]
                if not (a.skip_optional and e.get("optional"))
+               and (wanted is None or e.get("profile", "core") in wanted)
                and (not a.only or e["skill"] in a.only)]
+    if wanted:
+        print(f"Profiles: {', '.join(sorted(wanted))}")
 
     target = (Path(a.project).resolve() / ".claude" / "skills") if a.project else Path.home() / ".claude" / "skills"
     print(f"Target: {target}")

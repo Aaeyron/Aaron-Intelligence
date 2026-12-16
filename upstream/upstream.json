@@ -1,11 +1,20 @@
 {
-  "_comment": "The 'hands' of AaeyronSkills: one curated upstream skill per job. 'ref' is a branch, tag or commit. Replace 'main' with a commit SHA to pin (python upstream/install.py --pin does it for you). Check each repo's LICENSE before redistributing anything; this repo installs them, it does not copy them. 'user_only': the skill sets disable-model-invocation, so Claude cannot call it; the user types /<skill>.",
+  "_comment": "The 'hands' of AaeyronSkills: one curated upstream skill per job. 'ref' is a branch, tag or commit. Replace 'main' with a commit SHA to pin (python upstream/install.py --pin does it for you). Check each repo's LICENSE before redistributing anything; this repo installs them, it does not copy them. 'user_only': the skill sets disable-model-invocation, so Claude cannot call it; the user types /<skill>. 'profile': which install profile brings the skill; core is always included.",
+  "profiles": {
+    "core": "always: clarify, slices, TDD, debugging, verification, security diff review, launch",
+    "web": "Classification product is web or both",
+    "mobile": "product is mobile or both and the app uses Expo (Flutter needs no upstream skill)",
+    "ml": "ai-ladder reached L5 or L6",
+    "security": "data is sensitive, or scale is production with a team",
+    "authoring": "working on skills themselves"
+  },
   "skills": [
     {
       "slot": "clarify-prompt",
       "skill": "grill-me",
       "repo": "mattpocock/skills",
       "ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "profile": "core",
       "user_only": true
     },
     {
@@ -13,6 +22,7 @@
       "skill": "to-spec",
       "repo": "mattpocock/skills",
       "ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "profile": "core",
       "user_only": true
     },
     {
@@ -20,74 +30,86 @@
       "skill": "to-tickets",
       "repo": "mattpocock/skills",
       "ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "profile": "core",
       "user_only": true
     },
     {
       "slot": "small-increments",
       "skill": "incremental-implementation",
       "repo": "addyosmani/agent-skills",
-      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "profile": "core"
     },
     {
       "slot": "tdd",
       "skill": "test-driven-development",
       "repo": "obra/superpowers",
-      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195"
+      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "profile": "core"
     },
     {
       "slot": "debugging",
       "skill": "systematic-debugging",
       "repo": "obra/superpowers",
-      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195"
+      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "profile": "core"
     },
     {
       "slot": "done-means-done",
       "skill": "verification-before-completion",
       "repo": "obra/superpowers",
-      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195"
+      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "profile": "core"
     },
     {
       "slot": "ui-direction",
       "skill": "frontend-design",
       "repo": "anthropics/skills",
-      "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "profile": "web"
     },
     {
       "slot": "ui-audit",
       "skill": "web-design-guidelines",
       "repo": "vercel-labs/agent-skills",
-      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "profile": "web"
     },
     {
       "slot": "react-next",
       "skill": "vercel-react-best-practices",
       "repo": "vercel-labs/agent-skills",
-      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "profile": "web"
     },
     {
       "slot": "e2e-testing",
       "skill": "webapp-testing",
       "repo": "anthropics/skills",
-      "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "profile": "web"
     },
     {
       "slot": "mobile-expo",
       "skill": "expo-native-ui",
       "repo": "expo/skills",
       "ref": "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f",
+      "profile": "mobile",
       "optional": true
     },
     {
       "slot": "security-review",
       "skill": "differential-review",
       "repo": "trailofbits/skills",
-      "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+      "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "profile": "core"
     },
     {
       "slot": "security-context",
       "skill": "audit-context-building",
       "repo": "trailofbits/skills",
       "ref": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "profile": "security",
       "optional": true
     },
     {
@@ -95,19 +117,22 @@
       "skill": "trl-training",
       "repo": "huggingface/skills",
       "ref": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7",
+      "profile": "ml",
       "optional": true
     },
     {
       "slot": "launch",
       "skill": "shipping-and-launch",
       "repo": "addyosmani/agent-skills",
-      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "profile": "core"
     },
     {
       "slot": "skill-authoring",
       "skill": "skill-creator",
       "repo": "anthropics/skills",
-      "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "profile": "authoring"
     }
   ]
 }
