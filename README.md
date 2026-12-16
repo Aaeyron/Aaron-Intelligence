@@ -1,4 +1,4 @@
-# Aaron Intelligence
+# Aaron Intelligence (AI)
 
 **Aaeyron's Skills: turn a one-line idea into a web, mobile or AI app that is ready to launch.**
 
@@ -18,6 +18,44 @@ step by step, the way an experienced developer would:
 
 It works in **Claude Code**, and in any other AI coding assistant that supports the open
 [Agent Skills](https://agentskills.io) format.
+
+---
+
+## Start here: find what you need
+
+| I want to... | Go to |
+|---|---|
+| Understand what this is in 2 minutes | [How it works](#how-it-works-the-brain-and-the-hands) |
+| Install everything | [How to install](#how-to-install) |
+| Use only some of the skills in my own workflow | [Use only the parts you want](#use-only-the-parts-you-want) |
+| See every skill and what it does | [All my skills](#all-my-skills) |
+| Read the exact instructions a skill gives the AI | the skill's `SKILL.md`, linked in [All my skills](#all-my-skills) |
+| See the full step-by-step workflow | [My workflow, step by step](#my-workflow-step-by-step) |
+| Know which skill handles which job | [skill-map.md](plugins/aaeyron-core/skills/aaeyron-start/references/skill-map.md) |
+| See the questions asked for a new product | [core-questions.md](plugins/aaeyron-core/skills/aaeyron-start/references/core-questions.md) |
+| See the decision record it creates in my project | [DECISIONS.md template](plugins/aaeyron-core/skills/aaeyron-start/assets/DECISIONS.md) |
+| See the AI safety checklist | [checklist.md](plugins/aaeyron-llm/skills/llm-feature-safety/references/checklist.md) |
+| Use it with Cursor, Codex, Copilot or another assistant that can't load skills | [AGENTS.md](AGENTS.md) |
+| See which external skills are used and their exact versions | [external-skills/skills.json](external-skills/skills.json) |
+| See who wrote the external skills and their licenses | [CREDITS.md](CREDITS.md) |
+| Understand the folders and files | [What's in this repo](#whats-in-this-repo) |
+| Change or add a skill | [For contributors](#for-contributors) and [AGENTS.md](AGENTS.md) |
+
+### Contents
+
+1. [First, a few basic terms](#first-a-few-basic-terms)
+2. [How it works: the brain and the hands](#how-it-works-the-brain-and-the-hands)
+3. [My workflow, step by step](#my-workflow-step-by-step)
+4. [The AI ladder](#the-ai-ladder-how-much-ai-does-a-feature-need)
+5. [The default tools (stack)](#the-default-tools-stack)
+6. [All my skills](#all-my-skills)
+7. [The external skills it uses](#the-external-skills-it-uses-the-hands)
+8. [How to install](#how-to-install)
+9. [Use only the parts you want](#use-only-the-parts-you-want)
+10. [How to use it](#how-to-use-it)
+11. [Keeping it fast and cheap](#keeping-it-fast-and-cheap-token-budget)
+12. [What's in this repo](#whats-in-this-repo)
+13. [For contributors](#for-contributors)
 
 ---
 
@@ -207,18 +245,18 @@ layers of code that serve only one use.
 
 | Plugin | Skill | What it does, in plain words |
 |---|---|---|
-| **aaeyron-core** (install this first) | `aaeyron-start` | The starting point. Reads your request, sorts it, and decides which steps and skills to use. |
-| | `stack-decider` | Picks the simplest, safest tools for your app and writes down why. |
-| | `ai-ladder` | Decides how much AI a feature really needs, from none (L0) to a custom model (L6). |
-| | `scope-guard` | Stops the project from becoming more complicated than it needs to be. |
-| | `output-auditor` | Checks that what the AI built matches what you asked for, and explains it simply. |
-| | `ship-check` | The final checklist before launch. Says GO or NO-GO. |
-| **aaeyron-strategy** | `feasibility-check` | Can this be built by these people, by this date, for this budget? Cuts it down to an MVP. |
-| | `sustainability-check` | Estimates the monthly running cost and upkeep, and suggests cheaper and greener options. |
-| **aaeyron-llm** | `llm-feature-safety` | A safety checklist for any AI feature: protects against tricky inputs, data leaks and wrong answers. |
-| | `llm-eval` | Builds a small test set for an AI feature and sets the score it must reach before launch. |
-| **aaeyron-behavior** | `behavior-insights` | Describes who will use the app, predicts how they'll really behave, and decides what to measure. |
-| **aaeyron-mobile** | `flutter-app` | How to structure, test and release a Flutter mobile app, including AI features inside it. |
+| **aaeyron-core** (install this first) | [`aaeyron-start`](plugins/aaeyron-core/skills/aaeyron-start/SKILL.md) | The starting point. Reads your request, sorts it, and decides which steps and skills to use. |
+| | [`stack-decider`](plugins/aaeyron-core/skills/stack-decider/SKILL.md) | Picks the simplest, safest tools for your app and writes down why. |
+| | [`ai-ladder`](plugins/aaeyron-core/skills/ai-ladder/SKILL.md) | Decides how much AI a feature really needs, from none (L0) to a custom model (L6). |
+| | [`scope-guard`](plugins/aaeyron-core/skills/scope-guard/SKILL.md) | Stops the project from becoming more complicated than it needs to be. |
+| | [`output-auditor`](plugins/aaeyron-core/skills/output-auditor/SKILL.md) | Checks that what the AI built matches what you asked for, and explains it simply. |
+| | [`ship-check`](plugins/aaeyron-core/skills/ship-check/SKILL.md) | The final checklist before launch. Says GO or NO-GO. |
+| **aaeyron-strategy** | [`feasibility-check`](plugins/aaeyron-strategy/skills/feasibility-check/SKILL.md) | Can this be built by these people, by this date, for this budget? Cuts it down to an MVP. |
+| | [`sustainability-check`](plugins/aaeyron-strategy/skills/sustainability-check/SKILL.md) | Estimates the monthly running cost and upkeep, and suggests cheaper and greener options. |
+| **aaeyron-llm** | [`llm-feature-safety`](plugins/aaeyron-llm/skills/llm-feature-safety/SKILL.md) | A safety checklist for any AI feature: protects against tricky inputs, data leaks and wrong answers. |
+| | [`llm-eval`](plugins/aaeyron-llm/skills/llm-eval/SKILL.md) | Builds a small test set for an AI feature and sets the score it must reach before launch. |
+| **aaeyron-behavior** | [`behavior-insights`](plugins/aaeyron-behavior/skills/behavior-insights/SKILL.md) | Describes who will use the app, predicts how they'll really behave, and decides what to measure. |
+| **aaeyron-mobile** | [`flutter-app`](plugins/aaeyron-mobile/skills/flutter-app/SKILL.md) | How to structure, test and release a Flutter mobile app, including AI features inside it. |
 
 ## The external skills it uses (the hands)
 
@@ -303,6 +341,55 @@ python external-skills/install.py --skip-optional                        # skip 
 ```
 
 With no `--profile`, everything is installed.
+
+---
+
+## Use only the parts you want
+
+You don't have to adopt the whole workflow. Each skill also works on its own: the
+assistant loads it whenever your request matches what the skill is for.
+
+**Pick by need:**
+
+| If you only want... | Take this |
+|---|---|
+| The full guided workflow | `aaeyron-core` plus the external skills ([How to install](#how-to-install)) |
+| A check that stops over-complicated designs | [`scope-guard`](plugins/aaeyron-core/skills/scope-guard/SKILL.md) |
+| Help deciding how much AI to use | [`ai-ladder`](plugins/aaeyron-core/skills/ai-ladder/SKILL.md) |
+| A launch checklist | [`ship-check`](plugins/aaeyron-core/skills/ship-check/SKILL.md) |
+| Safety and quality tests for an AI feature | the `aaeyron-llm` plugin ([`llm-feature-safety`](plugins/aaeyron-llm/skills/llm-feature-safety/SKILL.md), [`llm-eval`](plugins/aaeyron-llm/skills/llm-eval/SKILL.md)) |
+| Project planning: deadline, budget, running cost | the `aaeyron-strategy` plugin |
+| User personas and analytics | the `aaeyron-behavior` plugin |
+| Flutter guidance | the `aaeyron-mobile` plugin |
+
+**Three ways to add them:**
+
+1. **One plugin (Claude Code):** run `/plugin marketplace add Aaeyron/Aaron-Intelligence`,
+   then only the `/plugin install ...` lines you want.
+2. **One skill (any assistant that supports skills):** copy that skill's whole folder,
+   for example `plugins/aaeyron-core/skills/scope-guard/`, into
+   - `.claude/skills/` inside your project (this project only), or
+   - `~/.claude/skills/` in your home folder (all your projects).
+
+   Copy the whole folder, not just `SKILL.md`. Some skills keep extra files in
+   `references/` or `assets/`.
+3. **Assistants that can't load skills** (for example Cursor, Codex or GitHub Copilot):
+   copy [AGENTS.md](AGENTS.md) and the `plugins/` folder into your project's main folder.
+   `AGENTS.md` tells the assistant which `SKILL.md` to read for each kind of job.
+
+**Only some external skills:** `python external-skills/install.py --only grill-me systematic-debugging`
+
+**Good to know:**
+
+- Without `aaeyron-start`, nothing runs the steps in order for you. Each skill still runs
+  when your request matches it, or you can ask for it by name ("run scope-guard on this plan").
+- If `aaeyron-start` needs an external skill you haven't installed, it follows a short
+  built-in version of that step and tells you the one command that installs the full skill.
+- If you already use another "starting point" skill (one that says it must run first on
+  every request), keep only one. Two of them will fight over every request.
+- Several skills read and write `DECISIONS.md` in your project. You can start one by
+  copying the [template](plugins/aaeyron-core/skills/aaeyron-start/assets/DECISIONS.md),
+  or let `aaeyron-start` create it.
 
 ---
 
