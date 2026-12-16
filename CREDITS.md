@@ -1,6 +1,6 @@
 # Credits
 
-AaeyronSkills decides; these projects do much of the doing. They are installed from their
+Aaron Intelligence AI decides; these projects do much of the doing. They are installed from their
 own repositories by `upstream/install.py`, not copied here, and each keeps its own license.
 Check each repository's LICENSE file before redistributing any of their content.
 
@@ -15,7 +15,7 @@ Check each repository's LICENSE file before redistributing any of their content.
 | differential-review, audit-context-building | [trailofbits/skills](https://github.com/trailofbits/skills) | Trail of Bits |
 | trl-training | [huggingface/skills](https://github.com/huggingface/skills) | Hugging Face |
 
-Ideas that shaped the AaeyronSkills skills themselves: the Agent Skills specification
+Ideas that shaped the Aaron Intelligence AI skills themselves: the Agent Skills specification
 ([agentskills.io](https://agentskills.io)), superpowers' "process before implementation" and
 verification discipline, Matt Pocock's grilling approach, and Addy Osmani's
-define-plan-build-verify-ship lifecycle. The AaeyronSkills text is original.
+define-plan-build-verify-ship lifecycle. The Aaron Intelligence AI text is original.

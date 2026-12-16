@@ -1,14 +1,14 @@
 {
   "name": "aaeyron-core",
   "version": "0.1.0",
-  "description": "AaeyronSkills - Router, stack decider, AI ladder, scope guard, output auditor and ship check.",
+  "description": "Aaron Intelligence AI - Router, stack decider, AI ladder, scope guard, output auditor and ship check.",
   "author": {
     "name": "Aaron Seth Nagtalon (Aaeyron)",
     "url": "https://github.com/Aaeyron"
   },
   "license": "MIT",
   "keywords": [
-    "aaeyron-skills",
+    "aaron-intelligence-ai",
     "skills"
   ]
 }

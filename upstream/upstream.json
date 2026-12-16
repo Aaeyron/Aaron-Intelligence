@@ -1,5 +1,5 @@
 {
-  "_comment": "The 'hands' of AaeyronSkills: one curated upstream skill per job. 'ref' is a branch, tag or commit. Replace 'main' with a commit SHA to pin (python upstream/install.py --pin does it for you). Check each repo's LICENSE before redistributing anything; this repo installs them, it does not copy them. 'user_only': the skill sets disable-model-invocation, so Claude cannot call it; the user types /<skill>. 'profile': which install profile brings the skill; core is always included.",
+  "_comment": "The 'hands' of Aaron Intelligence AI: one curated upstream skill per job. 'ref' is a branch, tag or commit. Replace 'main' with a commit SHA to pin (python upstream/install.py --pin does it for you). Check each repo's LICENSE before redistributing anything; this repo installs them, it does not copy them. 'user_only': the skill sets disable-model-invocation, so Claude cannot call it; the user types /<skill>. 'profile': which install profile brings the skill; core is always included.",
   "profiles": {
     "core": "always: clarify, slices, TDD, debugging, verification, security diff review, launch",
     "web": "Classification product is web or both",

@@ -1,4 +1,4 @@
-# AGENTS.md: AaeyronSkills fallback
+# AGENTS.md: Aaron Intelligence AI fallback
 
 For agents that do not load Agent Skills automatically. Read the matching SKILL.md before
 acting.

@@ -1,14 +1,14 @@
 {
   "name": "aaeyron-behavior",
   "version": "0.1.0",
-  "description": "AaeyronSkills - Personas, analytics events and user-behavior insight.",
+  "description": "Aaron Intelligence AI - Personas, analytics events and user-behavior insight.",
   "author": {
     "name": "Aaron Seth Nagtalon (Aaeyron)",
     "url": "https://github.com/Aaeyron"
   },
   "license": "MIT",
   "keywords": [
-    "aaeyron-skills",
+    "aaron-intelligence-ai",
     "skills"
   ]
 }

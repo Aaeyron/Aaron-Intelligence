@@ -1,6 +1,6 @@
-# AaeyronSkills
+# Aaron Intelligence AI
 
-**The decision brain for building with AI agents.** Give it a basic prompt ("build a booking
+**Aaeyron's Skills: the decision brain for building with AI agents.** Give it a basic prompt ("build a booking
 app", "add an AI chatbot to my portal") and it takes the work end to end: it understands the
 request, picks the safest stack, decides how much AI is really needed, blocks
 over-engineering, routes to the best existing skills to build it, and checks the result
@@ -61,20 +61,20 @@ and credited in [CREDITS.md](CREDITS.md).
 
 **1. The brain (this repo), in Claude Code:**
 ```
-/plugin marketplace add Aaeyron/AaeyronSkills
-/plugin install aaeyron-core@aaeyron-skills
-/plugin install aaeyron-llm@aaeyron-skills
-/plugin install aaeyron-strategy@aaeyron-skills
-/plugin install aaeyron-behavior@aaeyron-skills
-/plugin install aaeyron-mobile@aaeyron-skills
+/plugin marketplace add Aaeyron/Aaron-Intelligence-AI
+/plugin install aaeyron-core@aaron-intelligence-ai
+/plugin install aaeyron-llm@aaron-intelligence-ai
+/plugin install aaeyron-strategy@aaron-intelligence-ai
+/plugin install aaeyron-behavior@aaron-intelligence-ai
+/plugin install aaeyron-mobile@aaron-intelligence-ai
 ```
 
-Other agents: `npx skills add Aaeyron/AaeyronSkills`
+Other agents: `npx skills add Aaeyron/Aaron-Intelligence-AI`
 
 **2. The hands (curated upstream skills):**
 ```
-git clone https://github.com/Aaeyron/AaeyronSkills
-cd AaeyronSkills
+git clone https://github.com/Aaeyron/Aaron-Intelligence-AI
+cd Aaron-Intelligence-AI
 python upstream/install.py                 # all projects (~/.claude/skills)
 python upstream/install.py --project PATH  # one project only
 python upstream/install.py --skip-optional # leave out Expo, extra security, ML training
@@ -110,7 +110,7 @@ it directly: `/aaeyron-core:aaeyron-start build a canteen pre-order app with AI 
 
 ## Token budget
 
-AaeyronSkills saves tokens on reading and writing, never on checks:
+Aaron Intelligence AI saves tokens on reading and writing, never on checks:
 
 - Skills load only when their step comes up, and `references/` only when needed.
   A tiny fix loads nothing beyond the router.
