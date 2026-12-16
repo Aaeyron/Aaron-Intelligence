@@ -1,91 +1,257 @@
 # Aaron Intelligence
 
-**Aaeyron's Skills: take a one-line idea to a ship-ready web, mobile or AI app.** Give it a basic prompt ("build a booking
-app", "add an AI chatbot to my portal") and it takes the work end to end: it understands the
-request, picks the safest stack, decides how much AI is really needed, blocks
-over-engineering, routes to the best existing skills to build it, and checks the result
-before it ships.
+**Aaeyron's Skills: turn a one-line idea into a web, mobile or AI app that is ready to launch.**
 
-By [Aaron Seth Nagtalon (Aaeyron)](https://github.com/Aaeyron). Works in Claude Code, and in
-any agent that supports the open [Agent Skills](https://agentskills.io) format.
+By [Aaron Seth Nagtalon (Aaeyron)](https://github.com/Aaeyron).
 
-## How it works: Brain + Hands
+You type a short request like *"build a booking app"* or *"add an AI chatbot to my school
+portal"*. Aaron Intelligence then guides your AI coding assistant through the whole job,
+step by step, the way an experienced developer would:
+
+1. understand what you really want,
+2. check if it can be built in your time and budget,
+3. pick simple, proven tools,
+4. use only as much AI as the feature truly needs,
+5. stop the project from growing too big or too complicated,
+6. build it in small, tested pieces,
+7. check the finished work before it reaches real users.
+
+It works in **Claude Code**, and in any other AI coding assistant that supports the open
+[Agent Skills](https://agentskills.io) format.
+
+---
+
+## First, a few basic terms
+
+| Term | What it means here |
+|---|---|
+| **AI coding assistant** (or "agent") | A program like Claude Code that reads your project and writes code for you when you ask. |
+| **Skill** | A written set of instructions the assistant follows for one kind of job, like "choose the tech stack" or "check before launch". It is a file called `SKILL.md`. The assistant loads it on its own when the job comes up. |
+| **Plugin** | A group of related skills that you install together. |
+| **Stack** | The set of tools an app is built with: the language, framework, database and hosting. |
+| **LLM** | A large language model, the kind of AI behind chatbots like Claude or ChatGPT. |
+| **MVP** | Minimum viable product: the smallest version of your app that is still useful. |
+| **Eval** | A small test for an AI feature: sample questions, the expected answers, and a passing score. |
+| **Gate** | A check the work must pass before moving to the next step. |
+| **`DECISIONS.md`** | A file Aaron Intelligence creates in your project. It records what was decided and why, so the assistant remembers it next time. |
+
+---
+
+## How it works: the brain and the hands
+
+Aaron Intelligence is split into two parts.
+
+**The brain** is my own set of skills, in this repo. It does the thinking: it decides
+*what* to build, *which* tools to use, *how much* AI to use, and *whether* the result is
+good enough to launch.
+
+**The hands** are well-known skills written by other trusted developers (Anthropic,
+Vercel, Trail of Bits, Hugging Face and others). They do the hands-on building: writing
+tests, fixing bugs, designing screens. The brain sends each job to the one best skill
+for it. These skills are downloaded from their original authors, not copied here, and
+are credited in [CREDITS.md](CREDITS.md).
 
 ```
-            your prompt
+            your request
                  │
   ┌──────────────▼───────────────────────────────────────────┐
-  │  BRAIN (this repo)                                       │
+  │  BRAIN: plan it                                          │
   │  aaeyron-start → stack-decider → ai-ladder → scope-guard │
   │  writes DECISIONS.md in your project                     │
   └──────────────┬───────────────────────────────────────────┘
-                 │ routes each job to one best-in-class skill
+                 │ sends each job to the one best skill
   ┌──────────────▼───────────────────────────────────────────┐
-  │  HANDS (installed from upstream, pinned, credited)       │
-  │  spec · TDD · debugging · UI · React · e2e · security    │
+  │  HANDS: build it                                         │
+  │  small steps · tests first · debugging · UI · security   │
   └──────────────┬───────────────────────────────────────────┘
                  │
   ┌──────────────▼───────────────────────────────────────────┐
-  │  BRAIN AGAIN                                             │
+  │  BRAIN: check it                                         │
   │  llm-feature-safety · llm-eval · output-auditor · ship-check │
   └──────────────────────────────────────────────────────────┘
 ```
 
-**Three rules run through everything:**
-1. **Lowest AI rung that works.** No AI → one LLM call → RAG → tools → agent → fine-tune → train.
-   You climb only when an eval proves the lower rung fails.
-2. **Monolith first, one database, boring stack.** Anything bigger needs written evidence.
-3. **Every decision is recorded** in `DECISIONS.md` with the simpler option rejected and when to revisit.
+### The three rules behind everything
 
-## Skills
+1. **Use the least AI that works.** Plain code first. More AI only when a test proves the
+   simpler way is not good enough. (See "The AI ladder" below.)
+2. **Keep it simple.** One app, one database, popular tools. Anything bigger needs a
+   written reason backed by evidence.
+3. **Write every decision down.** Each choice goes into `DECISIONS.md`, together with the
+   simpler option that was turned down and when to look at it again.
 
-| Plugin | Skill | What it does |
+---
+
+## My workflow, step by step
+
+Every request starts with the **`aaeyron-start`** skill. It reads your project, sorts the
+request, and picks how much process the job needs. A one-line fix shouldn't go through
+the same steps as a whole new app.
+
+### Step 1: Sort the request
+
+It looks at five things and writes them down:
+
+| Question | Possible answers |
+|---|---|
+| What kind of product? | web, mobile, both, or an API only |
+| How much AI? | level L0 (none) to L6 (train your own model) |
+| What kind of data? | public, personal (names, emails, location), or sensitive (health, money, minors, IDs) |
+| How many users? | a demo or hackathon, real users, or a live product run by a team |
+| How big is the job? | tiny, one feature, or a whole new product |
+
+### Step 2: Ask only the questions that matter
+
+It asks a question only if the answer would change the plan. Everything else gets a
+sensible default, which it tells you.
+
+- **Tiny job:** no questions.
+- **One feature:** 3 questions at most.
+- **New product:** about 7 key questions, one at a time.
+
+### Step 3: Follow the right path for the size
+
+**Tiny job** (one file, an obvious fix): build it, check it works, done.
+
+**One feature** (one new capability in an existing app):
+decide the AI level (if AI is involved) → check it isn't too complicated → short plan →
+**you approve the plan** → build → check the result → launch check (if real users will see it).
+
+**New product:**
+
+| # | Step | Skill used |
 |---|---|---|
-| aaeyron-core | `aaeyron-start` | Router: classifies product, AI level, data, scale and size; picks the path |
-| | `stack-decider` | Safe default stack (Next.js + Supabase + Vercel, Flutter, pgvector) |
-| | `ai-ladder` | Decides how much AI a feature needs, L0 to L6 |
-| | `scope-guard` | Anti-over-engineering gate |
-| | `output-auditor` | Checks agent output against the spec, explains it plainly |
-| | `ship-check` | Final release gate: GO / NO-GO |
-| aaeyron-strategy | `feasibility-check` | Can it be built by these people by this date? Cuts to an MVP |
-| | `sustainability-check` | Monthly cost, maintenance load, greener options |
-| aaeyron-llm | `llm-feature-safety` | Security and privacy baseline for LLM features |
-| | `llm-eval` | Small eval set and pass threshold before any AI ships |
-| aaeyron-behavior | `behavior-insights` | Personas, predicted behavior, analytics events |
-| aaeyron-mobile | `flutter-app` | Flutter structure, AI-in-app, tests, store release |
+| 1 | Can it be built with your time, people and budget? Cut it down to an MVP. | `feasibility-check` |
+| 2 | Choose the tools (stack). | `stack-decider` |
+| 3 | Decide how much AI is needed. | `ai-ladder` |
+| 4 | Remove anything too complicated for now. | `scope-guard` |
+| 5 | Describe the real users and what to measure. | `behavior-insights` |
+| 6 | Write the plan (`SPEC.md`) and a numbered task list. | |
+| 7 | **You approve the plan.** | |
+| 8 | Build it, one task at a time (see Step 4). | external skills |
+| 9 | Make the AI features safe and test their quality. | `llm-feature-safety`, `llm-eval` |
+| 10 | Check the monthly cost and upkeep. | `sustainability-check` |
+| 11 | Compare what was built with what was asked. | `output-auditor` |
+| 12 | Final go / no-go before launch. | `ship-check` |
 
-The curated upstream skills it routes to are listed in [`external-skills/skills.json`](external-skills/skills.json)
-and credited in [CREDITS.md](CREDITS.md).
+Every path that writes code stops once so **you** can approve the plan, except tiny fixes.
 
-## What's in this repo
+### Step 4: Build in small, tested pieces
 
-```
-Aaron-Intelligence/
-├── .claude-plugin/marketplace.json   Plugin catalog: what /plugin marketplace add reads
-├── plugins/                          The brain: Aaron Intelligence's own skills
-│   └── aaeyron-<area>/               One installable plugin per area (core, strategy, llm, behavior, mobile)
-│       ├── .claude-plugin/plugin.json    Plugin name, version, description
-│       └── skills/<skill-name>/          One skill
-│           ├── SKILL.md                  The instructions the agent reads
-│           ├── evals/evals.json          Test prompts and expected behavior
-│           ├── references/               Extra detail, read only when needed
-│           └── assets/                   Files the skill copies into your project
-├── external-skills/                  The hands: best-in-class skills from other repos
-│   ├── skills.json                   Which skills, from which repo, pinned commit, profile
-│   └── install.py                    Downloads and installs them
-├── scripts/validate.py               Checks every skill and the repo rules (runs in CI)
-├── .github/workflows/validate.yml    CI: runs the validator and the installer on each push
-├── AGENTS.md                         Fallback guide for agents that don't load skills
-├── CREDITS.md                        Authors and licenses of the external skills
-└── LICENSE                           MIT
-```
+For each task in the list:
 
-Folder and file names inside `plugins/` follow the Claude Code plugin and Agent Skills
-format, so they cannot be renamed freely: a skill's folder name must match its `name:`.
+1. Build one small piece that works end to end (`incremental-implementation`).
+2. Write a test first, then the code that passes it (`test-driven-development`).
+3. Use the right expert skill for the job: screen design (`frontend-design`,
+   `web-design-guidelines`), React and Next.js (`vercel-react-best-practices`), mobile
+   (`flutter-app` or `expo-native-ui`), or model training (`trl-training`, only for AI
+   level L5 or L6).
+4. If something breaks, find the real cause before changing code (`systematic-debugging`).
+5. Prove it works before calling it done (`verification-before-completion`).
 
-## Install
+### Step 5: Check before launch
 
-**1. The brain (this repo), in Claude Code:**
+- **`output-auditor`** compares what was built with what you asked for, and explains it
+  in plain words so you can trust it or spot what's missing.
+- **`ship-check`** is the final gate. It **blocks** the launch if tests fail, secret keys
+  are exposed, user data isn't protected, the security review finds a problem, AI
+  features haven't passed their safety and quality checks, or there's no way to undo the
+  release. Small cosmetic issues are reported but do not block.
+
+---
+
+## The AI ladder: how much AI does a feature need?
+
+The `ai-ladder` skill always starts at the bottom and climbs only when a test proves the
+lower level isn't enough.
+
+| Level | What it is | Use it only when |
+|---|---|---|
+| **L0** | No AI: rules, filters, search, sorting | always try this first |
+| **L1** | One AI (LLM) call that returns structured data | plain rules can't handle the language or judgement needed |
+| **L2** | RAG: look up your own data first, then ask the AI | the answer depends on your own documents or records |
+| **L3** | Tool calling: the AI can run functions in your app | it must get live data or take an action |
+| **L4** | Agent: the AI plans and runs several steps by itself | the steps can't be known in advance |
+| **L5** | Fine-tune a small model | tests show L1 to L3 fail, or cost or speed at scale demand it |
+| **L6** | Train your own model | you have labeled data and a goal that prompting can't reach |
+
+Example: "suggest a menu item" may only need L0 (show the best sellers). A chatbot that
+answers questions about your school's handbook needs L2.
+
+---
+
+## The default tools (stack)
+
+The `stack-decider` skill picks proven, popular tools. If you already use other tools,
+it keeps yours.
+
+| Need | Default choice |
+|---|---|
+| Web app | Next.js with TypeScript |
+| Database, login and file storage | Supabase (Postgres) |
+| Hosting | Vercel |
+| Mobile app | Flutter (or Expo if your team only knows React) |
+| AI search over your documents | pgvector, inside the same database |
+| AI model | a hosted AI service, called only from the server |
+| Payments | a hosted checkout such as Stripe or PayMongo |
+| Styling | Tailwind with one component library |
+
+**Things it blocks unless there's written proof they're needed:** splitting the app into
+many small services, Kubernetes, a second database, message queues, building your own
+login system, multi-agent AI, training a model before testing simpler options, and extra
+layers of code that serve only one use.
+
+---
+
+## All my skills
+
+| Plugin | Skill | What it does, in plain words |
+|---|---|---|
+| **aaeyron-core** (install this first) | `aaeyron-start` | The starting point. Reads your request, sorts it, and decides which steps and skills to use. |
+| | `stack-decider` | Picks the simplest, safest tools for your app and writes down why. |
+| | `ai-ladder` | Decides how much AI a feature really needs, from none (L0) to a custom model (L6). |
+| | `scope-guard` | Stops the project from becoming more complicated than it needs to be. |
+| | `output-auditor` | Checks that what the AI built matches what you asked for, and explains it simply. |
+| | `ship-check` | The final checklist before launch. Says GO or NO-GO. |
+| **aaeyron-strategy** | `feasibility-check` | Can this be built by these people, by this date, for this budget? Cuts it down to an MVP. |
+| | `sustainability-check` | Estimates the monthly running cost and upkeep, and suggests cheaper and greener options. |
+| **aaeyron-llm** | `llm-feature-safety` | A safety checklist for any AI feature: protects against tricky inputs, data leaks and wrong answers. |
+| | `llm-eval` | Builds a small test set for an AI feature and sets the score it must reach before launch. |
+| **aaeyron-behavior** | `behavior-insights` | Describes who will use the app, predicts how they'll really behave, and decides what to measure. |
+| **aaeyron-mobile** | `flutter-app` | How to structure, test and release a Flutter mobile app, including AI features inside it. |
+
+## The external skills it uses (the hands)
+
+These are installed from their original authors by `external-skills/install.py`.
+The full list, with exact versions, is in [`external-skills/skills.json`](external-skills/skills.json).
+
+| Job | Skill | Author |
+|---|---|---|
+| Interview you about a new idea | `grill-me` | mattpocock |
+| Write the plan and task list | `to-spec`, `to-tickets` | mattpocock |
+| Build in small pieces | `incremental-implementation` | addyosmani |
+| Write tests first | `test-driven-development` | obra (superpowers) |
+| Find the cause of bugs | `systematic-debugging` | obra (superpowers) |
+| Prove it works before saying done | `verification-before-completion` | obra (superpowers) |
+| Review code changes for security | `differential-review` | Trail of Bits |
+| Launch checklist | `shipping-and-launch` | addyosmani |
+| Screen design | `frontend-design` | Anthropic |
+| Design and accessibility review | `web-design-guidelines` | Vercel |
+| React and Next.js best practices | `vercel-react-best-practices` | Vercel |
+| Test the web app in a browser | `webapp-testing` | Anthropic |
+| Expo mobile screens | `expo-native-ui` | Expo |
+| Deeper security review | `audit-context-building` | Trail of Bits |
+| Train or fine-tune a model | `trl-training` | Hugging Face |
+| Write new skills | `skill-creator` | Anthropic |
+
+---
+
+## How to install
+
+### 1. Install the brain (my skills)
+
+In Claude Code, type:
+
 ```
 /plugin marketplace add Aaeyron/Aaron-Intelligence
 /plugin install aaeyron-core@aaron-intelligence
@@ -95,68 +261,134 @@ format, so they cannot be renamed freely: a skill's folder name must match its `
 /plugin install aaeyron-mobile@aaron-intelligence
 ```
 
-Other agents: `npx skills add Aaeyron/Aaron-Intelligence`
+Using a different AI coding assistant? Run `npx skills add Aaeyron/Aaron-Intelligence`.
 
-**2. The hands (curated upstream skills):**
+### 2. Install the hands (external skills)
+
+You need [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads).
+
 ```
 git clone https://github.com/Aaeyron/Aaron-Intelligence
 cd Aaron-Intelligence
-python external-skills/install.py                 # all projects (~/.claude/skills)
-python external-skills/install.py --project PATH  # one project only
-python external-skills/install.py --skip-optional # leave out Expo, extra security, ML training
+python external-skills/install.py                 # install for all your projects
+python external-skills/install.py --project PATH  # install for one project only
 ```
 
-Then restart your agent session.
+### 3. Restart your AI coding assistant
 
-> Do not also install whole upstream bundles such as the full superpowers plugin. Their
-> own router skill would compete with `aaeyron-start`. Install only the listed skills.
+It loads new skills when it starts.
 
-## One skill per job
+> Don't also install whole skill bundles such as the full superpowers plugin. They have
+> their own "starting point" skill that would compete with `aaeyron-start`. Install only
+> the skills listed above.
 
-`aaeyron-start/references/skill-map.md` lists one skill for each job, the overlapping
-skills to ignore, and when each applies. The router opens it only when two skills could
-fit a job, or when another skill triggered first. The validator fails if any skill is
-missing from the map.
+### Install only what your project needs
 
-Install only what a project needs. `core` is always included:
+Skills are grouped into **profiles**. `core` is always included.
 
-```
-python external-skills/install.py --list-profiles
-python external-skills/install.py --profile web security --project .   # web app with sensitive data
-python external-skills/install.py --profile mobile ml --project .       # Expo app that fine-tunes a model
-```
-
-Profiles: `web`, `mobile` (Expo), `ml` (AI level L5-L6), `security` (sensitive data or a
-team in production), `authoring` (writing skills). With no `--profile`, everything is installed.
-
-## Use
-
-Just describe what you want. `aaeyron-start` triggers on build requests. You can also call
-it directly: `/aaeyron-core:aaeyron-start build a canteen pre-order app with AI menu suggestions`.
-
-## Token budget
-
-Aaron Intelligence saves tokens on reading and writing, never on checks:
-
-- Skills load only when their step comes up, and `references/` only when needed.
-  A tiny fix loads nothing beyond the router.
-- `DECISIONS.md` is the project's memory, so the stack and scope are not re-derived.
-- Each gate answers with a short Output block, which is the proof that it ran.
-- A **Gate log** in `DECISIONS.md` survives context compaction. Before anything is
-  called done, the router checks the log against the chosen path and runs any missing gate.
-- `scripts/validate.py` enforces size budgets for each SKILL.md and description.
-
-## Develop
+| Profile | Install it when |
+|---|---|
+| `core` | always: planning, small steps, tests, debugging, security review, launch |
+| `web` | you're building a web app |
+| `mobile` | you're building a mobile app with Expo (Flutter needs nothing extra) |
+| `ml` | your AI level is L5 or L6 (fine-tuning or training a model) |
+| `security` | you handle sensitive data, or a team runs the app in production |
+| `authoring` | you're writing skills yourself |
 
 ```
-python scripts/validate.py          # format and repo rules (also runs in CI)
-python external-skills/install.py --pin    # pin upstream skills to the commits you tested
+python external-skills/install.py --list-profiles                        # see all profiles
+python external-skills/install.py --profile web security --project .     # web app with sensitive data
+python external-skills/install.py --profile mobile ml --project .        # Expo app that trains a model
+python external-skills/install.py --skip-optional                        # skip Expo, extra security and model training
 ```
 
-Each skill has `evals/evals.json` with test prompts and expected behavior. Use the
-`skill-creator` skill to run them and compare with and without the skill.
+With no `--profile`, everything is installed.
+
+---
+
+## How to use it
+
+Just describe what you want in plain words. `aaeyron-start` starts on its own when you
+ask to build something. For example:
+
+> Build a canteen pre-order app where students can order ahead and get AI menu suggestions.
+
+You can also start it directly:
+
+```
+/aaeyron-core:aaeyron-start build a canteen pre-order app with AI menu suggestions
+```
+
+What you'll see:
+
+1. A short **Classification**: product type, AI level, data type, users and job size.
+2. A few questions, only if the answers would change the plan.
+3. A plan to approve before any code is written.
+4. A `DECISIONS.md` file in your project with every decision and a log of each check
+   that has passed.
+5. The building, one tested piece at a time.
+6. A final GO or NO-GO from `ship-check`.
+
+---
+
+## Keeping it fast and cheap (token budget)
+
+AI assistants are billed by **tokens**, roughly the amount of text they read and write.
+Aaron Intelligence keeps that low **without ever skipping a check**:
+
+- A skill is loaded only when its step comes up. A tiny fix loads nothing extra.
+- Extra detail (in each skill's `references/` folder) is read only when needed.
+- `DECISIONS.md` acts as the project's memory, so the assistant doesn't have to work out
+  the same things again.
+- Every check reports a short result. That result is the proof the check actually ran.
+- A **Gate log** in `DECISIONS.md` lists every check that has passed. Before calling the
+  work done, the assistant compares it with the plan and runs any check it missed.
+- `scripts/validate.py` makes sure no skill grows too long.
+
+---
+
+## What's in this repo
+
+```
+Aaron-Intelligence/
+├── .claude-plugin/marketplace.json   Plugin catalog: what /plugin marketplace add reads
+├── plugins/                          The brain: my own skills
+│   └── aaeyron-<area>/               One installable plugin per area (core, strategy, llm, behavior, mobile)
+│       ├── .claude-plugin/plugin.json    Plugin name, version, description
+│       └── skills/<skill-name>/          One skill
+│           ├── SKILL.md                  The instructions the assistant reads
+│           ├── evals/evals.json          Test requests and the expected behavior
+│           ├── references/               Extra detail, read only when needed
+│           └── assets/                   Files the skill copies into your project
+├── external-skills/                  The hands: skills from other trusted authors
+│   ├── skills.json                   Which skills, from which repo, exact version, profile
+│   └── install.py                    Downloads and installs them
+├── scripts/validate.py               Checks every skill follows the rules (runs on every push)
+├── .github/workflows/validate.yml    Runs the checks automatically on GitHub
+├── AGENTS.md                         Guide for AI assistants that can't load skills on their own
+├── CREDITS.md                        Authors and licenses of the external skills
+└── LICENSE                           MIT license
+```
+
+Names inside `plugins/` follow the official Claude Code plugin and Agent Skills format,
+so they can't be renamed freely: each skill's folder name must match its `name:`.
+
+---
+
+## For contributors
+
+```
+python scripts/validate.py                  # check every skill (also runs on GitHub)
+python external-skills/install.py --pin     # lock external skills to the exact versions you tested
+```
+
+- Each skill has `evals/evals.json` with test requests and the expected behavior. Use
+  the `skill-creator` skill to run them and compare results with and without the skill.
+- `aaeyron-start/references/skill-map.md` lists one skill per job, the overlapping skills
+  to ignore, and when each applies. The checker fails if a skill is missing from it.
+- Rules for editing skills are in [AGENTS.md](AGENTS.md).
 
 ## License
 
-MIT for everything in this repo. Upstream skills keep their own licenses; this repo
-installs them and does not copy them.
+MIT for everything in this repo. The external skills keep their own licenses. This repo
+only installs them and does not copy them.
