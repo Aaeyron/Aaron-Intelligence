@@ -14,5 +14,7 @@ jobs:
           python-version: "3.12"
       - name: Validate skills, plugins and marketplace
         run: python scripts/validate.py
+      - name: Self-test the plain-writing checker
+        run: python plugins/aaeyron-research/skills/plain-writing/scripts/check_writing.py --self-test
       - name: Check upstream installer resolves every skill
         run: python external-skills/install.py --project /tmp/upstream-check

@@ -1,74 +1,111 @@
 ---
 name: literature-review
-description: Deep research on academic papers and a Review of Related Literature (RRL) with real, checked citations, using scite (Smart Citations) when connected. Use when the user asks for related literature or studies, an RRL, sources or citations for a paper, thesis or capstone, a research gap, or whether studies support or contradict a claim.
+description: Deep research on academic papers and a Review of Related Literature (RRL) built on scite (scite.ai), with every source and claim checked through Smart Citations. Use when the user asks for related literature or studies, an RRL, sources or citations for a paper, thesis or BSIT capstone, a research gap, or whether studies support or contradict a claim.
 ---
 
 # literature-review
 
-A literature review is only as good as its sources. Find real papers, check what other
-studies say about them, group them by theme, and never cite anything you have not seen.
+All research in this skill is based on **scite**. scite shows how later studies cite a
+paper (**supporting**, **contrasting** or **mentioning**: its Smart Citations), and it
+checks references for retractions, wrong DOIs and predatory journals. Every source and
+every claim goes through it.
 
-## Tools: scite first
+## Step 0: Make sure scite is connected
 
-**scite** (scite.ai) shows how each paper has been cited by later studies: **supporting**,
-**contrasting** or just **mentioning** (its "Smart Citations"). It also checks references
-for retractions, wrong DOIs and predatory journals. Check which tools you have:
+Look for the scite tools (names like `search_literature`, `get_citation_statements`,
+`check_claim`, `verify_papers`). Tool names can change; use whatever scite tools are
+available.
 
-- **scite connected** (its MCP tools are available): use `search_literature` to find
-  papers, `get_citation_statements` to see what later studies say about a paper,
-  `read_fulltext` or `get_pdf_link` to read it, `check_claim` to test a claim against
-  the literature, `verify_papers` to check every reference, and `bibliography` to export
-  APA, BibTeX or RIS.
-- **scite not connected:** tell the user once how to add it (see
-  `references/rrl-guide.md`; it needs a scite paid plan or free trial). Meanwhile use
-  web search on Google Scholar, Semantic Scholar, OpenAlex, Crossref and PubMed, and
-  mark every source "not checked with scite".
+- **Connected:** continue.
+- **Not connected:** stop and show the user how to connect it
+  (`references/rrl-guide.md`, "Connect scite"; it needs a scite paid plan or free trial).
+  Continue without scite **only if the user says so**. Then mark every source
+  "not checked with scite" and tell the user to check them in scite before submitting.
 
-## Steps
+## Step 1: Set the research questions
 
-1. **Set the questions.** Write 2 to 4 research questions from the user's topic (or the
-   capstone's statement of the problem). List keywords, synonyms and related terms.
-2. **Plan the search** and write it down: databases, search strings, years (usually the
-   last 5 to 10 years, older only for classic theories), language, and what is in or out.
-   For Philippine capstones, include local (Philippine) and foreign sources.
-3. **Search and screen.** Read titles and abstracts; keep what answers a research
-   question. Log the counts: found, removed as duplicates, screened, kept.
-4. **Check each kept source** with scite: Smart Citation counts (supporting, contrasting,
-   mentioning), retractions or editorial notices, and the journal. Drop retracted or
-   predatory sources. Note when a finding is contrasted by later studies.
-5. **Extract into a synthesis matrix** (template in `references/rrl-guide.md`): author
-   and year, purpose, method, sample, key findings, relevance, and the scite result.
-6. **Synthesize by theme**, not paper by paper. For each theme: what studies agree on,
-   where they disagree, and what is missing. The gaps lead to the research gap the
-   study fills.
-7. **Write** the RRL in the user's required structure (default: the Philippine format in
-   `references/rrl-guide.md`), in APA 7th edition unless the school says otherwise.
-   Paraphrase and cite; quote only with a page or paragraph number.
-8. **Verify before handing over.** Run `verify_papers` on the reference list and
-   `check_claim` on the main claims. Fix or remove anything that fails.
+Write 2 to 4 research questions from the topic (for a capstone, from the statement of
+the problem). List keywords, synonyms and related terms, including local terms (for
+example the Philippine name of an agency or program).
+
+## Step 2: Deep search with scite
+
+Write the search plan in `research/search-log.md` first (template in
+`references/rrl-guide.md`). Then, for each question:
+
+1. **Search:** `search_literature` with each keyword set. Usually the last 5 to 10 years;
+   older only for original theories and models. Include local (Philippine) and foreign
+   studies.
+2. **Screen:** read titles, abstracts and the excerpts scite returns. Keep what answers a
+   question. Log the counts: found, duplicates, screened, kept.
+3. **Follow the citations (snowballing):** for the 3 to 5 most relevant papers, use
+   `citation_graph` or `get_citation_statements` to find the papers they cite and the
+   newer papers that cite them. Screen those the same way.
+4. **Read:** `read_fulltext` or `get_pdf_link` for every paper you will quote or take a
+   number from. Otherwise read at least the abstract and the citation statements.
+5. **Keep a collection:** if available, save kept papers with `create_collection` so the
+   team can open them in scite.
+
+Repeat until new searches return mostly papers you already have.
+
+## Step 3: Check each source
+
+For each kept paper, record from scite:
+- Smart Citation counts: supporting, contrasting, mentioning,
+- retractions, corrections or editorial notices,
+- the journal or venue, and whether it is peer reviewed.
+
+Drop retracted and predatory sources. When a finding has contrasting citations, read
+those statements and report both sides.
+
+## Step 4: Synthesis matrix
+
+Fill `research/synthesis-matrix.md` (template in `references/rrl-guide.md`): author and
+year, purpose, method and sample, key findings, scite counts, notices, theme, and how it
+relates to the study.
+
+## Step 5: Synthesize by theme
+
+Group the matrix by theme, not by paper. For each theme: what studies agree on (with
+their citations), where they disagree and why, and what is still missing. The missing
+parts become the **research gap** the study fills. Check the main claims of each theme
+with `check_claim`.
+
+## Step 6: Write
+
+Write `research/rrl.md` in the school's structure (default: the Philippine format in
+`references/rrl-guide.md`), in APA 7th edition unless the school says otherwise.
+Paraphrase in plain words and cite. Quote only with a page or paragraph number.
+Follow the `plain-writing` skill, and run its checker on the file.
+
+## Step 7: Verify before handing over
+
+1. `verify_papers` on the full reference list (in batches of up to 20).
+2. `check_claim` on every sentence that states a fact from a source.
+3. Every in-text citation has one reference entry, and every entry is cited.
+4. `bibliography` to export the list (APA, BibTeX or RIS); then check capitals, italics
+   and DOI links by hand.
 
 ## Honesty rules (never break these)
 
-- Never invent a paper, author, year, DOI, quote, page number or finding. If you cannot
-  find a source for a claim, say so and remove the claim.
-- Cite only what you have seen: at least the abstract and citation statements, and the
-  full text for any quote or specific number.
-- Every in-text citation matches one reference entry, and the other way around.
-- Report contrasting evidence; do not hide studies that disagree.
-- Remind the user once to follow their school's rules on AI use and to read the key
-  papers themselves. The writing must be in their own words and understanding.
+- Never invent a paper, author, year, DOI, quote, page number or finding. If scite finds
+  no source for a claim, say so and remove the claim.
+- Cite only what you have read through scite (abstract and citation statements at
+  least; full text for quotes and numbers).
+- Report contrasting evidence; never hide studies that disagree.
+- Remind the user once to follow the school's rules on AI use, and to read the key
+  papers themselves. They must understand and defend every source.
 
 ## Output
 
 ```
+scite: connected / not connected (user chose to continue: yes/no)
 Questions: <list>
-Search: <databases>, <years>, found <n> -> kept <n>
-Sources checked with scite: <n of n> (retracted removed: <n>, contrasted: <n>)
+Search: <n> searches, found <n> -> kept <n> (snowballing added <n>)
+Checked with scite: <n of n>; retracted or predatory removed: <n>; with contrasting citations: <n>
 Themes: <list>
 Research gap: <one or two sentences>
-References verified: <n of n>; problems fixed: <list or none>
-Saved: <file names>
+Claims checked: <n>; references verified: <n of n>; problems fixed: <list or none>
+Wording check: clean / <items left>
+Saved: research/search-log.md, research/synthesis-matrix.md, research/rrl.md
 ```
-
-Save the matrix as `research/synthesis-matrix.md`, the search log as
-`research/search-log.md`, and the review as `research/rrl.md` (or the user's chapter file).

@@ -32,8 +32,9 @@ then use that skill at its step. A tiny request may go straight to the skill it 
 | Did we build what was asked | `output-auditor` | end of a feature or product |
 | Go / no-go | `ship-check` | before deploy, launch or demo |
 | Flutter app | `flutter-app` | the project uses Flutter |
-| Research papers, RRL, checked citations | `literature-review` (with scite) | related literature or studies, sources, a research gap |
-| Capstone or thesis chapters | `capstone-paper` | Chapters 1 to 5, methodology, statistics, defense |
+| Research papers, RRL, checked citations | `literature-review` (based on scite) | related literature or studies, sources, a research gap |
+| Capstone or thesis paper | `capstone-paper` | BSIT title proposal, Chapters 1 to 5, system design, testing, statistics, defense |
+| Plain wording for research text | `plain-writing` | any paper writing; "it sounds like AI" |
 
 ## Hands: external skills (do the work)
 
@@ -67,8 +68,8 @@ then use that skill at its step. A tiny request may go straight to the skill it 
 - `ui-ux-design` owns the design system and the UI/UX check on every platform. On the
   web, `frontend-design` adds the visual style and `web-design-guidelines` checks the
   code, both inside it. `flutter-app` and `expo-native-ui` build screens with its tokens.
-- `literature-review` and `capstone-paper` are for writing, not code: they run outside the
-  build path. The `capstone-researcher` agent uses both. For academic sources, prefer
+- `literature-review`, `capstone-paper` and `plain-writing` are for writing, not code: they
+  run outside the build path. The `capstone-researcher` agent uses all three. For academic sources, prefer
   `literature-review` over general web research skills.
 - `feasibility-check` asks whether it can be built in time; `sustainability-check` asks
   whether it can be paid for and kept running.

@@ -37,7 +37,7 @@
     {
       "name": "aaeyron-research",
       "source": "./plugins/aaeyron-research",
-      "description": "Aaron Intelligence research: deep research and RRL with scite-checked citations, capstone and thesis chapters, and the capstone-researcher agent."
+      "description": "Aaron Intelligence research: deep research and RRL based on scite, BSIT capstone papers from title to defense, plain wording checks, and the capstone-researcher agent."
     }
   ]
 }

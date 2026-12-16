@@ -1,7 +1,7 @@
 {
   "name": "aaeyron-research",
   "version": "0.1.0",
-  "description": "Aaron Intelligence - Deep research and Review of Related Literature (RRL) with verified citations using scite, capstone and thesis chapters, and a capstone research agent.",
+  "description": "Aaron Intelligence - Deep research and RRL based on scite, BSIT capstone and thesis papers (title to defense), plain wording that does not read as AI-generated, and a capstone research agent.",
   "author": {
     "name": "Aaron Seth Nagtalon (Aaeyron)",
     "url": "https://github.com/Aaeyron"

@@ -14,8 +14,36 @@ scite needs a **paid plan or a free trial**. Usage is limited per month by plan.
 - **Other assistants:** connect any MCP client to `https://api.scite.ai/mcp` (it signs
   in with OAuth). Setup steps: scite.ai/mcp and docs.scite.ai.
 
-If a scite tool says the monthly allowance is used up, tell the user and continue with
-web search, marking those sources "not checked with scite".
+If a scite tool says the monthly allowance is used up, tell the user. Continue with web
+search only if they agree, and mark those sources "not checked with scite".
+
+## scite tools and when to use them
+
+Names as of 2026; scite may rename or add tools, so use the ones you see.
+
+| Tool | Use it to |
+|---|---|
+| `search_literature` | find papers by keywords; returns details, excerpts and Smart Citations |
+| `get_citation_statements` | read what later studies say about one paper (supporting, contrasting, mentioning) |
+| `citation_graph` | find the papers a paper cites and the newer papers that cite it |
+| `read_fulltext` | read the body of a paper, page by page (when its license allows) |
+| `get_pdf_link` | get an open access PDF link |
+| `check_claim` | test up to 20 claims against what papers actually say |
+| `verify_papers` | check up to 20 references: real, correct DOI, retracted, predatory |
+| `bibliography` | export references as APA, BibTeX, RIS, EndNote or CSV |
+| `bibliometrics`, `citation_dynamics` | see how much and how recently a paper is cited |
+| `create_collection` | save the project's papers in scite for the team |
+
+If a tool says the full text is not available (`contentDenied`), use the abstract and
+citation statements, and do not quote or take numbers from the full text.
+
+## What scite does not cover
+
+scite covers scholarly papers. Some capstone facts come from other official sources:
+laws (for example the Data Privacy Act of 2012), standards (ISO/IEC), government
+statistics (PSA, DepEd, CHED) and the organization being studied. Use the official
+source directly, cite it, and label it as an official source. Never use blogs or
+AI-written sites as sources.
 
 ## Philippine RRL structure (common default)
 
@@ -48,7 +76,7 @@ sources found, how they compare, and why it matters for this study.
 ```
 Date: <date>
 Question: <research question>
-Database / tool: <scite search_literature, Google Scholar, ...>
+Tool: <scite search_literature, or citation_graph for snowballing from a paper>
 Search string: <exact words and operators>
 Filters: <years, language, type>
 Results: <n>   Kept after title/abstract: <n>   Kept after full read: <n>

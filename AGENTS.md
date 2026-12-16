@@ -23,8 +23,9 @@ For any request to build or change an app, API, AI feature or ML model, start wi
 | behavior-insights | plugins/aaeyron-behavior/skills/behavior-insights/SKILL.md | personas, analytics, user reactions |
 | ui-ux-design | plugins/aaeyron-behavior/skills/ui-ux-design/SKILL.md | designing screens, colors, fonts, design system; reviewing UI/UX and consistency |
 | flutter-app | plugins/aaeyron-mobile/skills/flutter-app/SKILL.md | Flutter apps |
-| literature-review | plugins/aaeyron-research/skills/literature-review/SKILL.md | research papers, RRL, checked citations (uses scite) |
-| capstone-paper | plugins/aaeyron-research/skills/capstone-paper/SKILL.md | capstone or thesis Chapters 1 to 5, methodology, defense |
+| literature-review | plugins/aaeyron-research/skills/literature-review/SKILL.md | research papers, RRL, checked citations (based on scite) |
+| capstone-paper | plugins/aaeyron-research/skills/capstone-paper/SKILL.md | BSIT capstone or thesis: title proposal, Chapters 1 to 5, defense |
+| plain-writing | plugins/aaeyron-research/skills/plain-writing/SKILL.md | wording of any research text; run its checker script |
 
 For capstone work you can also act as `plugins/aaeyron-research/agents/capstone-researcher.md`:
 read it and follow its steps.

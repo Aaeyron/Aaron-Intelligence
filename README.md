@@ -18,9 +18,10 @@ step by step, the way an experienced developer would:
 7. build it in small, tested pieces,
 8. check the finished work before it reaches real users.
 
-It also helps with **research and capstone papers**: deep research on real academic
-papers, a Review of Related Literature (RRL) with citations checked by
-[scite](https://scite.ai), and Chapters 1 to 5 that match the app you actually built.
+It also helps with **research and BSIT capstone papers**: deep research based on
+[scite](https://scite.ai), a Review of Related Literature (RRL) with checked citations,
+a paper from title proposal to defense that matches the system you actually built, and
+plain wording that does not read as AI-generated.
 
 It works in **Claude Code**, and in any other AI coding assistant that supports the open
 [Agent Skills](https://agentskills.io) format.
@@ -45,6 +46,7 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | See the design rules: colors, fonts, spacing, shapes, motion | [design-tokens.md](plugins/aaeyron-behavior/skills/ui-ux-design/references/design-tokens.md) |
 | Do deep research or an RRL with checked citations | [Research and capstone papers](#research-and-capstone-papers-with-scite) |
 | Write my capstone or thesis paper | [capstone-paper](plugins/aaeyron-research/skills/capstone-paper/SKILL.md) and the [capstone-researcher agent](plugins/aaeyron-research/agents/capstone-researcher.md) |
+| Make my paper sound less like AI | [plain-writing](plugins/aaeyron-research/skills/plain-writing/SKILL.md) and its [word list](plugins/aaeyron-research/skills/plain-writing/references/word-list.md) |
 | Connect scite | [rrl-guide.md](plugins/aaeyron-research/skills/literature-review/references/rrl-guide.md#connect-scite) |
 | See the UI/UX and consistency checklist | [review-checklist.md](plugins/aaeyron-behavior/skills/ui-ux-design/references/review-checklist.md) |
 | Use it with Cursor, Codex, Copilot or another assistant that can't load skills | [AGENTS.md](AGENTS.md) |
@@ -312,43 +314,84 @@ and the full checklist is in [review-checklist.md](plugins/aaeyron-behavior/skil
 
 ## Research and capstone papers (with scite)
 
-The `aaeyron-research` plugin helps with the writing side of a project, especially a
-capstone or thesis. It is built around **scite**, so every source is real and checked.
+The `aaeyron-research` plugin is for the paper side of a project, especially a **BSIT
+capstone**. All of its research is based on **scite**, so every source is real and
+checked, and all of its writing is in plain words.
 
 **Why scite?** A normal search only finds papers. scite also shows what *later* studies
 say about each paper: whether they **support** it, **contrast** it, or only **mention**
 it. It also catches retracted papers, wrong DOIs and predatory journals. This makes your
 RRL stronger and protects you from citing bad or fake sources.
 
-**`literature-review`: deep research and RRL**
-1. Turns your topic into 2 to 4 research questions and a written search plan.
-2. Searches papers with scite (or Google Scholar, Semantic Scholar, OpenAlex and Crossref
-   if scite isn't connected), and logs how many were found, screened and kept.
-3. Checks each paper with scite: supporting and contrasting citations, retractions.
-4. Fills a **synthesis matrix** (author, method, findings, scite result, theme).
-5. Writes the RRL **by theme**, in the common Philippine format (foreign and local
+### `literature-review`: deep research and RRL, based on scite
+
+1. Checks that scite is connected. If not, it stops and shows you how to connect it.
+2. Turns your topic into 2 to 4 research questions and a written search plan.
+3. **Deep search with scite:** searches papers, screens them, then follows their
+   citations (older papers they cite and newer papers that cite them) until new
+   searches find mostly the same papers. It logs how many were found and kept.
+4. Checks each paper with scite: supporting and contrasting citations, retractions,
+   and the journal.
+5. Fills a **synthesis matrix** (author, method, findings, scite result, theme).
+6. Writes the RRL **by theme**, in the common Philippine format (foreign and local
    literature and studies, synthesis, theoretical and conceptual framework), in APA 7th
    edition, and states the **research gap**.
-6. Verifies every reference and the main claims before giving it to you.
+7. Checks the main claims against the papers and verifies every reference before
+   giving it to you.
 
-**`capstone-paper`: Chapters 1 to 5**
-- Uses your school's template first.
-- Reads your project (`DECISIONS.md`, `SPEC.md`, the code) so the paper describes
-  the app you **really** built.
-- Guides each chapter: the problem, RRL, methodology, results, and conclusions.
-- Uses standard evaluation tools: ISO/IEC 25010 (software quality), the System
-  Usability Scale (SUS), the Technology Acceptance Model (TAM), and `llm-eval` results
-  for AI features. Includes the weighted mean and the usual 5-point interpretation table.
-- Prepares 15 to 25 likely panel questions for your defense, with answers.
+Facts that scite does not cover (laws, ISO standards, PSA or DepEd statistics, your
+client's records) come from the official source and are labeled as such. Never blogs.
 
-**The `capstone-researcher` agent** is a ready-made helper that uses both skills. Ask
-your assistant something like *"use the capstone-researcher agent to make our RRL"*, and
-it does the research, writes the files and checks every citation.
+### `capstone-paper`: BSIT capstone from title to defense
 
-**Honesty rules built in:** it never invents a paper, quote, DOI, survey answer or
-result; it shows studies that disagree too; it describes only what you really built;
-and it reminds you to follow your school's rules on AI use. You still need to read the
-key papers and understand every sentence, because you will defend it.
+- **Title proposal:** 3 title ideas in plain words, each checked with scite for similar
+  studies and a real gap, plus a feasibility check. Then the concept paper.
+- **Chapters 1 to 5**, following your school's template first, and written from your
+  project files (`DECISIONS.md`, `SPEC.md`, the code) so the paper describes the system
+  you **really** built.
+- **The BSIT parts:** requirements, development method, system design diagrams (context
+  diagram, DFD, use case, ERD, architecture), tools, and testing (unit, integration,
+  system and user acceptance tests).
+- **Evaluation:** ISO/IEC 25010 (2011 or 2023 edition), the System Usability Scale (SUS),
+  the Technology Acceptance Model (TAM), and `llm-eval` results for AI features, with
+  the weighted mean and the usual 5 point interpretation table.
+- **Every cited fact** is found and checked through scite, including the original
+  sources of the methods and instruments.
+- **Appendices** checklist and **defense** preparation: 15 to 25 likely panel questions
+  with answers that point to your pages, tables and sources.
+
+### `plain-writing`: text that does not read as AI-generated
+
+Advisers and AI detectors notice the same habits. This skill removes them:
+- **fancy words** like "delve", "leverage", "utilize", "robust", "seamless", "crucial"
+  (each has a plain choice in the [word list](plugins/aaeyron-research/skills/plain-writing/references/word-list.md)),
+- **hyphenated compound words**: "AI-powered app" becomes "app that uses AI",
+  "user-friendly" becomes "easy to use", "real-time" becomes "in real time",
+- **dashes used as punctuation** (— and –), and filler like "In today's digital age",
+- very long sentences.
+
+It keeps a term as it is when it is **the standard term** (ISO/IEC 25010,
+quasi-experimental, t-test, e-commerce) or when it **comes from the source** (a direct
+quote, a paper title, a term the author defines). A checker script finds every problem
+for you:
+
+```
+python plugins/aaeyron-research/skills/plain-writing/scripts/check_writing.py paper/chapter-1.md
+```
+
+It skips quotes, citations, links and the reference list, and reports each item with a
+plain fix.
+
+### The `capstone-researcher` agent
+
+A ready-made helper that uses all three skills. Ask your assistant something like
+*"use the capstone-researcher agent to make our RRL"*, and it researches through scite,
+writes the files, checks every citation and checks the wording.
+
+**Honesty rules built in:** it never invents a paper, quote, DOI, survey answer, test
+result or feature; it shows studies that disagree too; it describes only what you really
+built; and it reminds you to follow your school's rules on AI use. You still need to read
+the key papers and understand every sentence, because you will defend it.
 
 **Connect scite** (needs a scite paid plan or free trial):
 - Claude (web or desktop): open the connectors directory, find **Scite**, and connect.
@@ -374,9 +417,10 @@ key papers and understand every sentence, because you will defend it.
 | **aaeyron-behavior** | [`behavior-insights`](plugins/aaeyron-behavior/skills/behavior-insights/SKILL.md) | Describes who will use the app, predicts how they'll really behave, and decides what to measure. |
 | | [`ui-ux-design`](plugins/aaeyron-behavior/skills/ui-ux-design/SKILL.md) | Designs clean, consistent screens for web and mobile (Google Material 3, Apple design rules, WCAG 2.2 accessibility), then checks every screen before launch. |
 | **aaeyron-mobile** | [`flutter-app`](plugins/aaeyron-mobile/skills/flutter-app/SKILL.md) | How to structure, test and release a Flutter mobile app, including AI features inside it. |
-| **aaeyron-research** | [`literature-review`](plugins/aaeyron-research/skills/literature-review/SKILL.md) | Deep research on real academic papers and an RRL with citations checked by scite. |
-| | [`capstone-paper`](plugins/aaeyron-research/skills/capstone-paper/SKILL.md) | Capstone or thesis Chapters 1 to 5 that match the app you built, with methodology, statistics and defense questions. |
-| | agent: [`capstone-researcher`](plugins/aaeyron-research/agents/capstone-researcher.md) | A ready-made research helper for capstone teams that uses both skills above. |
+| **aaeyron-research** | [`literature-review`](plugins/aaeyron-research/skills/literature-review/SKILL.md) | Deep research and an RRL, all based on scite, with every source and claim checked. |
+| | [`capstone-paper`](plugins/aaeyron-research/skills/capstone-paper/SKILL.md) | A BSIT capstone paper from title proposal to defense that matches the system you built. |
+| | [`plain-writing`](plugins/aaeyron-research/skills/plain-writing/SKILL.md) | Plain wording that does not read as AI-generated, with a checker script. |
+| | agent: [`capstone-researcher`](plugins/aaeyron-research/agents/capstone-researcher.md) | A ready-made research helper for capstone teams that uses all three skills above. |
 
 ## The external skills it uses (the hands)
 
