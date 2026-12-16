@@ -18,8 +18,24 @@ screen. This skill has two modes: **Design** (before screens are built) and **Re
 | **WCAG 2.2 level AA** | accessibility: contrast, focus, target size, labels, zoom |
 | **Nielsen's 10 usability heuristics** and common UX laws | the UX review: clear status, plain words, error prevention, few choices |
 
-Material is updated often. For exact token values, check m3.material.io first; the numbers
-in `references/design-tokens.md` are the stable Material 3 baseline.
+## First: search for the latest standards
+
+Design standards change often, and the values in `references/design-tokens.md` are only
+the stable baseline. Before Design mode, and before a Review when the last check in
+`docs/design-system.md` is missing or more than about 3 months old:
+
+1. Use your web search or web fetch tool to find the latest version of:
+   - Material Design: m3.material.io ("What's new" and the blog), and the Material release
+     notes for the project's platform (Flutter, Jetpack Compose);
+   - Apple's Human Interface Guidelines (developer.apple.com/design), for iOS apps;
+   - WCAG (w3.org/WAI): is a version newer than 2.2 final?
+   - the project's UI library and CSS framework (for example Tailwind, shadcn/ui).
+2. Trust official sources over blogs. When they disagree, follow the official one.
+3. Where the latest differs from the baseline, use the latest and note what changed.
+4. Write the date, the sources and the changes under "Standards checked" in
+   `docs/design-system.md`. Do not search again for every small task.
+5. No search tool available? Use the baseline, and tell the user it was not checked
+   against the newest release.
 
 ## Mode 1: Design
 
@@ -75,6 +91,7 @@ Always check consistency across screens, not only the new one:
 
 Design mode:
 ```
+Standards checked: <date>, <sources>, changes from baseline: <list or none>
 Design base: Material 3 (+ Expressive) / Apple HIG / Material 3 tokens on Tailwind
 Seed color: <hex>, light + dark: yes
 Fonts: <family> (type scale: Material 3)
@@ -85,6 +102,7 @@ Saved: docs/design-system.md, <theme file>
 Review mode:
 ```
 UI/UX verdict: PASS / PASS WITH FIXES / FAIL
+Standards checked: <date of the last check>
 Blocking: <[B] items with screen and fix>
 Consistency: <off-token values, duplicate components, naming mismatches>
 Fixes: <smaller items, most important first>

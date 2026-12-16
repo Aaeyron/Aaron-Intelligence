@@ -3,9 +3,10 @@
 Design tokens are named values (colors, sizes, fonts) that every screen uses instead of
 raw numbers. Change a token once and the whole app changes with it.
 
-These are the stable Material 3 values. Material keeps adding to them (M3 Expressive in
-2025, and a new spacing system and layout guidance announced at Google I/O 2026), so
-check m3.material.io for the newest values before you lock them in.
+These are the stable Material 3 values: the baseline. Material keeps adding to them
+(M3 Expressive in 2025, and a new spacing system and layout guidance announced at Google
+I/O 2026). Always do the "search for the latest standards" step in `SKILL.md` first, and
+use the newer values wherever they differ from this page.
 
 ## 1. Color
 

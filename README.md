@@ -267,6 +267,12 @@ The `ui-ux-design` skill combines four well-known standards:
 | **WCAG 2.2 (level AA)** | accessibility: readable contrast, keyboard use, big enough tap areas, screen reader labels |
 | **Nielsen's 10 usability rules** | ease of use: clear status, plain words, preventing mistakes, easy undo |
 
+**It always checks for the latest first.** Design standards change often, so before
+designing, the assistant searches the web for the newest Material Design, Apple and WCAG
+updates (and the latest version of your UI library), using official sources first. It
+writes down the date and what changed, and repeats the check about every 3 months. If no
+web search is available, it uses the built-in values and tells you they weren't checked.
+
 It works in two modes:
 
 **1. Design (before screens are built)**
