@@ -5,7 +5,7 @@
     "url": "https://github.com/Aaeyron"
   },
   "metadata": {
-    "description": "Aaron Intelligence AI, Aaeyron's Skills: the decision brain for building web, mobile, LLM and ML products. Routes a basic prompt end to end, picks the safest stack, the lowest AI level that works, and blocks over-engineering.",
+    "description": "Aaron Intelligence AI, Aaeyron's Skills: agent skills that take a one-line idea to a ship-ready web, mobile or AI app. They pick the simplest stack, use the least AI that works, block over-engineering and check the work before launch.",
     "version": "0.1.0"
   },
   "plugins": [

@@ -1,6 +1,6 @@
 # Aaron Intelligence AI
 
-**Aaeyron's Skills: the decision brain for building with AI agents.** Give it a basic prompt ("build a booking
+**Aaeyron's Skills: take a one-line idea to a ship-ready web, mobile or AI app.** Give it a basic prompt ("build a booking
 app", "add an AI chatbot to my portal") and it takes the work end to end: it understands the
 request, picks the safest stack, decides how much AI is really needed, blocks
 over-engineering, routes to the best existing skills to build it, and checks the result
