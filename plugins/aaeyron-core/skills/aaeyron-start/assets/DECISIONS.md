@@ -1,6 +1,6 @@
 # DECISIONS
 
-Written and kept up to date by Aaron Intelligence AI. One entry per decision that
+Written and kept up to date by Aaron Intelligence. One entry per decision that
 shapes the project. Newest at the bottom. Never delete an entry; mark it superseded.
 
 ## Classification (from aaeyron-start)

@@ -1,4 +1,4 @@
-# Aaron Intelligence AI
+# Aaron Intelligence
 
 **Aaeyron's Skills: take a one-line idea to a ship-ready web, mobile or AI app.** Give it a basic prompt ("build a booking
 app", "add an AI chatbot to my portal") and it takes the work end to end: it understands the
@@ -61,20 +61,20 @@ and credited in [CREDITS.md](CREDITS.md).
 
 **1. The brain (this repo), in Claude Code:**
 ```
-/plugin marketplace add Aaeyron/Aaron-Intelligence-AI
-/plugin install aaeyron-core@aaron-intelligence-ai
-/plugin install aaeyron-llm@aaron-intelligence-ai
-/plugin install aaeyron-strategy@aaron-intelligence-ai
-/plugin install aaeyron-behavior@aaron-intelligence-ai
-/plugin install aaeyron-mobile@aaron-intelligence-ai
+/plugin marketplace add Aaeyron/Aaron-Intelligence
+/plugin install aaeyron-core@aaron-intelligence
+/plugin install aaeyron-llm@aaron-intelligence
+/plugin install aaeyron-strategy@aaron-intelligence
+/plugin install aaeyron-behavior@aaron-intelligence
+/plugin install aaeyron-mobile@aaron-intelligence
 ```
 
-Other agents: `npx skills add Aaeyron/Aaron-Intelligence-AI`
+Other agents: `npx skills add Aaeyron/Aaron-Intelligence`
 
 **2. The hands (curated upstream skills):**
 ```
-git clone https://github.com/Aaeyron/Aaron-Intelligence-AI
-cd Aaron-Intelligence-AI
+git clone https://github.com/Aaeyron/Aaron-Intelligence
+cd Aaron-Intelligence
 python upstream/install.py                 # all projects (~/.claude/skills)
 python upstream/install.py --project PATH  # one project only
 python upstream/install.py --skip-optional # leave out Expo, extra security, ML training
@@ -110,7 +110,7 @@ it directly: `/aaeyron-core:aaeyron-start build a canteen pre-order app with AI 
 
 ## Token budget
 
-Aaron Intelligence AI saves tokens on reading and writing, never on checks:
+Aaron Intelligence saves tokens on reading and writing, never on checks:
 
 - Skills load only when their step comes up, and `references/` only when needed.
   A tiny fix loads nothing beyond the router.

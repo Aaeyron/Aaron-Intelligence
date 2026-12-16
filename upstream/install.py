@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the curated upstream skills ("the hands") that Aaron Intelligence AI routes to.
+"""Install the curated upstream skills ("the hands") that Aaron Intelligence routes to.
 
 Works on Windows (PowerShell), macOS and Linux. Needs Python 3.8+ and git.
 

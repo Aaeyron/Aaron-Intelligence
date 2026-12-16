@@ -1,14 +1,14 @@
 {
   "name": "aaeyron-strategy",
   "version": "0.1.0",
-  "description": "Aaron Intelligence AI - Feasibility and sustainability checks.",
+  "description": "Aaron Intelligence - Feasibility and sustainability checks.",
   "author": {
     "name": "Aaron Seth Nagtalon (Aaeyron)",
     "url": "https://github.com/Aaeyron"
   },
   "license": "MIT",
   "keywords": [
-    "aaron-intelligence-ai",
+    "aaron-intelligence",
     "skills"
   ]
 }

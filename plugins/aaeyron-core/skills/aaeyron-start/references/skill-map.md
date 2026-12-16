@@ -8,14 +8,14 @@ column overlaps: do not load it for that job unless the user names it.
 
 1. `DECISIONS.md`
 2. `aaeyron-start` (the only router)
-3. the Aaron Intelligence AI gate for the current step
+3. the Aaron Intelligence gate for the current step
 4. the upstream skill chosen below for that step
 
 If an upstream skill triggered first on a build or change request (for example
 `test-driven-development`, which claims "any feature"), go through `aaeyron-start` first,
 then use that skill at its step. A tiny request may go straight to the skill it needs.
 
-## Brain: Aaron Intelligence AI (decide and check)
+## Brain: Aaron Intelligence (decide and check)
 
 | Job | Skill | When |
 |---|---|---|

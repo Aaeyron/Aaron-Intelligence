@@ -1,38 +1,38 @@
 {
-  "name": "aaron-intelligence-ai",
+  "name": "aaron-intelligence",
   "owner": {
     "name": "Aaron Seth Nagtalon (Aaeyron)",
     "url": "https://github.com/Aaeyron"
   },
   "metadata": {
-    "description": "Aaron Intelligence AI, Aaeyron's Skills: agent skills that take a one-line idea to a ship-ready web, mobile or AI app. They pick the simplest stack, use the least AI that works, block over-engineering and check the work before launch.",
+    "description": "Aaron Intelligence, Aaeyron's Skills: agent skills that take a one-line idea to a ship-ready web, mobile or AI app. They pick the simplest stack, use the least AI that works, block over-engineering and check the work before launch.",
     "version": "0.1.0"
   },
   "plugins": [
     {
       "name": "aaeyron-core",
       "source": "./plugins/aaeyron-core",
-      "description": "Aaron Intelligence AI core: router, stack decider, AI ladder, scope guard, output auditor and ship check. Install this first."
+      "description": "Aaron Intelligence core: router, stack decider, AI ladder, scope guard, output auditor and ship check. Install this first."
     },
     {
       "name": "aaeyron-strategy",
       "source": "./plugins/aaeyron-strategy",
-      "description": "Aaron Intelligence AI strategy: feasibility and sustainability (cost, maintainability, green) checks."
+      "description": "Aaron Intelligence strategy: feasibility and sustainability (cost, maintainability, green) checks."
     },
     {
       "name": "aaeyron-llm",
       "source": "./plugins/aaeyron-llm",
-      "description": "Aaron Intelligence AI LLM: safety baseline and eval gate for any LLM or AI feature inside an app."
+      "description": "Aaron Intelligence LLM: safety baseline and eval gate for any LLM or AI feature inside an app."
     },
     {
       "name": "aaeyron-behavior",
       "source": "./plugins/aaeyron-behavior",
-      "description": "Aaron Intelligence AI behavior: personas, analytics events and how real users will use the product."
+      "description": "Aaron Intelligence behavior: personas, analytics events and how real users will use the product."
     },
     {
       "name": "aaeyron-mobile",
       "source": "./plugins/aaeyron-mobile",
-      "description": "Aaron Intelligence AI mobile: Flutter app building, the gap no official pack covers."
+      "description": "Aaron Intelligence mobile: Flutter app building, the gap no official pack covers."
     }
   ]
 }

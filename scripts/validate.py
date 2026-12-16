@@ -112,7 +112,7 @@ def main():
         errors.append("upstream.json: profiles must include 'core'")
     for e in up["skills"]:
         if e["skill"] in seen:
-            errors.append(f"upstream skill '{e['skill']}' clashes with an Aaron Intelligence AI skill name")
+            errors.append(f"upstream skill '{e['skill']}' clashes with an Aaron Intelligence skill name")
         if e.get("profile") not in profiles:
             errors.append(f"upstream skill '{e['skill']}': profile '{e.get('profile')}' is not in profiles")
 

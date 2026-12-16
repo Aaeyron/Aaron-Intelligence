@@ -1,6 +1,6 @@
 ---
 name: aaeyron-start
-description: Entry point of Aaron Intelligence AI. Use at the start of any request to build, add to, or change a web app, mobile app, API, LLM or AI feature, or ML model, from a one-line idea to a feature in an existing repo, before planning or writing code. Classifies the request, sizes the process to it, and routes to the right skills.
+description: Entry point of Aaron Intelligence. Use at the start of any request to build, add to, or change a web app, mobile app, API, LLM or AI feature, or ML model, from a one-line idea to a feature in an existing repo, before planning or writing code. Classifies the request, sizes the process to it, and routes to the right skills.
 ---
 
 # aaeyron-start: the router
@@ -100,7 +100,7 @@ Save tokens on reading and writing, never on which gates run. Skipping a require
 to save tokens is a bug.
 
 - Load each skill when its step comes up, not the whole path up front; open `references/`
-  only when a skill sends you there. Tiny path: load no other Aaron Intelligence AI skill.
+  only when a skill sends you there. Tiny path: load no other Aaron Intelligence skill.
 - `DECISIONS.md` is the project's memory: read it once and trust it instead of
   re-deriving the stack, AI level or scope.
 - Search, then open only the part of a file you need; never re-read an unchanged file.
