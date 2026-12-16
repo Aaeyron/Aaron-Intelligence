@@ -5,37 +5,37 @@ description: Checks whether a product idea or big feature can realistically be b
 
 # feasibility-check
 
-Answer "can this be built, by these people, by this date, for this money?" honestly, then
-shape the idea into something that can.
+Answer honestly: "can this be built, by these people, by this date, for this money?"
+Then shape the idea into something that can.
 
-## Gather (ask only what is missing)
+## Find out (ask only what is missing)
 
-- Deadline and hours per week available
+- The deadline, and how many hours per week are available
 - Who builds it and what they already know
-- Budget per month (hosting, APIs, devices)
-- Data: does the needed data exist, is it accessible, is it legal to use?
-- Hard dependencies: third-party APIs, hardware, approvals, app-store review
+- Monthly budget (hosting, APIs, devices)
+- Data: does the needed data exist, can you get it, and is it legal to use?
+- Things you depend on: outside APIs, hardware, approvals, app store review
 
-## Assess five risks
+## Rate five risks
 
-| Risk | Question | Rate |
+| Risk | Question | Rating |
 |---|---|---|
-| Technical | Has anyone built this kind of thing with this stack? Any unknown piece? | low / med / high |
-| Data | Do we have the data, in the right shape and amount, with permission? | |
-| Time | Does the task list fit the hours, with 30% buffer? | |
-| Skill | Does the team know the stack, or is learning on the critical path? | |
-| External | API limits, pricing, approvals, app-store review times | |
+| Technical | Has anyone built something like this with these tools? Is any part unknown? | low / med / high |
+| Data | Do we have the data, in the right form and amount, with permission? | |
+| Time | Do the tasks fit the available hours, with 30% extra time for surprises? | |
+| Skill | Does the team know the tools, or must they learn something before they can finish? | |
+| Outside | API limits, pricing, approvals, app store review times | |
 
-For every high risk, propose a **spike**: the smallest experiment (an hour to a day) that
-proves or kills it. Spikes run first.
+For every high risk, suggest a **spike**: the smallest test (an hour to a day) that
+proves the risky part works or shows it does not. Spikes run first.
 
-## Cut to an MVP
+## Cut it down to an MVP
 
 1. List every feature the user mentioned.
-2. Mark each: **must** (the product fails without it), **should**, **later**.
-3. The MVP is the musts only, plus the smallest version of each must.
-4. Estimate the musts in half-days. If they do not fit with buffer, cut again or say plainly
-   that the deadline is not realistic and what would make it realistic.
+2. Mark each one: **must** (the product fails without it), **should**, or **later**.
+3. The MVP is the musts only, each in its smallest version.
+4. Estimate the musts in half-days. If they don't fit with the extra time, cut again, or
+   say plainly that the deadline is not realistic and what would make it realistic.
 
 ## Output
 
@@ -48,4 +48,4 @@ Later: <list>
 Estimate: <half-days> vs available <half-days>
 ```
 
-Record the MVP boundary in `DECISIONS.md`. Hand to `stack-decider`.
+Write what is in and out of the MVP in `DECISIONS.md`. Then go to `stack-decider`.

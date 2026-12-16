@@ -1,8 +1,8 @@
 # Credits
 
-Aaron Intelligence decides; these projects do much of the doing. They are installed from their
+Aaron Intelligence makes the decisions; these projects do much of the building. They are installed from their
 own repositories by `external-skills/install.py`, not copied here, and each keeps its own license.
-Check each repository's LICENSE file before redistributing any of their content.
+Check each repository's LICENSE file before sharing copies of any of their content.
 
 | Skill(s) | Project | Author |
 |---|---|---|
@@ -16,6 +16,6 @@ Check each repository's LICENSE file before redistributing any of their content.
 | trl-training | [huggingface/skills](https://github.com/huggingface/skills) | Hugging Face |
 
 Ideas that shaped the Aaron Intelligence skills themselves: the Agent Skills specification
-([agentskills.io](https://agentskills.io)), superpowers' "process before implementation" and
-verification discipline, Matt Pocock's grilling approach, and Addy Osmani's
-define-plan-build-verify-ship lifecycle. The Aaron Intelligence text is original.
+([agentskills.io](https://agentskills.io)), superpowers' habits of planning before building and
+proving work before calling it done, Matt Pocock's method of asking tough questions, and
+Addy Osmani's define, plan, build, check, ship steps. The Aaron Intelligence text is original.

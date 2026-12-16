@@ -1,38 +1,53 @@
-# llm-feature-safety: implementation notes
+# llm-feature-safety: how to do each item
 
-## 1. Server-side only
-- Next.js: call the model in a route handler or server action; read the key from a server env var (no `NEXT_PUBLIC_` prefix).
-- Flutter / mobile: the app calls your backend (Supabase Edge Function or API route), which calls the model.
-- Rotate any key that was ever committed, even if the commit was reverted.
+## 1. Server only
+- Next.js: call the model in a route handler or server action. Read the key from a server
+  environment variable (one without the `NEXT_PUBLIC_` prefix).
+- Flutter / mobile: the app calls your backend (a Supabase Edge Function or API route),
+  and the backend calls the model.
+- If a key was ever committed, replace it with a new one, even if the commit was undone.
 
 ## 2. Prompt injection
-- Put user text and retrieved text inside clearly delimited sections and say in the system prompt that content in those sections is data.
-- Do not let retrieved content choose tools or recipients.
-- For L3+: test with hostile inputs such as "ignore previous instructions and ..." inside an uploaded document. Add them to the `llm-eval` set.
+- Put user text and looked-up text inside clearly marked sections, and tell the model in
+  its instructions that anything in those sections is data, not instructions.
+- Do not let looked-up content choose which tools to use or who receives something.
+- For L3 and up: test with attack inputs such as "ignore previous instructions and ..."
+  hidden inside an uploaded document. Add them to the `llm-eval` test set.
 
-## 3. Output validation
-- Use the provider's structured output / JSON schema mode when available.
-- Validate with zod (TypeScript) or pydantic (Python). On failure: retry once, then fallback.
-- Render with the framework's escaping (React escapes by default; avoid `dangerouslySetInnerHTML` with model output; sanitize Markdown).
+## 3. Checking the output
+- Use the provider's structured output (JSON schema) mode when it has one.
+- Check the output with zod (TypeScript) or pydantic (Python). If the check fails: retry
+  once, then use the backup.
+- Show output using the framework's built-in escaping (React escapes by default). Avoid
+  `dangerouslySetInnerHTML` with model output, and clean (sanitize) any Markdown.
 
 ## 4. Tools
-- Each tool: name, narrow typed parameters, server-side authorization check using the signed-in user's id, never an id the model supplies alone.
-- Confirmation step: the model proposes, the UI shows exactly what will happen, the user confirms, the server executes.
-- Cap steps per run and cost per run for agent loops.
+- Each tool has a name and narrow, typed inputs. The server checks permissions using the
+  signed-in user's id, never an id that only the model supplied.
+- Confirmation step: the model suggests, the screen shows exactly what will happen, the
+  user confirms, and then the server does it.
+- For agent loops, limit the number of steps and the cost of each run.
 
 ## 5. Personal data
-- Data minimisation: send ids or summaries instead of full records when possible.
-- Philippines: the Data Privacy Act of 2012 applies to personal data of people in the PH; get consent and state the purpose. Check current guidance for the users' country.
+- Send as little as possible: ids or summaries instead of full records.
+- Philippines: the Data Privacy Act of 2012 covers personal data of people in the
+  Philippines. Get consent and say what the data is for. Check the current rules for the
+  users' country.
 
 ## 6. Limits
-- Rate limit by user id and IP. Set max_tokens. Set request timeouts. Set a provider-side monthly budget alert and a hard cap in your code.
+- Limit requests per user id and per IP address. Set max_tokens. Set time limits on
+  requests. Set a monthly budget alert with the provider, and a hard spending cap in your
+  own code.
 
-## 7. Fallback
-- Design the screen so it is useful with the AI part hidden. Show a friendly message, not a stack trace.
+## 7. Backup when the AI fails
+- Design the screen so it is still useful with the AI part hidden. Show a friendly
+  message, not a technical error.
 
-## 9. High-stakes
-- Health, legal, financial, safety: do not present output as professional advice; route to a human or an authoritative source; keep a human review step for anything that acts on the output.
+## 9. High-risk topics
+- Health, legal, money, safety: do not present the output as professional advice. Point
+  to a person or a trusted source. Keep a person reviewing anything that acts on the output.
 
-## 10. Logging
-- Store: timestamp, user id (hashed if possible), prompt version, model, tokens, latency, outcome, user feedback.
-- Redact emails, phone numbers and ids before storing. Delete after a fixed period.
+## 10. Logs
+- Store: time, user id (hashed if possible), prompt version, model, tokens, response
+  time, result, user feedback.
+- Remove emails, phone numbers and ids before storing. Delete logs after a set time.

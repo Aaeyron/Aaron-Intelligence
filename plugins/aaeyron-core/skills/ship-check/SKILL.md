@@ -5,41 +5,44 @@ description: Final release gate before an app, feature or AI capability goes to 
 
 # ship-check
 
-The last gate. Run every check, report honestly, and block on anything that could hurt
-users or leak data. Cosmetic issues do not block.
+The last check before launch. Run every check, report honestly, and stop the launch for
+anything that could hurt users or leak data. Small visual issues do not stop it.
 
-## Blocking checks
+## Checks that stop the launch
 
-1. **Tests:** the full suite passes locally and in CI. Run it now.
-2. **Audit:** `output-auditor` verdict is PASS or PASS WITH GAPS with only non-critical gaps.
-3. **Secrets:** no keys in the repo or client bundle; `.env` is gitignored; production
-   keys differ from development keys.
-4. **Data:** Row Level Security (or equivalent) on every user-data table; personal data
-   is only collected if the spec needs it.
-5. **Security review:** run `differential-review` (Trail of Bits) if installed, else review
-   the diff for injection, broken access control, unsafe uploads and open redirects.
-6. **AI features:** `llm-feature-safety` checklist complete and the `llm-eval` pass
-   threshold met on the latest prompt or model.
-7. **Rollback:** you know how to undo this release (previous deploy, migration down, flag).
+1. **Tests:** all tests pass on your computer and in CI (the automatic checks on each
+   push). Run them now.
+2. **Audit:** the `output-auditor` result is PASS, or PASS WITH GAPS where no gap is serious.
+3. **Secrets:** no keys in the repo or in the app code sent to users; `.env` is in
+   `.gitignore`; live (production) keys are different from test (development) keys.
+4. **Data:** Row Level Security (or the same kind of protection) is on for every table
+   with user data; personal data is collected only if the spec needs it.
+5. **Security review:** run `differential-review` (Trail of Bits) if installed. If not,
+   check the changes for injection, broken access control, unsafe file uploads and open
+   redirects.
+6. **AI features:** the `llm-feature-safety` checklist is complete and the latest prompt
+   or model meets the `llm-eval` passing score.
+7. **Undo plan:** you know how to undo this release (go back to the previous deploy, undo
+   the database migration, or turn off a feature flag).
 
-## Non-blocking checks (report, do not block)
+## Checks to report (they do not stop the launch)
 
-- `web-design-guidelines` or accessibility audit findings
-- performance (Lighthouse or equivalent) for key pages
+- `web-design-guidelines` or accessibility check findings
+- speed of the main pages (Lighthouse or similar)
 - `sustainability-check` cost estimate reviewed
-- analytics events from `behavior-insights` firing
-- README has run and deploy steps
+- analytics events from `behavior-insights` are being recorded
+- the README explains how to run and deploy the app
 
 If `shipping-and-launch` (addyosmani) is installed, use its launch checklist for the
-rollout itself.
+release itself.
 
 ## Output
 
 ```
 Ship verdict: GO / GO WITH NOTES / NO-GO
 Blocking: <failed items with how to fix>
-Notes: <non-blocking findings>
-Rollback: <how>
+Notes: <findings that do not block>
+Rollback: <how to undo>
 ```
 
-Update `DECISIONS.md` with the release date and anything accepted as a known gap.
+Add the release date and any known gaps you accepted to `DECISIONS.md`.

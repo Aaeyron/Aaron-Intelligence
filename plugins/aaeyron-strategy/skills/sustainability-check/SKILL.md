@@ -5,44 +5,46 @@ description: Estimates the running cost, maintenance load and environmental foot
 
 # sustainability-check
 
-A product that cannot pay its bills or be maintained after the builder leaves is not done.
-Check three things: money, maintenance, footprint.
+A product is not done if it cannot pay its bills, or if nobody can keep it running after
+the builder leaves. Check three things: money, upkeep and environmental impact.
 
 ## 1. Money: monthly running cost
 
-Build a small table with assumptions stated (users per month, requests per user):
+Make a small table and write down your assumptions (users per month, requests per user):
 
 | Item | Unit price (check the provider's current pricing page) | Usage | Monthly |
 |---|---|---|---|
 | Hosting | | | |
 | Database / storage | | | |
 | LLM tokens: input + output | | requests x tokens | |
-| Embeddings | | | |
+| Embeddings (turning text into vectors for AI search) | | | |
 | Other APIs | | | |
 
-Always look up current prices rather than guessing; mark any number you could not verify.
+Always look up today's prices instead of guessing. Mark any number you could not check.
 
-Cost levers for AI features, cheapest first:
-- Do not call the LLM when L0 logic answers (see `ai-ladder`).
+Ways to lower AI costs, cheapest first:
+- Don't call the LLM when plain code (L0) can answer (see `ai-ladder`).
 - Use the smallest model that passes `llm-eval`.
-- Cache identical requests; cap output tokens; trim context.
-- Batch non-urgent jobs.
-- Set a hard monthly spend limit and per-user rate limits.
+- Save and reuse answers to identical requests; limit output tokens; send less text.
+- Group jobs that are not urgent and run them together.
+- Set a hard monthly spending limit and limits on requests per user.
 
-## 2. Maintenance: who keeps it alive
+## 2. Upkeep: who keeps it running
 
-- Bus factor: can one other person run, deploy and fix it from the README?
-- Dependency count and how many are unmaintained or pre-1.0.
-- Free tiers that pause or expire (projects that sleep after inactivity) and what happens then.
-- Accounts owned by the client or organization, not a personal account, for client work.
-- Backups and how to restore them.
+- If the builder is gone, can one other person run, deploy and fix it using only the README?
+- How many libraries it depends on, and how many are no longer updated or still early
+  versions (before 1.0).
+- Free plans that pause or end (projects that sleep when unused), and what happens then.
+- For client work: accounts are owned by the client or organization, not a personal account.
+- Backups, and how to restore them.
 
-## 3. Footprint: greener choices
+## 3. Environmental impact: greener choices
 
-- Smaller models and fewer calls (the same levers as cost).
-- Avoid always-on servers for low traffic; prefer serverless or scale-to-zero.
-- Compress images, lazy-load media, cache static pages.
-- Choose a hosting region near the users.
+- Smaller models and fewer AI calls (the same steps that cut cost).
+- For low traffic, avoid servers that run all the time; use serverless hosting or hosting
+  that shuts down when unused.
+- Compress images, load media only when needed, and cache pages that don't change.
+- Host in a region close to the users.
 
 ## Output
 
@@ -53,4 +55,4 @@ Maintenance risks: <list>
 Greener / cheaper options: <list>
 ```
 
-Record accepted costs and limits in `DECISIONS.md`.
+Write the accepted costs and limits in `DECISIONS.md`.

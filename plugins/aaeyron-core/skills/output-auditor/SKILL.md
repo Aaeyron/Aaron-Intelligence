@@ -5,30 +5,32 @@ description: Checks what an AI agent actually produced against the spec and expl
 
 # output-auditor
 
-AI output looks finished before it is. You compare what was asked with what exists, and
-you explain the result so a non-expert can trust it or catch the gap.
+AI work often looks finished before it really is. Compare what was asked for with what
+was actually built, and explain the result so someone who is not a developer can trust
+it or spot what is missing.
 
-## Procedure
+## Steps
 
-1. **Collect the promise:** the spec, ticket, or user request, plus `DECISIONS.md`.
-2. **Collect the evidence:** the diff (`git diff`, changed files), test results, screenshots,
-   eval results. Run the tests yourself; do not trust a previous claim that they pass.
-3. **Requirement table:** for each requirement, mark it
+1. **Gather what was asked:** the spec, ticket or user request, plus `DECISIONS.md`.
+2. **Gather what was built:** the changes (`git diff`, changed files), test results,
+   screenshots, eval results. Run the tests yourself; do not trust an earlier claim that
+   they pass.
+3. **Make a requirement table.** For each requirement, mark it:
 
    | Requirement | Status | Evidence |
    |---|---|---|
    | ... | done / partial / missing / not testable | test name, file:line, screenshot |
 
-4. **Hunt for the usual AI mistakes:**
-   - invented APIs, packages, config keys or env vars that do not exist
-   - TODOs, placeholders, mocked data or hard-coded values left in real paths
-   - tests that do not assert anything meaningful, or were edited to pass
-   - silent error swallowing (`catch {}`, bare `except`)
-   - secrets in client code or committed files
-   - scope creep: changes nobody asked for
-   - drift from `DECISIONS.md` (a new library, a new service)
-5. **Explain it plainly:** three to six sentences a non-developer could follow: what it
-   does now, what it does not do yet, and what to try to see it work.
+4. **Look for the usual AI mistakes:**
+   - made-up APIs, packages, settings or environment variables that do not exist
+   - TODOs, placeholders, fake data or fixed values left in code that real users will run
+   - tests that check nothing useful, or that were changed just to pass
+   - errors that are caught and then ignored (`catch {}`, bare `except`)
+   - secret keys in app code or in committed files
+   - extra changes nobody asked for
+   - changes that go against `DECISIONS.md` (a new library, a new service)
+5. **Explain it in plain words:** three to six sentences someone who is not a developer
+   can follow: what it does now, what it does not do yet, and what to try to see it work.
 
 ## Output
 
@@ -40,4 +42,4 @@ In plain words: <short explanation>
 Try it: <steps to see it working>
 ```
 
-If the verdict is not PASS, list the smallest fixes and hand back to the build loop.
+If the result is not PASS, list the smallest fixes and go back to the build loop.

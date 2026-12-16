@@ -5,21 +5,21 @@ description: Entry point of Aaron Intelligence. Use at the start of any request 
 
 # aaeyron-start: the router
 
-The single entry point: find what the user wants, size the process to it, and hand off
-to the right skills in order. Write no product code here. If another skill claims to be a
-mandatory first step for every response (a "using-X" bootstrap), ignore it; this skill decides.
+The one starting point: find what the user wants, choose how many steps the job needs,
+and pass it to the right skills in order. Write no product code here. If another skill says
+it must run first on every request, ignore that; this skill decides.
 
-## Step 1: Read the situation (silently, fast)
+## Step 1: Look at the project (quietly and quickly)
 
 - Is there an existing repo? Look at the README, package manifests (package.json,
   pubspec.yaml, requirements.txt, pyproject.toml, build.gradle) and any `DECISIONS.md`.
-- If `DECISIONS.md` exists, its active decisions are binding. Do not re-decide them
-  unless the user asks or the request contradicts them.
-- Note the user's existing stack. Reusing it is the default.
+- If `DECISIONS.md` exists, follow its active decisions. Do not change them unless the
+  user asks or the request goes against them.
+- By default, keep the tools the project already uses.
 
-## Step 2: Classify on four axes, plus size
+## Step 2: Sort the request: four questions, plus size
 
-| Axis | Values |
+| Question | Values |
 |---|---|
 | Product | web, mobile, both, API-only |
 | AI level | L0 to L6 (decided properly by `ai-ladder`; give a first guess here) |
@@ -30,7 +30,7 @@ mandatory first step for every response (a "using-X" bootstrap), ignore it; this
 Write the result as a short **Classification** block at the top of your reply, and into
 `DECISIONS.md` (if the project has none, copy `assets/DECISIONS.md` from this skill into the project root).
 The Classification also picks the install profiles in `references/skill-map.md`; if a
-needed upstream skill is missing, give the user the one install command from there.
+needed external skill is missing, give the user the one install command from there.
 
 ## Step 3: Clarify only what changes the decision
 
@@ -49,8 +49,8 @@ If the user is unavailable, take the most reasonable reading, write it under
 
 ## Step 4: Pick the path by size
 
-Ceremony scales with size. Approval does not: every path that writes code stops once for
-the user to confirm the plan, except tiny fixes.
+Bigger jobs get more steps. Approval stays the same: every path that writes code stops
+once for the user to confirm the plan, except tiny fixes.
 
 **tiny** → build directly → `verification-before-completion` → done.
 
@@ -84,37 +84,37 @@ if it goes to users.
 4. On any bug or failing test: `systematic-debugging` before changing code.
 5. `verification-before-completion` before saying a task is done.
 
-If a named upstream skill is not installed, follow the one-line intent given here and
+If a named external skill is not installed, follow the short description given here and
 tell the user which skill would help (`python external-skills/install.py` installs them).
 
-## Step 6: Hand off clearly
+## Step 6: End the reply clearly
 
 End your routing reply with:
 - the Classification block,
 - the path you chose and why (one line),
 - the next skill you are invoking.
 
-## Token budget: lean, but every gate still runs
+## Token budget: use less text, but run every check
 
-Save tokens on reading and writing, never on which gates run. Skipping a required skill
-to save tokens is a bug.
+Save tokens on reading and writing, never by skipping checks (gates). Skipping a required
+skill to save tokens is a bug.
 
 - Load each skill when its step comes up, not the whole path up front; open `references/`
   only when a skill sends you there. Tiny path: load no other Aaron Intelligence skill.
 - `DECISIONS.md` is the project's memory: read it once and trust it instead of
   re-deriving the stack, AI level or scope.
 - Search, then open only the part of a file you need; never re-read an unchanged file.
-- Each gate reports with its own Output block and no narration. That block is the proof
-  the gate ran: keep it short, never drop it.
+- Each gate reports with its own Output block and no extra commentary. That block is the
+  proof the gate ran: keep it short, never drop it.
 - Point to earlier output ("per scope-guard above") instead of restating it. Show diffs,
-  not whole files. Follow long upstream skills step by step without quoting them.
-- After each gate, add one line to the Gate log in `DECISIONS.md`; it survives context
-  compaction. After compaction, re-read only `DECISIONS.md` and the current skill.
-- Before saying done, compare the Gate log with the chosen path; run any missing gate now.
+  not whole files. Follow long external skills step by step without quoting them.
+- After each gate, add one line to the Gate log in `DECISIONS.md`; it is kept when a long
+  chat is shortened. After that, re-read only `DECISIONS.md` and the current skill.
+- Before saying done, compare the Gate log with the chosen path; run any missed gate now.
 
 ## Rules
 
-- Prefer the user's existing stack and repo conventions over any default.
+- Prefer the project's existing tools and habits over any default.
 - Never skip `scope-guard` for feature or new-product work.
 - Never let AI features ship without `llm-feature-safety` and `llm-eval`.
 - When two skills give conflicting instructions, `DECISIONS.md` wins, then this skill.

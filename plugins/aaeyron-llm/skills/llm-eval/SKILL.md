@@ -5,45 +5,45 @@ description: Builds and runs a small evaluation set for an LLM or ML feature so 
 
 # llm-eval
 
-An AI feature without an eval is a demo. The eval is also the evidence `ai-ladder` and
-`scope-guard` need before anything gets more complex.
+An AI feature that has never been tested (with an eval) is only a demo. The test results
+are also the proof `ai-ladder` and `scope-guard` need before anything gets more complex.
 
-## Build the eval set
+## Build the test set
 
 1. Collect **10 to 30 real or realistic inputs**. Mix:
-   - typical cases (most of them),
-   - edge cases (empty, very long, other language, Taglish, typos),
-   - adversarial cases (prompt injection, off-topic, requests the feature must refuse),
+   - normal cases (most of them),
+   - unusual cases (empty, very long, another language, Taglish, typos),
+   - attack cases (prompt injection, off-topic requests, requests the feature must refuse),
    - cases where the right answer is "I don't know" or "not in our data".
-2. For each, write the **expected output** or the **criteria** a good answer meets.
-3. Save as `evals/<feature>.jsonl` in the project, one case per line:
+2. For each one, write the **expected answer**, or the **criteria** a good answer meets.
+3. Save them as `evals/<feature>.jsonl` in the project, one case per line:
    `{"id": "...", "input": ..., "expected": ..., "criteria": ["..."], "tags": ["edge"]}`
 
 ## Choose how to score
 
-| Output type | Scoring |
+| Kind of output | How to score it |
 |---|---|
-| Label, number, JSON fields | exact or tolerance match in code |
-| Free text with known facts | code checks for required facts plus a rubric |
-| Open-ended text | rubric graded by a person, or by a model with a written rubric, spot-checked by a person |
-| Retrieval (RAG) | did the right source appear in the top results? Is the answer supported by it? |
+| Label, number, JSON fields | exact match (or close enough) checked by code |
+| Free text with known facts | code checks that the required facts are there, plus a scoring guide |
+| Open-ended text | a scoring guide applied by a person, or by a model with a written guide that a person spot-checks |
+| Search over your data (RAG) | did the right source show up in the top results? Does that source support the answer? |
 
-Set the **pass threshold** before running (for example 90% of typical cases and 100% of
-adversarial refusals).
+Set the **passing score** before running (for example 90% of normal cases and 100% of
+the cases that must be refused).
 
 ## Run it
 
 Write a small script (`evals/run_eval.py` or `.ts`) that runs every case through the real
-feature code path, scores it, and prints a table plus the overall pass rate. Store each
-run's results with the prompt version and model name so runs can be compared.
+feature code, scores it, and prints a table and the overall pass rate. Save each run's
+results with the prompt version and model name, so runs can be compared.
 
 ## Use the result
 
-- Pass → record the score in `DECISIONS.md`; `ship-check` can proceed.
-- Fail → look at the failing cases. Fix in this order: prompt and examples, then input
-  data, then retrieval, then a bigger model. Only after these fail, propose climbing the
-  ladder, with the failing cases as evidence.
-- Every bug report from real users becomes a new eval case.
+- Pass → write the score in `DECISIONS.md`; `ship-check` can go ahead.
+- Fail → look at the failing cases. Fix in this order: the prompt and examples, then the
+  input data, then the search over your data, then a bigger model. Only after all of these
+  fail, suggest moving up a level on the AI ladder, using the failing cases as proof.
+- Every bug report from real users becomes a new test case.
 
 ## Output
 

@@ -1,10 +1,10 @@
-# AGENTS.md: Aaron Intelligence fallback
+# AGENTS.md: guide for AI assistants that can't load skills
 
-For agents that do not load Agent Skills automatically. Read the matching SKILL.md before
-acting.
+For AI assistants that do not load skills on their own. Read the matching SKILL.md before
+doing the job.
 
 For any request to build or change an app, API, AI feature or ML model, start with
-`plugins/aaeyron-core/skills/aaeyron-start/SKILL.md` and follow its routing. Read each other skill only when its step comes up, and follow the "Token budget" section of
+`plugins/aaeyron-core/skills/aaeyron-start/SKILL.md` and follow its steps. Read each other skill only when its step comes up, and follow the "Token budget" section of
 `aaeyron-start`. When two skills could do the same job, use
 `plugins/aaeyron-core/skills/aaeyron-start/references/skill-map.md`.
 
@@ -28,9 +28,10 @@ For any request to build or change an app, API, AI feature or ML model, start wi
 - Token budget: SKILL.md under 1000 words (hard max 1500), description under 400 chars,
   since descriptions load in every session. Put detail used only in some cases in
   `references/`. The validator enforces this.
-- Save tokens on wording, never on gates: a skill's Output block is required evidence.
+- Save tokens by using fewer words, never by skipping checks: a skill's Output block is the
+  required proof that it ran.
 - `name` must match the folder name; descriptions say what the skill does and when to use it.
 - Every skill needs `evals/evals.json` with at least 3 cases.
 - Run `python scripts/validate.py` before committing.
-- Never copy upstream skill text into this repo; add it to `external-skills/skills.json`
+- Never copy external skill text into this repo; add it to `external-skills/skills.json`
   with a `profile`, and add it to `aaeyron-start/references/skill-map.md` (the validator checks).

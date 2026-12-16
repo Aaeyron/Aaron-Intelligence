@@ -5,37 +5,38 @@ description: Safety baseline for any LLM, chatbot, RAG, agent or AI feature insi
 
 # llm-feature-safety
 
-Treat the model as an untrusted component: its input can be hostile and its output can be
-wrong. Apply every item that fits the feature's rung (from `ai-ladder`). Details for each
-item are in `references/checklist.md`; read it when implementing or reviewing.
+Do not trust the AI model: what goes in can be an attack, and what comes out can be
+wrong. Apply every item that fits the feature's AI level (from `ai-ladder`). Details for
+each item are in `references/checklist.md`; read it when building or reviewing.
 
-## The baseline
+## The basic safety list
 
-1. **Server-side only.** API keys and model calls live on the server. Never in the browser,
+1. **Server only.** API keys and model calls stay on the server. Never in the browser,
    the mobile app, or a public repo.
-2. **Input handling.** Limit input length. Keep system instructions separate from user and
-   retrieved content. Treat retrieved documents, web pages and file contents as data, never
-   as instructions (prompt injection).
-3. **Output handling.** Validate structured output against a schema. Escape output before
-   rendering as HTML. Never execute model output as code, SQL or shell.
-4. **Least privilege tools (L3 and up).** Few tools, narrow parameters, read-only by default.
-   Any write, payment, message or delete needs explicit user confirmation in the UI.
-   Tools enforce the same authorization as the user; the model never gets admin rights.
-5. **Data protection.** Send the model only the fields it needs. Strip or mask personal
-   data where possible. Check the provider's data retention and training settings.
-   Tell users in plain words that AI processes their input.
-6. **Cost and abuse limits.** Per-user rate limits, max tokens, timeouts, and a monthly
-   spend cap.
-7. **Failure behavior.** A clear fallback when the model errors, times out or returns
-   invalid output. The app still works without the AI part.
-8. **Honest UI.** Label AI-generated content. Show sources for RAG answers. Make it easy to
-   correct or report a bad answer.
-9. **High-stakes content.** For health, legal, money, safety or minors: narrower scope,
-   stronger refusals, and human review where errors cause harm.
-10. **Logging.** Log prompts, outputs, tool calls and costs for debugging, with personal
-    data redacted and a retention limit.
+2. **Input.** Limit how long the input can be. Keep your own instructions to the model
+   separate from user text and from looked-up content. Treat documents, web pages and
+   file contents as data, never as instructions (this blocks prompt injection).
+3. **Output.** Check structured output against a schema. Escape output before showing it
+   as HTML. Never run model output as code, SQL or shell commands.
+4. **Give tools as little power as possible (L3 and up).** Few tools, narrow inputs,
+   read-only by default. Anything that writes, pays, sends a message or deletes needs the
+   user to confirm on screen. Tools follow the same permissions as the user; the model
+   never gets admin rights.
+5. **Data protection.** Send the model only the fields it needs. Remove or hide personal
+   data where possible. Check how long the AI provider keeps the data and whether it
+   trains on it. Tell users in plain words that AI processes what they type.
+6. **Cost and abuse limits.** Limits on requests per user, maximum tokens, time limits,
+   and a monthly spending cap.
+7. **When it fails.** Have a clear backup when the model errors, takes too long, or
+   returns bad output. The app still works without the AI part.
+8. **Honest screens.** Label AI-made content. Show sources for answers from your own data
+   (RAG). Make it easy to correct or report a bad answer.
+9. **High-risk topics.** For health, legal, money, safety or minors: a narrower scope,
+   firmer refusals, and a person reviewing where mistakes could cause harm.
+10. **Logs.** Log prompts, outputs, tool calls and costs for fixing problems, with
+    personal data removed and a time limit on how long logs are kept.
 
 ## Output
 
-A checklist with each item marked done, not applicable (with reason), or missing (with the
-fix). Any missing item from 1 to 4 blocks `ship-check`.
+A checklist with each item marked done, not applicable (with the reason), or missing
+(with the fix). Any missing item from 1 to 4 blocks `ship-check`.

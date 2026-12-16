@@ -5,53 +5,53 @@ description: Anti-over-engineering gate. Use after the stack and AI level are ch
 
 # scope-guard
 
-Your job is to keep the build as small as the problem. You approve, cut, or demand a
+Your job is to keep the build as small as the problem. You approve, cut, or ask for a
 written reason. You are not here to add things.
 
 ## The block list
 
-Each item below is blocked unless `DECISIONS.md` has an entry with evidence that the
-simpler option fails:
+Each item below is blocked unless `DECISIONS.md` has an entry with proof that the simpler
+option does not work:
 
-- Microservices, or more than one deployable backend
-- Kubernetes, custom servers, or self-managed infrastructure for an MVP
+- Microservices, or more than one backend app to deploy
+- Kubernetes, your own servers, or infrastructure you manage yourself, for an MVP
 - A second database, or a separate vector database
-- Message queues, event buses, or streaming platforms
-- GraphQL alongside REST, or a custom API layer that only proxies the database
-- Custom authentication instead of the platform's auth
-- Multi-agent systems; agent loops where one LLM call would do
-- Fine-tuning or training a model before an eval shows prompting fails
-- Self-hosting an LLM without a legal, offline or cost reason with numbers
-- Generic abstractions (plugin systems, repositories over an ORM, "framework within the
-  framework") with only one current use
-- Caching layers without a measured slow path
-- Supporting several platforms, languages or roles nobody has asked for yet
+- Message queues, event buses or streaming platforms
+- GraphQL next to REST, or an extra API layer that only passes requests to the database
+- Your own login system instead of the platform's built-in login (auth)
+- Systems with several agents; agent loops where one LLM call would do
+- Fine-tuning or training a model before a test (eval) shows prompting fails
+- Running your own LLM without a legal, offline or cost reason backed by numbers
+- General-purpose layers of code (plugin systems, extra wrappers around the database
+  library, "a framework inside the framework") that only one part of the app uses
+- Caching without a measured slow part to fix
+- Supporting extra platforms, languages or user roles that nobody has asked for yet
 
 ## The checks
 
-For the plan or diff in front of you, answer each:
+For the plan or the code changes in front of you, answer each:
 
-1. **Requirement trace:** does every component map to a stated requirement? Anything that
-   does not gets cut or moved to "Later".
-2. **Simpler option:** for each component, name the simpler option. Is there evidence it fails?
-3. **Two-way door:** can this be added later without a rewrite? If yes, add it later.
-4. **Builder fit:** can the people building this maintain it after the deadline?
-5. **Count:** services, databases, external APIs, and new dependencies. Each one costs money,
-   attack surface and maintenance. Justify every new one.
+1. **Linked to a need:** does every part match a stated requirement? Anything that does
+   not is cut or moved to "Later".
+2. **Simpler option:** for each part, name the simpler option. Is there proof it fails?
+3. **Can it wait:** can this be added later without rewriting things? If yes, add it later.
+4. **Fits the team:** can the people building this keep it running after the deadline?
+5. **Count:** services, databases, outside APIs and new libraries. Each one adds cost,
+   security risk and upkeep. Give a reason for every new one.
 
-## Verdict format
+## Result format
 
 ```
 Scope verdict: APPROVE / APPROVE WITH CUTS / BLOCK
 Cut: <item> -> <simpler replacement>
-Moved to Later: <item> (revisit when <signal>)
+Moved to Later: <item> (look again when <signal>)
 Needs evidence: <item> -> <what would justify it>
 ```
 
-Write cuts and exceptions to `DECISIONS.md`. A "Later" list in the spec is good: it keeps
+Write cuts and exceptions in `DECISIONS.md`. A "Later" list in the spec is good: it keeps
 ideas without building them.
 
-## Do not over-correct
+## Do not go too far
 
-Security, data protection, tests, backups, migrations, input validation and basic
+Security, data protection, tests, backups, database migrations, input checks and basic
 accessibility are never "over-engineering". Do not cut them.

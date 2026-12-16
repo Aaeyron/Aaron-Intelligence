@@ -5,47 +5,50 @@ description: Builds, structures, tests and releases Flutter mobile apps with saf
 
 # flutter-app
 
-Simple structure, few packages, testable from the start.
+Simple folders, few packages, and easy to test from the start.
 
 ## Defaults
 
-| Concern | Default | Switch only if |
+| Part | Default | Change only if |
 |---|---|---|
-| Structure | feature-first folders: `lib/features/<feature>/{data,logic,ui}`, plus `lib/core` | — |
-| State | Riverpod, or plain `ChangeNotifier` for small apps | existing app uses another |
-| Navigation | go_router | — |
+| Folders | one folder per feature: `lib/features/<feature>/{data,logic,ui}`, plus `lib/core` | — |
+| App state | Riverpod, or plain `ChangeNotifier` for small apps | the existing app uses something else |
+| Moving between screens | go_router | — |
 | Backend | supabase_flutter, or `http`/`dio` to your API | — |
-| Models | plain Dart classes with `fromJson`/`toJson`; add freezed only when models grow | — |
-| Local storage | shared_preferences for settings; drift or sqflite for offline data | — |
-| Secrets | none in the app; call your backend for anything needing a key | — |
-| Lints | flutter_lints (or very_good_analysis) from day one | — |
+| Data classes | plain Dart classes with `fromJson`/`toJson`; add freezed only when they get big | — |
+| Saving on the phone | shared_preferences for settings; drift or sqflite for offline data | — |
+| Secret keys | none in the app; call your backend for anything that needs a key | — |
+| Code style checks (lints) | flutter_lints (or very_good_analysis) from day one | — |
 
-Prefer first-party and widely used packages. Every new package needs a reason in
-`DECISIONS.md`; check its maintenance and platform support on pub.dev first.
+Prefer official and widely used packages. Every new package needs a reason in
+`DECISIONS.md`. Check on pub.dev first that it is still updated and supports your
+platforms.
 
 ## AI inside a Flutter app
 
-- Cloud LLM: the app calls your backend endpoint; the backend calls the model
-  (see `llm-feature-safety`). Never ship an API key in the app bundle.
-- On-device ML (OCR, classification): prefer platform ML kits or TFLite models with a
-  maintained plugin; test on a low-end Android device; measure app size and memory.
+- Cloud LLM: the app calls your backend, and the backend calls the model (see
+  `llm-feature-safety`). Never put an API key inside the app.
+- AI that runs on the phone (reading text from images, sorting into labels): prefer the
+  phone platform's ML kits, or TFLite models with a plugin that is still updated. Test on
+  a cheap Android phone, and check the app size and memory use.
 - Always show loading, error and offline states for AI calls.
 
 ## Build loop
 
-1. Write the model and logic with unit tests (`flutter test`).
-2. Build the UI; add a widget test for the main path of each screen.
-3. Handle loading, empty, error and offline states on every data screen.
-4. Accessibility: `Semantics` labels on icon buttons, sufficient contrast, text scaling up
-   to 200% without overflow, minimum 48x48 tap targets.
+1. Write the data classes and logic with unit tests (`flutter test`).
+2. Build the screens; add a widget test for the main path of each screen.
+3. Handle loading, empty, error and offline states on every screen that shows data.
+4. Accessibility: `Semantics` labels on icon buttons, enough color contrast, text that can
+   grow to 200% without breaking the layout, and tap areas of at least 48x48.
 5. Run `flutter analyze` with zero warnings before calling a task done.
 
 ## Release checklist
 
-- App id, name, icons and splash set; versionCode / build number bumped.
-- Android: release signing configured, keystore NOT in the repo; minify tested.
-- iOS: bundle id, signing team, permission strings (camera, photos, location) written in
-  plain words.
-- Permissions requested only when the feature is used, with a reason screen.
-- Privacy policy URL ready (stores require it when you collect data).
-- Test the release build on a real device, not only debug.
+- App id, name, icons and splash screen set; version number / build number increased.
+- Android: release signing set up, the signing key file NOT in the repo; code shrinking
+  (minify) tested.
+- iOS: bundle id, signing team, and permission messages (camera, photos, location)
+  written in plain words.
+- Ask for permissions only when the feature is used, with a screen explaining why.
+- A privacy policy link ready (app stores require it when you collect data).
+- Test the release version on a real phone, not only the debug version.
