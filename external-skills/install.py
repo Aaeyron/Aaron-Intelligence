@@ -3,14 +3,14 @@
 
 Works on Windows (PowerShell), macOS and Linux. Needs Python 3.8+ and git.
 
-  python upstream/install.py                  # install into ~/.claude/skills (all projects)
-  python upstream/install.py --profile web --project .   # core + web skills, this project only
-  python upstream/install.py --list-profiles  # show profiles and when to pick each
-  python upstream/install.py --project .      # install into ./.claude/skills (this project only)
-  python upstream/install.py --skip-optional  # leave out Expo, extra security and ML skills
-  python upstream/install.py --only grill-me frontend-design
-  python upstream/install.py --pin            # write the current commit SHAs into upstream.json
-  python upstream/install.py --dry-run        # show what would happen
+  python external-skills/install.py                  # install into ~/.claude/skills (all projects)
+  python external-skills/install.py --profile web --project .   # core + web skills, this project only
+  python external-skills/install.py --list-profiles  # show profiles and when to pick each
+  python external-skills/install.py --project .      # install into ./.claude/skills (this project only)
+  python external-skills/install.py --skip-optional  # leave out Expo, extra security and ML skills
+  python external-skills/install.py --only grill-me frontend-design
+  python external-skills/install.py --pin            # write the current commit SHAs into skills.json
+  python external-skills/install.py --dry-run        # show what would happen
 
 Skills are found by the `name:` in their SKILL.md, so upstream folder moves do not break it.
 Third-party skills can run code: read each one before you use it.
@@ -25,7 +25,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MANIFEST = HERE / "upstream.json"
+MANIFEST = HERE / "skills.json"
 
 
 def run(cmd, cwd=None):
@@ -66,7 +66,7 @@ def main():
     ap.add_argument("--list-profiles", action="store_true")
     ap.add_argument("--skip-optional", action="store_true")
     ap.add_argument("--only", nargs="+", metavar="SKILL", help="install only these skill names")
-    ap.add_argument("--pin", action="store_true", help="save fetched commit SHAs back into upstream.json")
+    ap.add_argument("--pin", action="store_true", help="save fetched commit SHAs back into skills.json")
     ap.add_argument("--force", action="store_true", help="overwrite skills that are already installed")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -140,12 +140,12 @@ def main():
 
     if a.pin and not a.dry_run:
         MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        print("\nPinned commit SHAs written to upstream.json")
+        print("\nPinned commit SHAs written to skills.json")
 
     print(f"\nInstalled {len(ok)}, already present {len(skipped)}, failed {len(failed)}")
     if failed:
         print("Failed: " + ", ".join(failed))
-        print("Check the skill name in that repo and update upstream.json.")
+        print("Check the skill name in that repo and update skills.json.")
     print("Restart your agent session so it picks up the new skills.")
     return 1 if failed else 0
 

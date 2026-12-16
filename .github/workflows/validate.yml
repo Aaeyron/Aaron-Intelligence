@@ -15,4 +15,4 @@ jobs:
       - name: Validate skills, plugins and marketplace
         run: python scripts/validate.py
       - name: Check upstream installer resolves every skill
-        run: python upstream/install.py --project /tmp/upstream-check
+        run: python external-skills/install.py --project /tmp/upstream-check

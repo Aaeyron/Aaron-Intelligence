@@ -32,5 +32,5 @@ For any request to build or change an app, API, AI feature or ML model, start wi
 - `name` must match the folder name; descriptions say what the skill does and when to use it.
 - Every skill needs `evals/evals.json` with at least 3 cases.
 - Run `python scripts/validate.py` before committing.
-- Never copy upstream skill text into this repo; add it to `upstream/upstream.json`
+- Never copy upstream skill text into this repo; add it to `external-skills/skills.json`
   with a `profile`, and add it to `aaeyron-start/references/skill-map.md` (the validator checks).

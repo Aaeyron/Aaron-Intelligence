@@ -80,5 +80,5 @@ AI levels L1 to L4 need no extra upstream skill: `ai-ladder`, `llm-feature-safet
 `llm-eval` cover them. If a needed skill is missing, suggest:
 
 ```
-python upstream/install.py --profile web security --project .
+python external-skills/install.py --profile web security --project .
 ```

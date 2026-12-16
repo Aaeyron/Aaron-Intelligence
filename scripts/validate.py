@@ -106,10 +106,10 @@ def main():
             seen.add(s.parent.name)
             check_skill(s.parent)
 
-    up = json.loads((ROOT / "upstream" / "upstream.json").read_text(encoding="utf-8"))
+    up = json.loads((ROOT / "external-skills" / "skills.json").read_text(encoding="utf-8"))
     profiles = up.get("profiles", {})
     if "core" not in profiles:
-        errors.append("upstream.json: profiles must include 'core'")
+        errors.append("external-skills/skills.json: profiles must include 'core'")
     for e in up["skills"]:
         if e["skill"] in seen:
             errors.append(f"upstream skill '{e['skill']}' clashes with an Aaron Intelligence skill name")

@@ -54,8 +54,34 @@ any agent that supports the open [Agent Skills](https://agentskills.io) format.
 | aaeyron-behavior | `behavior-insights` | Personas, predicted behavior, analytics events |
 | aaeyron-mobile | `flutter-app` | Flutter structure, AI-in-app, tests, store release |
 
-The curated upstream skills it routes to are listed in [`upstream/upstream.json`](upstream/upstream.json)
+The curated upstream skills it routes to are listed in [`external-skills/skills.json`](external-skills/skills.json)
 and credited in [CREDITS.md](CREDITS.md).
+
+## What's in this repo
+
+```
+Aaron-Intelligence/
+├── .claude-plugin/marketplace.json   Plugin catalog: what /plugin marketplace add reads
+├── plugins/                          The brain: Aaron Intelligence's own skills
+│   └── aaeyron-<area>/               One installable plugin per area (core, strategy, llm, behavior, mobile)
+│       ├── .claude-plugin/plugin.json    Plugin name, version, description
+│       └── skills/<skill-name>/          One skill
+│           ├── SKILL.md                  The instructions the agent reads
+│           ├── evals/evals.json          Test prompts and expected behavior
+│           ├── references/               Extra detail, read only when needed
+│           └── assets/                   Files the skill copies into your project
+├── external-skills/                  The hands: best-in-class skills from other repos
+│   ├── skills.json                   Which skills, from which repo, pinned commit, profile
+│   └── install.py                    Downloads and installs them
+├── scripts/validate.py               Checks every skill and the repo rules (runs in CI)
+├── .github/workflows/validate.yml    CI: runs the validator and the installer on each push
+├── AGENTS.md                         Fallback guide for agents that don't load skills
+├── CREDITS.md                        Authors and licenses of the external skills
+└── LICENSE                           MIT
+```
+
+Folder and file names inside `plugins/` follow the Claude Code plugin and Agent Skills
+format, so they cannot be renamed freely: a skill's folder name must match its `name:`.
 
 ## Install
 
@@ -75,9 +101,9 @@ Other agents: `npx skills add Aaeyron/Aaron-Intelligence`
 ```
 git clone https://github.com/Aaeyron/Aaron-Intelligence
 cd Aaron-Intelligence
-python upstream/install.py                 # all projects (~/.claude/skills)
-python upstream/install.py --project PATH  # one project only
-python upstream/install.py --skip-optional # leave out Expo, extra security, ML training
+python external-skills/install.py                 # all projects (~/.claude/skills)
+python external-skills/install.py --project PATH  # one project only
+python external-skills/install.py --skip-optional # leave out Expo, extra security, ML training
 ```
 
 Then restart your agent session.
@@ -95,9 +121,9 @@ missing from the map.
 Install only what a project needs. `core` is always included:
 
 ```
-python upstream/install.py --list-profiles
-python upstream/install.py --profile web security --project .   # web app with sensitive data
-python upstream/install.py --profile mobile ml --project .       # Expo app that fine-tunes a model
+python external-skills/install.py --list-profiles
+python external-skills/install.py --profile web security --project .   # web app with sensitive data
+python external-skills/install.py --profile mobile ml --project .       # Expo app that fine-tunes a model
 ```
 
 Profiles: `web`, `mobile` (Expo), `ml` (AI level L5-L6), `security` (sensitive data or a
@@ -124,7 +150,7 @@ Aaron Intelligence saves tokens on reading and writing, never on checks:
 
 ```
 python scripts/validate.py          # format and repo rules (also runs in CI)
-python upstream/install.py --pin    # pin upstream skills to the commits you tested
+python external-skills/install.py --pin    # pin upstream skills to the commits you tested
 ```
 
 Each skill has `evals/evals.json` with test prompts and expected behavior. Use the

@@ -1,7 +1,7 @@
 # Credits
 
 Aaron Intelligence decides; these projects do much of the doing. They are installed from their
-own repositories by `upstream/install.py`, not copied here, and each keeps its own license.
+own repositories by `external-skills/install.py`, not copied here, and each keeps its own license.
 Check each repository's LICENSE file before redistributing any of their content.
 
 | Skill(s) | Project | Author |

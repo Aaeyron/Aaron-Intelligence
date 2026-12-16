@@ -85,7 +85,7 @@ if it goes to users.
 5. `verification-before-completion` before saying a task is done.
 
 If a named upstream skill is not installed, follow the one-line intent given here and
-tell the user which skill would help (`python upstream/install.py` installs them).
+tell the user which skill would help (`python external-skills/install.py` installs them).
 
 ## Step 6: Hand off clearly
 
