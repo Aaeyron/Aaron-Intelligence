@@ -1,0 +1,22 @@
+{
+  "_comment": "The 'hands' of AaeyronSkills: one curated upstream skill per job. 'ref' is a branch, tag or commit. Replace 'main' with a commit SHA to pin (python upstream/install.py --pin does it for you). Check each repo's LICENSE before redistributing anything; this repo installs them, it does not copy them.",
+  "skills": [
+    { "slot": "clarify-prompt",        "skill": "grill-me",                       "repo": "mattpocock/skills",        "ref": "main" },
+    { "slot": "spec",                  "skill": "to-spec",                        "repo": "mattpocock/skills",        "ref": "main" },
+    { "slot": "tickets",               "skill": "to-tickets",                     "repo": "mattpocock/skills",        "ref": "main" },
+    { "slot": "small-increments",      "skill": "incremental-implementation",     "repo": "addyosmani/agent-skills",  "ref": "main" },
+    { "slot": "tdd",                   "skill": "test-driven-development",        "repo": "obra/superpowers",         "ref": "main" },
+    { "slot": "debugging",             "skill": "systematic-debugging",           "repo": "obra/superpowers",         "ref": "main" },
+    { "slot": "done-means-done",       "skill": "verification-before-completion", "repo": "obra/superpowers",         "ref": "main" },
+    { "slot": "ui-direction",          "skill": "frontend-design",                "repo": "anthropics/skills",        "ref": "main" },
+    { "slot": "ui-audit",              "skill": "web-design-guidelines",          "repo": "vercel-labs/agent-skills", "ref": "main" },
+    { "slot": "react-next",            "skill": "vercel-react-best-practices",    "repo": "vercel-labs/agent-skills", "ref": "main" },
+    { "slot": "e2e-testing",           "skill": "webapp-testing",                 "repo": "anthropics/skills",        "ref": "main" },
+    { "slot": "mobile-expo",           "skill": "building-native-ui",             "repo": "expo/skills",              "ref": "main", "optional": true },
+    { "slot": "security-review",       "skill": "differential-review",            "repo": "trailofbits/skills",       "ref": "main" },
+    { "slot": "security-context",      "skill": "audit-context-building",         "repo": "trailofbits/skills",       "ref": "main", "optional": true },
+    { "slot": "ml-training",           "skill": "huggingface-llm-trainer",        "repo": "huggingface/skills",       "ref": "main", "optional": true },
+    { "slot": "launch",                "skill": "shipping-and-launch",            "repo": "addyosmani/agent-skills",  "ref": "main" },
+    { "slot": "skill-authoring",       "skill": "skill-creator",                  "repo": "anthropics/skills",        "ref": "main" }
+  ]
+}

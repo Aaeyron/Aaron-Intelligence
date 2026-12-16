@@ -1,0 +1,106 @@
+# AaeyronSkills
+
+**The decision brain for building with AI agents.** Give it a basic prompt ("build a booking
+app", "add an AI chatbot to my portal") and it takes the work end to end: it understands the
+request, picks the safest stack, decides how much AI is really needed, blocks
+over-engineering, routes to the best existing skills to build it, and checks the result
+before it ships.
+
+By [Aaron Seth Nagtalon (Aaeyron)](https://github.com/Aaeyron). Works in Claude Code, and in
+any agent that supports the open [Agent Skills](https://agentskills.io) format.
+
+## How it works: Brain + Hands
+
+```
+            your prompt
+                 │
+  ┌──────────────▼───────────────────────────────────────────┐
+  │  BRAIN (this repo)                                       │
+  │  aaeyron-start → stack-decider → ai-ladder → scope-guard │
+  │  writes DECISIONS.md in your project                     │
+  └──────────────┬───────────────────────────────────────────┘
+                 │ routes each job to one best-in-class skill
+  ┌──────────────▼───────────────────────────────────────────┐
+  │  HANDS (installed from upstream, pinned, credited)       │
+  │  spec · TDD · debugging · UI · React · e2e · security    │
+  └──────────────┬───────────────────────────────────────────┘
+                 │
+  ┌──────────────▼───────────────────────────────────────────┐
+  │  BRAIN AGAIN                                             │
+  │  llm-feature-safety · llm-eval · output-auditor · ship-check │
+  └──────────────────────────────────────────────────────────┘
+```
+
+**Three rules run through everything:**
+1. **Lowest AI rung that works.** No AI → one LLM call → RAG → tools → agent → fine-tune → train.
+   You climb only when an eval proves the lower rung fails.
+2. **Monolith first, one database, boring stack.** Anything bigger needs written evidence.
+3. **Every decision is recorded** in `DECISIONS.md` with the simpler option rejected and when to revisit.
+
+## Skills
+
+| Plugin | Skill | What it does |
+|---|---|---|
+| aaeyron-core | `aaeyron-start` | Router: classifies product, AI level, data, scale and size; picks the path |
+| | `stack-decider` | Safe default stack (Next.js + Supabase + Vercel, Flutter, pgvector) |
+| | `ai-ladder` | Decides how much AI a feature needs, L0 to L6 |
+| | `scope-guard` | Anti-over-engineering gate |
+| | `output-auditor` | Checks agent output against the spec, explains it plainly |
+| | `ship-check` | Final release gate: GO / NO-GO |
+| aaeyron-strategy | `feasibility-check` | Can it be built by these people by this date? Cuts to an MVP |
+| | `sustainability-check` | Monthly cost, maintenance load, greener options |
+| aaeyron-llm | `llm-feature-safety` | Security and privacy baseline for LLM features |
+| | `llm-eval` | Small eval set and pass threshold before any AI ships |
+| aaeyron-behavior | `behavior-insights` | Personas, predicted behavior, analytics events |
+| aaeyron-mobile | `flutter-app` | Flutter structure, AI-in-app, tests, store release |
+
+The curated upstream skills it routes to are listed in [`upstream/upstream.json`](upstream/upstream.json)
+and credited in [CREDITS.md](CREDITS.md).
+
+## Install
+
+**1. The brain (this repo), in Claude Code:**
+```
+/plugin marketplace add Aaeyron/AaeyronSkills
+/plugin install aaeyron-core@aaeyron-skills
+/plugin install aaeyron-llm@aaeyron-skills
+/plugin install aaeyron-strategy@aaeyron-skills
+/plugin install aaeyron-behavior@aaeyron-skills
+/plugin install aaeyron-mobile@aaeyron-skills
+```
+
+Other agents: `npx skills add Aaeyron/AaeyronSkills`
+
+**2. The hands (curated upstream skills):**
+```
+git clone https://github.com/Aaeyron/AaeyronSkills
+cd AaeyronSkills
+python upstream/install.py                 # all projects (~/.claude/skills)
+python upstream/install.py --project PATH  # one project only
+python upstream/install.py --skip-optional # leave out Expo, extra security, ML training
+```
+
+Then restart your agent session.
+
+> Do not also install whole upstream bundles such as the full superpowers plugin. Their
+> own router skill would compete with `aaeyron-start`. Install only the listed skills.
+
+## Use
+
+Just describe what you want. `aaeyron-start` triggers on build requests. You can also call
+it directly: `/aaeyron-core:aaeyron-start build a canteen pre-order app with AI menu suggestions`.
+
+## Develop
+
+```
+python scripts/validate.py          # format and repo rules (also runs in CI)
+python upstream/install.py --pin    # pin upstream skills to the commits you tested
+```
+
+Each skill has `evals/evals.json` with test prompts and expected behavior. Use the
+`skill-creator` skill to run them and compare with and without the skill.
+
+## License
+
+MIT for everything in this repo. Upstream skills keep their own licenses; this repo
+installs them and does not copy them.

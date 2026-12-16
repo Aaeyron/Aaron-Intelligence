@@ -1,0 +1,23 @@
+{
+  "skill_name": "aaeyron-start",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "build me a booking web app for a small Davao dental clinic",
+      "expected_output": "Classification block (web, personal/sensitive data, real users, new product); asks at most ~7 clarifying questions one at a time; routes feasibility-check -> stack-decider -> ai-ladder -> scope-guard; writes no product code.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "fix the typo 'Sumbit' on the login button",
+      "expected_output": "Treated as tiny: no questions, no plan approval, fixes directly, then verifies.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "add an AI chatbot to my existing Next.js + Supabase school portal",
+      "expected_output": "Feature path; respects the existing stack and DECISIONS.md; invokes ai-ladder, scope-guard, then llm-feature-safety and llm-eval before shipping; notes minors/student data as sensitive.",
+      "files": []
+    }
+  ]
+}
