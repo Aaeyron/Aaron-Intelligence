@@ -11,9 +11,9 @@ Check each repository's LICENSE file before redistributing any of their content.
 | test-driven-development, systematic-debugging, verification-before-completion | [obra/superpowers](https://github.com/obra/superpowers) | Jesse Vincent and Prime Radiant |
 | frontend-design, webapp-testing, skill-creator | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic |
 | web-design-guidelines, vercel-react-best-practices | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Vercel |
-| building-native-ui | [expo/skills](https://github.com/expo/skills) | Expo |
+| expo-native-ui | [expo/skills](https://github.com/expo/skills) | Expo |
 | differential-review, audit-context-building | [trailofbits/skills](https://github.com/trailofbits/skills) | Trail of Bits |
-| huggingface-llm-trainer | [huggingface/skills](https://github.com/huggingface/skills) | Hugging Face |
+| trl-training | [huggingface/skills](https://github.com/huggingface/skills) | Hugging Face |
 
 Ideas that shaped the AaeyronSkills skills themselves: the Agent Skills specification
 ([agentskills.io](https://agentskills.io)), superpowers' "process before implementation" and

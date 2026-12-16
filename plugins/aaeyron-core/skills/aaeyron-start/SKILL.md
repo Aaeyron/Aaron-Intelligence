@@ -38,8 +38,9 @@ state.
 
 - tiny: ask nothing; state your assumption in one line.
 - feature: at most 3 questions.
-- new product: run `grill-me` if installed, capped at about 7 questions, one at a time.
-  If it is not installed, ask the questions in `references/core-questions.md`.
+- new product: ask the questions in `references/core-questions.md`, one at a time,
+  about 7 at most. For a deeper interview, tell the user they can type `/grill-me`
+  (a user-only command: you cannot invoke it).
 
 If the user is unavailable, take the most reasonable reading, write it under
 "Open questions" in `DECISIONS.md`, and continue.
@@ -52,7 +53,7 @@ the user to confirm the plan, except tiny fixes.
 **tiny** → build directly → `verification-before-completion` → done.
 
 **feature** → `ai-ladder` (only if AI is involved) → `scope-guard` → short plan
-(`to-spec` or a 5-line plan) → user confirms → build loop → `output-auditor` → `ship-check`
+(SPEC.md or a 5-line plan) → user confirms → build loop → `output-auditor` → `ship-check`
 if it goes to users.
 
 **new product** →
@@ -61,7 +62,8 @@ if it goes to users.
 3. `ai-ladder` (if any AI)
 4. `scope-guard`
 5. `behavior-insights` (personas and the events to measure)
-6. `to-spec`, then `to-tickets` (fallback: write SPEC.md and a numbered task list)
+6. write SPEC.md and a numbered task list. If the project uses an issue tracker, suggest
+   the user type `/to-spec` and `/to-tickets` to publish them (user-only commands)
 7. user confirms the spec
 8. build loop (below), task by task
 9. `llm-feature-safety` and `llm-eval` (if any AI)
@@ -75,8 +77,8 @@ if it goes to users.
 2. `test-driven-development`: failing test first for logic. For pure UI, a Playwright or
    widget test after, via `webapp-testing` or `flutter-app`.
 3. Domain skills as relevant: `frontend-design` and `web-design-guidelines` for UI,
-   `vercel-react-best-practices` for React/Next, `flutter-app` or `building-native-ui`
-   for mobile, `huggingface-llm-trainer` only if `ai-ladder` reached L5 or L6.
+   `vercel-react-best-practices` for React/Next, `flutter-app` or `expo-native-ui`
+   for mobile, `trl-training` only if `ai-ladder` reached L5 or L6.
 4. On any bug or failing test: `systematic-debugging` before changing code.
 5. `verification-before-completion` before saying a task is done.
 

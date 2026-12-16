@@ -45,7 +45,7 @@ a label, consider a small classic model at L6 before L1. That is "training", but
 - L2: pgvector in the existing Postgres; chunk by meaning (headings, paragraphs); store source ids; cite them in the answer.
 - L3: few tools with narrow inputs; read-only tools first; write tools need confirmation.
 - L4: max step count, max cost per run, full trace logged.
-- L5 and L6: use `huggingface-llm-trainer` or a classic ML notebook; serve the model from one small Python service.
+- L5 and L6: use `trl-training` or a classic ML notebook; serve the model from one small Python service.
 
 ## Output
 

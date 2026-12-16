@@ -1,4 +1,4 @@
-# Core questions (new product, when `grill-me` is not installed)
+# Core questions (new product)
 
 Ask one at a time. Skip any the user already answered.
 

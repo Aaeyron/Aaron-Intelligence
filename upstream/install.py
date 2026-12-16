@@ -104,6 +104,8 @@ def main():
                     print(f"  ! {e['skill']}: not found in repo (renamed upstream?)")
                     failed.append(e["skill"])
                     continue
+                if a.pin:  # pin what was fetched, even if the copy is skipped below
+                    e["ref"] = sha
                 dest = target / e["skill"]
                 if dest.exists() and not a.force:
                     print(f"  = {e['skill']}: already installed (use --force to update)")
@@ -115,8 +117,6 @@ def main():
                 (dest / ".upstream").write_text(f"{repo}@{sha}\n", encoding="utf-8")
                 print(f"  + {e['skill']}  ({sha[:7]})")
                 ok.append(e["skill"])
-                if a.pin:
-                    e["ref"] = sha
 
     if a.pin and not a.dry_run:
         MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
