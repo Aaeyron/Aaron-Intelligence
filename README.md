@@ -8,7 +8,7 @@
 
 By [Aaron Seth Nagtalon (Aaeyron)](https://github.com/Aaeyron).
 
-**Quick navigation:** [Start here](#start-here-find-what-you-need) · [How it works](#how-it-works-the-brain-and-the-hands) · [Workflow](#my-workflow-step-by-step) · [All skills](#all-my-skills) · [Install](#how-to-install) · [VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal) · [Prompt examples (PDF)](#prompt-examples-pdf) · [How to use it](#how-to-use-it) · [Research](#research-and-capstone-papers-with-scite) · [Files](#whats-in-this-repo)
+**Quick navigation:** [Start here](#start-here-find-what-you-need) · [How it works](#how-it-works-the-brain-and-the-hands) · [Workflow](#my-workflow-step-by-step) · [All skills](#all-my-skills) · [Install](#one-line-copy-paste-done) · [VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal) · [Prompt examples (PDF)](#prompt-examples-pdf) · [How to use it](#how-to-use-it) · [Research](#research-and-capstone-papers-with-scite) · [Files](#whats-in-this-repo)
 
 You type a short request like *"build a booking app"* or *"add an AI chatbot to my school
 portal"*. Aaron Intelligence then guides your AI coding assistant through the whole job,
@@ -43,6 +43,7 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 |---|---|
 | Understand what this is in 2 minutes | [How it works](#how-it-works-the-brain-and-the-hands) |
 | See example prompts for every skill (downloadable PDF) | [Prompt examples (PDF)](#prompt-examples-pdf) |
+| Install everything with one line (copy and paste) | [One line install](#one-line-copy-paste-done) |
 | Set it up in VS Code, step by step | [VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal) |
 | Install everything with one command | [The quick way](#the-quick-way-one-command-for-everything): `python setup.py` |
 | Use only some of the skills in my own workflow | [Use only the parts you want](#use-only-the-parts-you-want) |
@@ -513,6 +514,34 @@ The full list, with exact versions, is in [`external-skills/skills.json`](extern
 ---
 
 ## How to install
+
+### One line: copy, paste, done
+
+You need [Python](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads).
+Open the terminal in VS Code (`` Ctrl+` ``), paste one line, and press Enter. It downloads
+Aaron Intelligence and installs **every skill, the agent and the open source skills** at
+once, for all your projects. You never add skills one at a time.
+
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/Aaeyron/Aaron-Intelligence $HOME\Aaron-Intelligence; cd $HOME\Aaron-Intelligence; python setup.py
+```
+
+**Mac / Linux:**
+
+```bash
+git clone https://github.com/Aaeyron/Aaron-Intelligence ~/Aaron-Intelligence && cd ~/Aaron-Intelligence && python3 setup.py
+```
+
+Then start a new chat or reload VS Code. That's it: just type what you want in plain words.
+
+| Later, to... | Run from the `Aaron-Intelligence` folder |
+|---|---|
+| Update | `git pull`, then `python setup.py` |
+| Remove everything | `python setup.py --uninstall` |
+| Install for one project only | `python setup.py --project "PATH/TO/PROJECT"` |
+| Use Copilot, Cursor or Codex | `python setup.py --agents-md "PATH/TO/PROJECT"` |
 
 ### Step by step: set it up in VS Code using the terminal
 
