@@ -44,6 +44,7 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | See the full step-by-step workflow | [My workflow, step by step](#my-workflow-step-by-step) |
 | Continue a project I already started | [`resume-build`](plugins/aaeyron-core/skills/resume-build/SKILL.md): say *"Continue building this app. Check what works first."* |
 | Know which skill handles which job | [skill-map.md](plugins/aaeyron-core/skills/aaeyron-start/references/skill-map.md) |
+| See which skills run for a prompt like mine | [One prompt, many jobs](plugins/aaeyron-core/skills/aaeyron-start/references/skill-map.md#one-prompt-many-jobs) |
 | See the questions asked for a new product | [core-questions.md](plugins/aaeyron-core/skills/aaeyron-start/references/core-questions.md) |
 | See the decision record it creates in my project | [DECISIONS.md template](plugins/aaeyron-core/skills/aaeyron-start/assets/DECISIONS.md) |
 | See the progress file it keeps when continuing a project | [PROGRESS.md template](plugins/aaeyron-core/skills/resume-build/assets/PROGRESS.md) |
@@ -111,10 +112,14 @@ Aaron Intelligence is split into two parts.
 good enough to launch.
 
 **The hands** are well-known skills written by other trusted developers (Anthropic,
-Vercel, Trail of Bits, Hugging Face and others). They do the hands-on building: writing
-tests, fixing bugs, designing screens. The brain sends each job to the one best skill
+Vercel, Trail of Bits, Hugging Face, the Flutter team, Addy Osmani and others). They do
+the hands-on building: writing tests, fixing bugs, designing screens, making the app safe
+and fast. The brain sends each job to the one best skill
 for it. These skills are downloaded from their original authors, not copied here, and
 are credited in [CREDITS.md](CREDITS.md).
+
+You don't have to name any skill. Write one prompt, even one with several jobs in it, and
+`aaeyron-start` works out which brain and hands skills each job needs.
 
 ```
             your request
@@ -221,8 +226,10 @@ For each task in the list:
    (`ui-ux-design`, plus `frontend-design` and `web-design-guidelines` on the web), React and Next.js (`vercel-react-best-practices`), mobile
    (`flutter-app` or `expo-native-ui`), or model training (`trl-training`, only for AI
    level L5 or L6).
-4. If something breaks, find the real cause before changing code (`systematic-debugging`).
-5. Prove it works before calling it done (`verification-before-completion`).
+4. Keep it safe and fast: `security-and-hardening` for input, login and data code, and
+   `performance-optimization` when something is measured slow.
+5. If something breaks, find the real cause before changing code (`systematic-debugging`).
+6. Prove it works before calling it done (`verification-before-completion`).
 
 ### Step 5: Check before launch
 
@@ -439,6 +446,10 @@ the key papers and understand every sentence, because you will defend it.
 ## The external skills it uses (the hands)
 
 These are installed from their original authors by `external-skills/install.py`.
+Each of my skills has an **Open source helpers** section. It names the external skills that do
+the detailed work for it, and what my skill adds on top. So nothing is built twice: the
+open source skills do what they already do well, and Aaron Intelligence adds the
+decisions, the checks and the parts nobody else covers.
 The full list, with exact versions, is in [`external-skills/skills.json`](external-skills/skills.json).
 
 | Job | Skill | Author |
@@ -458,6 +469,18 @@ The full list, with exact versions, is in [`external-skills/skills.json`](extern
 | Expo mobile screens | `expo-native-ui` | Expo |
 | Deeper security review | `audit-context-building` | Trail of Bits |
 | Train or fine-tune a model | `trl-training` | Hugging Face |
+| Make the whole app safe: input, login, sessions, secrets, packages | `security-and-hardening` | addyosmani |
+| Make it faster: load time, Core Web Vitals, slow queries | `performance-optimization` | addyosmani |
+| Review code quality | `code-review-and-quality` | addyosmani |
+| Design clean APIs | `api-and-interface-design` | addyosmani |
+| Fix accessibility problems (WCAG 2.2 AA) | `accessibility-engineering` | addyosmani |
+| Logs, metrics and alerts for a live app | `observability-and-instrumentation` | addyosmani |
+| Flutter app structure | `flutter-apply-architecture-best-practices` | Flutter team |
+| Flutter widget tests | `flutter-add-widget-test` | Flutter team |
+| Flutter layouts for phone, tablet and desktop | `flutter-build-responsive-layout` | Flutter team |
+| Statistics for Chapter 4 | `statistical-analysis` | K-Dense |
+| Critique the paper before the defense | `peer-review` | K-Dense |
+| Source details scite doesn't have (books, local theses) | `citation-management` | K-Dense |
 | Write new skills | `skill-creator` | Anthropic |
 
 ---
@@ -545,7 +568,9 @@ Skills are grouped into **profiles**. `core` is always included.
 |---|---|
 | `core` | always: planning, small steps, tests, debugging, security review, launch |
 | `web` | you're building a web app |
-| `mobile` | you're building a mobile app with Expo (Flutter needs nothing extra) |
+| `mobile` | you're building a mobile app with Expo |
+| `flutter` | you're building a mobile app with Flutter |
+| `research` | you're writing an RRL, a capstone or a thesis |
 | `ml` | your AI level is L5 or L6 (fine-tuning or training a model) |
 | `security` | you handle sensitive data, or a team runs the app in production |
 | `authoring` | you're writing skills yourself |
@@ -554,7 +579,8 @@ Skills are grouped into **profiles**. `core` is always included.
 python external-skills/install.py --list-profiles                        # see all profiles
 python external-skills/install.py --profile web security --project .     # web app with sensitive data
 python external-skills/install.py --profile mobile ml --project .        # Expo app that trains a model
-python external-skills/install.py --skip-optional                        # skip Expo, extra security and model training
+python external-skills/install.py --profile flutter research --project .  # Flutter capstone project
+python external-skills/install.py --skip-optional                        # skip Expo, Flutter, research, extra security and model training
 ```
 
 With no `--profile`, everything is installed.
@@ -615,8 +641,9 @@ assistant loads it whenever your request matches what the skill is for.
 
 ## How to use it
 
-Just describe what you want in plain words. `aaeyron-start` starts on its own when you
-ask to build something. For example:
+Just describe what you want in plain words. `aaeyron-start` starts on its own for any
+request it covers: building, continuing, designing, reviewing, securing, speeding up,
+launching or research. For example:
 
 > Build a canteen pre-order app where students can order ahead and get AI menu suggestions.
 
@@ -635,6 +662,16 @@ What you'll see:
    that has passed.
 5. The building, one tested piece at a time.
 6. A final GO or NO-GO from `ship-check`.
+
+**One prompt can hold many jobs.** For example:
+
+> Finish my booking app, make it load faster, check it's secure, then write Chapter 4 of our capstone about it.
+
+`aaeyron-start` splits this into four jobs and runs the right skills for each, one at a
+time: `resume-build`, then `performance-optimization`, then `security-and-hardening`
+and `ship-check`, then `capstone-paper` with `statistical-analysis`. The full list of
+which prompt goes to which skills is in
+[One prompt, many jobs](plugins/aaeyron-core/skills/aaeyron-start/references/skill-map.md#one-prompt-many-jobs).
 
 To continue a project that is already started, just say:
 

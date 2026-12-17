@@ -81,6 +81,14 @@ to the page, table, figure or scite-checked source that supports it.
 - Respondent data follows the Data Privacy Act of 2012: consent forms, no names in the
   paper, and safe storage.
 
+## Open source helpers
+
+- `statistical-analysis` (K-Dense): choosing and running the test for Chapter 4.
+- `peer-review` (K-Dense): a critique of the full draft before the defense.
+
+This skill adds: the BSIT chapter format, ISO/IEC 25010, SUS and TAM, and a paper that
+matches the system that was really built.
+
 ## Output
 
 ```

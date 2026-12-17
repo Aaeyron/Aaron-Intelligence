@@ -32,6 +32,13 @@ it or spot what is missing.
 5. **Explain it in plain words:** three to six sentences someone who is not a developer
    can follow: what it does now, what it does not do yet, and what to try to see it work.
 
+## Open source helpers
+
+- `code-review-and-quality` (addyosmani): line by line code quality.
+- `verification-before-completion` (superpowers): proof that each task runs.
+
+This skill adds: a check that the result matches what the user asked, in plain words.
+
 ## Output
 
 ```

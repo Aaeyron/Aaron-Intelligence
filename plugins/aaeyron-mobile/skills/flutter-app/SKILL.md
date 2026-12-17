@@ -43,6 +43,17 @@ platforms.
    grow to 200% without breaking the layout, and tap areas of at least 48x48.
 5. Run `flutter analyze` with zero warnings before calling a task done.
 
+## Open source helpers
+
+Official Flutter skills (flutter/skills), used inside this skill's defaults:
+
+- `flutter-apply-architecture-best-practices`: the UI, logic and data layers.
+- `flutter-add-widget-test`: widget tests with `WidgetTester`.
+- `flutter-build-responsive-layout`: layouts for phone, tablet and desktop.
+
+This skill adds: the package choices, safe AI setup, design tokens from `ui-ux-design`
+and the release checklist. When they differ, this skill and `DECISIONS.md` win.
+
 ## Release checklist
 
 - App id, name, icons and splash screen set; version number / build number increased.

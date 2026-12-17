@@ -37,6 +37,12 @@ proves the risky part works or shows it does not. Spikes run first.
 4. Estimate the musts in half-days. If they don't fit with the extra time, cut again, or
    say plainly that the deadline is not realistic and what would make it realistic.
 
+## Open source helpers
+
+- `/grill-me` (Matt Pocock, typed by the user): a longer interview when the idea is unclear.
+
+This skill adds: the five risk ratings and the cut down MVP.
+
 ## Output
 
 ```

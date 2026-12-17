@@ -3,14 +3,15 @@
 For AI assistants that do not load skills on their own. Read the matching SKILL.md before
 doing the job.
 
-For any request to build or change an app, API, AI feature or ML model, start with
-`plugins/aaeyron-core/skills/aaeyron-start/SKILL.md` and follow its steps. Read each other skill only when its step comes up, and follow the "Token budget" section of
+For any request (build, continue, design, review, secure, speed up, launch or research),
+start with `plugins/aaeyron-core/skills/aaeyron-start/SKILL.md` and follow its steps. One
+prompt can hold several jobs: its Step 0 splits them and the skill map routes each one. Read each other skill only when its step comes up, and follow the "Token budget" section of
 `aaeyron-start`. When two skills could do the same job, use
 `plugins/aaeyron-core/skills/aaeyron-start/references/skill-map.md`.
 
 | Skill | Path | Use when |
 |---|---|---|
-| aaeyron-start | plugins/aaeyron-core/skills/aaeyron-start/SKILL.md | any build or change request (always first) |
+| aaeyron-start | plugins/aaeyron-core/skills/aaeyron-start/SKILL.md | any request (always first) |
 | resume-build | plugins/aaeyron-core/skills/resume-build/SKILL.md | continuing, finishing or taking over a project that is already partly built |
 | stack-decider | plugins/aaeyron-core/skills/stack-decider/SKILL.md | choosing frameworks, database, hosting, architecture |
 | ai-ladder | plugins/aaeyron-core/skills/ai-ladder/SKILL.md | adding any AI, LLM or ML |

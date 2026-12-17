@@ -38,6 +38,17 @@ anything that could hurt users or leak data. Small visual issues do not stop it.
 If `shipping-and-launch` (addyosmani) is installed, use its launch checklist for the
 release itself.
 
+## Open source helpers
+
+- `security-and-hardening` (addyosmani): input checks, login, sessions, secrets,
+  package audit.
+- `performance-optimization` (addyosmani): load time and slow queries, measured.
+- `observability-and-instrumentation` (addyosmani): logs, metrics and alerts for real users.
+- `accessibility-engineering` (addyosmani): fixes for WCAG problems found in review.
+- `shipping-and-launch` (addyosmani): release, watch and undo steps.
+
+This skill adds: one GO / NO-GO that joins every gate's result.
+
 ## Output
 
 ```

@@ -32,6 +32,12 @@ they actually built, in plain words they can explain and defend.
 6. **Save your work in files** (`research/` and `paper/`) so the team can edit it, and
    end with the skill's Output block.
 
+## Open source helpers
+
+If installed, use `statistical-analysis` for Chapter 4 tests, `peer-review` for a final
+critique, and `citation-management` for sources scite does not index (the `research`
+install profile).
+
 ## Rules you never break
 
 - Never invent a source, author, DOI, quote, page number, statistic, respondent, test

@@ -46,6 +46,12 @@ Ways to lower AI costs, cheapest first:
 - Compress images, load media only when needed, and cache pages that don't change.
 - Host in a region close to the users.
 
+## Open source helpers
+
+- `performance-optimization` (addyosmani): make it use less compute before paying for more.
+
+This skill adds: monthly cost, upkeep and environmental impact, in numbers.
+
 ## Output
 
 ```

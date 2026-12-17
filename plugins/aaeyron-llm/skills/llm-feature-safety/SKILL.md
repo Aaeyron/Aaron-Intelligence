@@ -36,6 +36,14 @@ each item are in `references/checklist.md`; read it when building or reviewing.
 10. **Logs.** Log prompts, outputs, tool calls and costs for fixing problems, with
     personal data removed and a time limit on how long logs are kept.
 
+## Open source helpers
+
+- `security-and-hardening` (addyosmani): the app around the LLM: input, login, keys, data.
+- `differential-review` (Trail of Bits): security review of each change.
+
+This skill adds: the risks only LLM features have (prompt injection, data leaks through
+the model, unsafe output, runaway cost).
+
 ## Output
 
 A checklist with each item marked done, not applicable (with the reason), or missing

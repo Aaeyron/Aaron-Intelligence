@@ -1,12 +1,14 @@
 {
   "_comment": "The 'hands' of Aaron Intelligence: one curated upstream skill per job. 'ref' is a branch, tag or commit. Replace 'main' with a commit SHA to pin (python external-skills/install.py --pin does it for you). Check each repo's LICENSE before redistributing anything; this repo installs them, it does not copy them. 'user_only': the skill sets disable-model-invocation, so Claude cannot call it; the user types /<skill>. 'profile': which install profile brings the skill; core is always included.",
   "profiles": {
-    "core": "always: clarify, slices, TDD, debugging, verification, security diff review, launch",
+    "core": "always: clarify, slices, TDD, debugging, verification, security (diff review and hardening), performance, code quality, API design, launch",
     "web": "Classification product is web or both",
-    "mobile": "product is mobile or both and the app uses Expo (Flutter needs no upstream skill)",
+    "mobile": "product is mobile or both and the app uses Expo",
     "ml": "ai-ladder reached L5 or L6",
-    "security": "data is sensitive, or scale is production with a team",
-    "authoring": "working on skills themselves"
+    "security": "data is sensitive, or scale is production with a team (deeper review, logs and alerts)",
+    "authoring": "working on skills themselves",
+    "flutter": "product is mobile or both and the app uses Flutter",
+    "research": "research, RRL or capstone paper (statistics, critique, citation details)"
   },
   "skills": [
     {
@@ -133,6 +135,97 @@
       "repo": "anthropics/skills",
       "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "profile": "authoring"
+    },
+    {
+      "slot": "app-security",
+      "skill": "security-and-hardening",
+      "repo": "addyosmani/agent-skills",
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "profile": "core"
+    },
+    {
+      "slot": "performance",
+      "skill": "performance-optimization",
+      "repo": "addyosmani/agent-skills",
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "profile": "core"
+    },
+    {
+      "slot": "code-quality",
+      "skill": "code-review-and-quality",
+      "repo": "addyosmani/agent-skills",
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "profile": "core"
+    },
+    {
+      "slot": "api-design",
+      "skill": "api-and-interface-design",
+      "repo": "addyosmani/agent-skills",
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "profile": "core"
+    },
+    {
+      "slot": "accessibility",
+      "skill": "accessibility-engineering",
+      "repo": "addyosmani/agent-skills",
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "profile": "web"
+    },
+    {
+      "slot": "observability",
+      "skill": "observability-and-instrumentation",
+      "repo": "addyosmani/agent-skills",
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "profile": "security",
+      "optional": true
+    },
+    {
+      "slot": "flutter-architecture",
+      "skill": "flutter-apply-architecture-best-practices",
+      "repo": "flutter/skills",
+      "ref": "0ffe36981289c0c551426036efe4b0c72cd8717d",
+      "profile": "flutter",
+      "optional": true
+    },
+    {
+      "slot": "flutter-widget-tests",
+      "skill": "flutter-add-widget-test",
+      "repo": "flutter/skills",
+      "ref": "0ffe36981289c0c551426036efe4b0c72cd8717d",
+      "profile": "flutter",
+      "optional": true
+    },
+    {
+      "slot": "flutter-layout",
+      "skill": "flutter-build-responsive-layout",
+      "repo": "flutter/skills",
+      "ref": "0ffe36981289c0c551426036efe4b0c72cd8717d",
+      "profile": "flutter",
+      "optional": true
+    },
+    {
+      "slot": "research-statistics",
+      "skill": "statistical-analysis",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "ref": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+      "profile": "research",
+      "optional": true
+    },
+    {
+      "slot": "paper-critique",
+      "skill": "peer-review",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "ref": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+      "profile": "research",
+      "optional": true
+    },
+    {
+      "slot": "citation-details",
+      "skill": "citation-management",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "ref": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
+      "profile": "research",
+      "optional": true
     }
   ]
 }

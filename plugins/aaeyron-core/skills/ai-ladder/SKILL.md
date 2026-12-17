@@ -55,6 +55,12 @@ is "training", but it is cheap.
 - L5 and L6: use `trl-training` or a classic ML notebook; run the model as one small
   Python service.
 
+## Open source helpers
+
+- `trl-training` (Hugging Face): does the training, only at L5 or L6.
+
+This skill adds: the decision of how much AI is needed, proven by an eval at each step.
+
 ## Output
 
 A short block for the user:

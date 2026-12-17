@@ -45,6 +45,14 @@ results with the prompt version and model name, so runs can be compared.
   fail, suggest moving up a level on the AI ladder, using the failing cases as proof.
 - Every bug report from real users becomes a new test case.
 
+## Open source helpers
+
+- `verification-before-completion` (superpowers): an AI feature is never done without
+  its eval result.
+- `observability-and-instrumentation` (addyosmani): log real answers to grow the test set.
+
+This skill adds: the test set, the scoring and the pass mark for AI quality.
+
 ## Output
 
 ```

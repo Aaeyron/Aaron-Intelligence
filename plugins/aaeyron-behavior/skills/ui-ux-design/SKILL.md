@@ -20,8 +20,7 @@ screen. This skill has two modes: **Design** (before screens are built) and **Re
 
 ## First: search for the latest standards
 
-Design standards change often, and the values in `references/design-tokens.md` are only
-the stable baseline. Before Design mode, and before a Review when the last check in
+The values in `references/design-tokens.md` are only the stable baseline. Before Design mode, and before a Review when the last check in
 `docs/design-system.md` is missing or more than about 3 months old:
 
 1. Use your web search or web fetch tool to find the latest version of:
@@ -30,12 +29,11 @@ the stable baseline. Before Design mode, and before a Review when the last check
    - Apple's Human Interface Guidelines (developer.apple.com/design), for iOS apps;
    - WCAG (w3.org/WAI): is a version newer than 2.2 final?
    - the project's UI library and CSS framework (for example Tailwind, shadcn/ui).
-2. Trust official sources over blogs. When they disagree, follow the official one.
+2. Trust official sources over blogs.
 3. Where the latest differs from the baseline, use the latest and note what changed.
 4. Write the date, the sources and the changes under "Standards checked" in
    `docs/design-system.md`. Do not search again for every small task.
-5. No search tool available? Use the baseline, and tell the user it was not checked
-   against the newest release.
+5. No search tool? Use the baseline and tell the user it was not checked.
 
 ## Mode 1: Design
 
@@ -58,18 +56,18 @@ the stable baseline. Before Design mode, and before a Review when the last check
 3. **Plan each main screen** in `docs/design-system.md`:
    - its purpose and its **one main action**,
    - layout for compact (phone), medium (tablet) and expanded (desktop) widths,
-   - which components it uses (reuse before creating new ones),
+   - which components it uses (reuse first),
    - every state: loading, empty, error, success, offline, no permission,
    - the exact wording of titles, buttons, empty states and errors.
 4. **Rules for a clean look:**
-   - Plenty of space. Group related things; separate groups with space before lines or boxes.
+   - Plenty of space. Separate groups with space before lines or boxes.
    - One accent (primary) color for main actions; everything else uses neutral surfaces.
    - Show depth with surface tones (surface container roles) before shadows.
    - One main (filled) button per screen; other actions are tonal, outlined or text buttons.
    - Clear hierarchy: one headline, then title, body and label sizes from the type scale.
-   - Line length 45 to 75 characters for reading text; left-align body text.
+   - Reading text: 45 to 75 characters a line, left-aligned.
    - One icon set (Material Symbols, or SF Symbols on iOS), one corner style, one shadow style.
-   - Motion is short and meaningful: it shows where things came from or went.
+   - Motion is short and shows where things came from or went.
      Respect "reduce motion".
 5. Record the base system, seed color and fonts in `DECISIONS.md`.
 
@@ -82,10 +80,18 @@ Items marked **[B]** block.
 Always check consistency across screens, not only the new one:
 - every color, size, radius and font comes from the tokens,
 - the same job uses the same component everywhere (one button set, one dialog, one toast),
-- the same thing has the same name everywhere ("Order", not "Order" on one screen and
-  "Purchase" on another),
+- the same thing has the same name everywhere ("Order", never "Purchase" elsewhere),
 - errors, empty states and confirmations look and sound the same on every screen,
 - spacing and alignment follow the 4dp grid.
+
+## Open source helpers
+
+- `frontend-design` (Anthropic) and `web-design-guidelines` (Vercel): web style and code
+  check, inside these tokens.
+- `accessibility-engineering` (addyosmani): fixes [B] accessibility problems found in review.
+- `flutter-build-responsive-layout` (Flutter): the three widths in Flutter.
+
+This skill adds: one token set and review for every platform.
 
 ## Output
 

@@ -49,6 +49,12 @@ warns you when something goes wrong, for example the error or complaint rate).
 After launch: compare real events with the predictions, read feedback and failed AI
 conversations every week, and turn what you find into tasks and new test cases.
 
+## Open source helpers
+
+- `observability-and-instrumentation` (addyosmani): logs, metrics and alerts in code.
+
+This skill adds: which user actions matter, the personas, and what to learn from them.
+
 ## Output
 
 The personas, the behavior predictions with their design fixes, the event table, and the

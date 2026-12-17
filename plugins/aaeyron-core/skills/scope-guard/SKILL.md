@@ -51,6 +51,14 @@ Needs evidence: <item> -> <what would justify it>
 Write cuts and exceptions in `DECISIONS.md`. A "Later" list in the spec is good: it keeps
 ideas without building them.
 
+## Open source helpers
+
+- `performance-optimization` (addyosmani): its measurement is the proof needed before
+  caching or new infrastructure passes this gate.
+- `api-and-interface-design` (addyosmani): keeps one simple API instead of extra layers.
+
+This skill adds: the block list and the rule that each added part needs a written reason.
+
 ## Do not go too far
 
 Security, data protection, tests, backups, database migrations, input checks and basic

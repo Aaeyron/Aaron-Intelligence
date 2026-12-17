@@ -62,6 +62,11 @@ or add it to `research/allowed-terms.txt` only if it is standard or from a sourc
 it again until it reports "No wording problems found." If you cannot run scripts, go
 through `references/word-list.md` by hand.
 
+## Open source helpers
+
+None needed: no open source skill checks for wording that reads as AI written. The
+checker script in `scripts/` is this skill's own work.
+
 ## Output
 
 ```

@@ -86,6 +86,13 @@ Follow the `plain-writing` skill, and run its checker on the file.
 4. `bibliography` to export the list (APA, BibTeX or RIS); then check capitals, italics
    and DOI links by hand.
 
+## Open source helpers
+
+- `citation-management` (K-Dense): exact details (authors, year, DOI) for sources scite
+  does not index, such as books and local theses. It never replaces scite's check.
+
+This skill adds: the scite based search and checks, the PH RRL format and the synthesis.
+
 ## Honesty rules (never break these)
 
 - Never invent a paper, author, year, DOI, quote, page number or finding. If scite finds

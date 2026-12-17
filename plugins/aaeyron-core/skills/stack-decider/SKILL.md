@@ -42,6 +42,13 @@ knows beats a better stack they would have to learn, unless a requirement says o
 - **Row Level Security on** for every Supabase table that holds user data.
 - **Database migrations in the repo** from day one.
 
+## Open source helpers
+
+- `api-and-interface-design` (addyosmani): shape the endpoints, types and module
+  boundaries once the stack is chosen.
+
+This skill adds: the simplest stack that fits, with the reason written in `DECISIONS.md`.
+
 ## Output
 
 Write one `DECISIONS.md` entry for each real choice (not for defaults nobody questioned):
