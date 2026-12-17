@@ -4,6 +4,8 @@
 
 By [Aaron Seth Nagtalon (Aaeyron)](https://github.com/Aaeyron).
 
+**Quick navigation:** [Start here](#start-here-find-what-you-need) · [How it works](#how-it-works-the-brain-and-the-hands) · [Workflow](#my-workflow-step-by-step) · [All skills](#all-my-skills) · [Install](#how-to-install) · [VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal) · [Prompt examples (PDF)](#prompt-examples-pdf) · [How to use it](#how-to-use-it) · [Research](#research-and-capstone-papers-with-scite) · [Files](#whats-in-this-repo)
+
 You type a short request like *"build a booking app"* or *"add an AI chatbot to my school
 portal"*. Aaron Intelligence then guides your AI coding assistant through the whole job,
 step by step, the way an experienced developer would:
@@ -36,6 +38,7 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | I want to... | Go to |
 |---|---|
 | Understand what this is in 2 minutes | [How it works](#how-it-works-the-brain-and-the-hands) |
+| See example prompts for every skill (downloadable PDF) | [Prompt examples (PDF)](#prompt-examples-pdf) |
 | Set it up in VS Code, step by step | [VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal) |
 | Install everything with one command | [The quick way](#the-quick-way-one-command-for-everything): `python setup.py` |
 | Use only some of the skills in my own workflow | [Use only the parts you want](#use-only-the-parts-you-want) |
@@ -74,9 +77,12 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 9. [The external skills it uses](#the-external-skills-it-uses-the-hands)
 10. [How to install](#how-to-install) (with a [step by step VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal))
 11. [Use only the parts you want](#use-only-the-parts-you-want)
-12. [How to use it](#how-to-use-it)
-13. [Keeping it fast and cheap](#keeping-it-fast-and-cheap-token-budget)
-14. [What's in this repo](#whats-in-this-repo)
+12. [Prompt examples (PDF)](#prompt-examples-pdf)
+13. [How to use it](#how-to-use-it)
+14. [Keeping it fast and cheap](#keeping-it-fast-and-cheap-token-budget)
+15. [What's in this repo](#whats-in-this-repo)
+
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
 
 ---
 
@@ -101,6 +107,8 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | **Design tokens** | The named values in a design system (like `primary` color or `medium` corner size), used in code instead of raw numbers. |
 | **`DECISIONS.md`** | A file Aaron Intelligence creates in your project. It records what was decided and why, so the assistant remembers it next time. |
 | **`PROGRESS.md`** | A file `resume-build` keeps in your project. It shows what works, what's broken, what's half done and the next steps, so a new chat can continue where the last one stopped. |
+
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
 
 ---
 
@@ -150,6 +158,8 @@ You don't have to name any skill. Write one prompt, even one with several jobs i
    written reason backed by evidence.
 3. **Write every decision down.** Each choice goes into `DECISIONS.md`, together with the
    simpler option that was turned down and when to look at it again.
+
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
 
 ---
 
@@ -245,6 +255,8 @@ For each task in the list:
   check found a blocking problem, AI features haven't passed their safety and quality checks, or there's no way to undo the
   release. Small cosmetic issues are reported but do not block.
 
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
+
 ---
 
 ## The AI ladder: how much AI does a feature need?
@@ -264,6 +276,8 @@ lower level isn't enough.
 
 Example: "suggest a menu item" may only need L0 (show the best sellers). A chatbot that
 answers questions about your school's handbook needs L2.
+
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
 
 ---
 
@@ -288,6 +302,8 @@ it keeps yours.
 many small services, Kubernetes, a second database, message queues, building your own
 login system, multi-agent AI, training a model before testing simpler options, and extra
 layers of code that serve only one use.
+
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
 
 ---
 
@@ -330,6 +346,8 @@ It works in two modes:
 
 The exact values are in [design-tokens.md](plugins/aaeyron-behavior/skills/ui-ux-design/references/design-tokens.md),
 and the full checklist is in [review-checklist.md](plugins/aaeyron-behavior/skills/ui-ux-design/references/review-checklist.md).
+
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
 
 ---
 
@@ -419,6 +437,8 @@ the key papers and understand every sentence, because you will defend it.
 - Claude Code: `claude mcp add --transport http scite https://api.scite.ai/mcp`, then
   run `/mcp` to sign in.
 
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
+
 ---
 
 ## All my skills
@@ -483,6 +503,8 @@ The full list, with exact versions, is in [`external-skills/skills.json`](extern
 | Critique the paper before the defense | `peer-review` | K-Dense |
 | Source details scite doesn't have (books, local theses) | `citation-management` | K-Dense |
 | Write new skills | `skill-creator` | Anthropic |
+
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
 
 ---
 
@@ -644,6 +666,8 @@ python external-skills/install.py --skip-optional                        # skip 
 
 With no `--profile`, everything is installed.
 
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
+
 ---
 
 ## Use only the parts you want
@@ -696,6 +720,44 @@ assistant loads it whenever your request matches what the skill is for.
   copying the [template](plugins/aaeyron-core/skills/aaeyron-start/assets/DECISIONS.md),
   or let `aaeyron-start` create it.
 
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
+
+---
+
+## Prompt examples (PDF)
+
+Not sure what to type after installing? Download the examples guide:
+
+**[Download: Aaron Intelligence Prompt Examples (PDF)](docs/Aaron-Intelligence-Prompt-Examples.pdf)**
+
+It lists ready-to-use prompts for every skill, with what you get back. For example:
+
+| Type this | What you get |
+|---|---|
+| `/ui-ux-design build me the navbar part` | A navbar that uses your design tokens, with an active state, a mobile menu and keyboard focus, laid out for phone, tablet and desktop. |
+| `/resume-build continue building this app, check what works first` | A `PROGRESS.md` file and one next step to approve. |
+| `/ship-check are we ready to launch on Friday?` | GO or NO-GO, with what blocks it. |
+| `/capstone-paper write Chapter 3 based on our system` | Methods that match the system you really built. |
+
+Inside the PDF:
+
+1. How to use a skill (plain words, `/skill-name`, or `/plugin:skill-name`)
+2. Start, build and continue
+3. Plan, cost and upkeep
+4. Design and users
+5. AI features
+6. Mobile apps
+7. Research and capstone papers
+8. Open source helpers you can also call
+9. Many jobs in one prompt
+10. Tips for better results
+
+The Contents page in the PDF is clickable. To change the examples, edit
+[`docs/build_examples_pdf.py`](docs/build_examples_pdf.py) and run
+`python docs/build_examples_pdf.py` (needs `pip install reportlab`).
+
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
+
 ---
 
 ## How to use it
@@ -745,6 +807,8 @@ For research or a capstone paper, just ask:
 
 or use the agent directly: *"Use the capstone-researcher agent to write our Chapter 3."*
 
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
+
 ---
 
 ## Keeping it fast and cheap (token budget)
@@ -760,6 +824,8 @@ Aaron Intelligence keeps that low **without ever skipping a check**:
 - A **Gate log** in `DECISIONS.md` lists every check that has passed. Before calling the
   work done, the assistant compares it with the plan and runs any check it missed.
 - `scripts/validate.py` makes sure no skill grows too long.
+
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
 
 ---
 
@@ -781,6 +847,7 @@ Aaron-Intelligence/
 │   ├── skills.json                   Which skills, from which repo, exact version, profile
 │   └── install.py                    Downloads and installs them
 ├── setup.py                          One command to install everything (see How to install)
+├── docs/                             Prompt examples PDF and the script that builds it
 ├── scripts/validate.py               Checks every skill follows the rules (runs on every push)
 ├── .github/workflows/validate.yml    Runs the checks automatically on GitHub
 ├── AGENTS.md                         Guide for AI assistants that can't load skills on their own
@@ -790,6 +857,8 @@ Aaron-Intelligence/
 
 Names inside `plugins/` follow the official Claude Code plugin and Agent Skills format,
 so they can't be renamed freely: each skill's folder name must match its `name:`.
+
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
 
 ---
 
