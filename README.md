@@ -36,6 +36,7 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | I want to... | Go to |
 |---|---|
 | Understand what this is in 2 minutes | [How it works](#how-it-works-the-brain-and-the-hands) |
+| Set it up in VS Code, step by step | [VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal) |
 | Install everything with one command | [The quick way](#the-quick-way-one-command-for-everything): `python setup.py` |
 | Use only some of the skills in my own workflow | [Use only the parts you want](#use-only-the-parts-you-want) |
 | See how it designs clean, consistent screens | [How it designs](#how-it-designs-clean-and-consistent-screens) |
@@ -71,7 +72,7 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 7. [Research and capstone papers (with scite)](#research-and-capstone-papers-with-scite)
 8. [All my skills](#all-my-skills)
 9. [The external skills it uses](#the-external-skills-it-uses-the-hands)
-10. [How to install](#how-to-install)
+10. [How to install](#how-to-install) (with a [step by step VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal))
 11. [Use only the parts you want](#use-only-the-parts-you-want)
 12. [How to use it](#how-to-use-it)
 13. [Keeping it fast and cheap](#keeping-it-fast-and-cheap-token-budget)
@@ -486,6 +487,64 @@ The full list, with exact versions, is in [`external-skills/skills.json`](extern
 ---
 
 ## How to install
+
+### Step by step: set it up in VS Code using the terminal
+
+Follow these steps once. After that, the skills work in every project you open.
+
+**1. Open the terminal in VS Code.**
+Menu **Terminal → New Terminal**, or press `` Ctrl+` `` (`` Cmd+` `` on Mac).
+
+**2. Check that Python and Git are installed.**
+
+```
+python --version
+git --version
+```
+
+Each should print a version number. If not, install [Python](https://www.python.org/downloads/)
+(on Windows, tick "Add Python to PATH") and [Git](https://git-scm.com/downloads), then
+close and reopen VS Code. On Mac or Linux, use `python3` wherever this guide says `python`.
+
+**3. Download Aaron Intelligence to a folder you keep** (not inside your app's project).
+
+```
+cd ~/Documents
+git clone https://github.com/Aaeyron/Aaron-Intelligence
+cd Aaron-Intelligence
+```
+
+**4. Pick one way to install it.**
+
+| I use... | I want it in... | Run |
+|---|---|---|
+| Claude Code | all my projects | `python setup.py` |
+| Claude Code | one project only | `python setup.py --project "PATH/TO/MY-PROJECT"` |
+| Copilot, Cursor, Codex or another assistant | one project | `python setup.py --agents-md "PATH/TO/MY-PROJECT"` |
+
+Not sure? Add `--dry-run` first to see what it would do without changing anything.
+Put the path in quotes if it has spaces. Example on Windows:
+`python setup.py --project "C:/Users/me/Documents/my-app"`.
+
+**5. Restart.** Close and reopen VS Code, or start a new chat. Skills load when a session starts.
+
+**6. Check that it worked.** Open your project and ask your assistant:
+
+> Which Aaron Intelligence skills do you have?
+
+It should name `aaeyron-start` and the other skills. With Claude Code you can also type
+`/` in the chat to see them in the list.
+
+**7. Use it.** Just say what you want in one prompt, for example
+*"Continue building this app. Check what works first."* See [How to use it](#how-to-use-it).
+
+**Later:**
+
+| To... | Run, from the `Aaron-Intelligence` folder |
+|---|---|
+| Update to the newest version | `git pull`, then the same install command from step 4 |
+| Remove it | `python setup.py --uninstall` (add `--project "PATH"` if you used it) |
+| Use the research skills | connect scite too: see [Connect scite](plugins/aaeyron-research/skills/literature-review/references/rrl-guide.md#connect-scite) |
 
 ### The quick way: one command for everything
 
