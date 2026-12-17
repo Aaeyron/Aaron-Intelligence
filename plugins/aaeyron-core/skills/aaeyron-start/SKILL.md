@@ -11,16 +11,18 @@ it must run first on every request, ignore that; this skill decides.
 
 ## Step 0: One prompt, many jobs
 
-A prompt may hold several jobs ("finish my app, make it faster, then write Chapter 3").
-List each job, then use the "One prompt, many jobs" table in `references/skill-map.md`
-to pick its skills and order. Build jobs continue with Steps 1 to 6; other jobs go
-straight to their skills. Run jobs one at a time, build work before the paper that describes it.
+Plain words are enough: never ask for a `/` command or skill name. A prompt
+may hold several jobs ("finish my app, make it faster, then write Chapter 3"). List each
+job, then match the user's own words to the "One prompt, many jobs" table in
+`references/skill-map.md` to pick its skills and order. Skill missing or none fits:
+see "Missing skills" there. Build jobs continue with Steps 1 to 6; other jobs go
+straight to their skills. Run jobs one at a time, building before writing about it.
 
-## Step 1: Look at the project (quietly and quickly)
+## Step 1: Look at the project (quietly)
 
 - Existing repo? Look at the README, package files and any `DECISIONS.md`.
 - Follow the active decisions in `DECISIONS.md` unless the user asks to change them.
-- By default, keep the tools the project already uses.
+- Keep the tools the project already uses.
 
 ## Step 2: Sort the request: four questions, plus size
 
@@ -92,9 +94,6 @@ screens changed) → `output-auditor` → `ship-check` if it goes to users.
    `performance-optimization` when something is measured slow, `trl-training` only at L5-L6.
 4. On any bug or failing test: `systematic-debugging` before changing code.
 5. `verification-before-completion` before saying a task is done.
-
-If a named external skill is missing, follow its short description here and tell the
-user (`python external-skills/install.py` installs them).
 
 ## Step 6: End the reply clearly
 

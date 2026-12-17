@@ -23,25 +23,39 @@ work. Several jobs in one prompt: build or fix first, then check, then write abo
 
 | If the prompt says... | Job | Skills, in order |
 |---|---|---|
-| build, make, create an app | new product | `aaeyron-start` new product path |
-| add, change, fix in my app | feature or tiny | `aaeyron-start` feature or tiny path |
+| build, make, create an app or system | new product | `aaeyron-start` new product path |
+| add, change, fix, "make me a ..." in my app | feature or tiny | `aaeyron-start` feature or tiny path |
 | continue, finish, take over, where did we stop | unfinished build | `resume-build`, then the paths above |
 | is it possible, by when, MVP | feasibility | `feasibility-check` |
 | which stack, framework, database, API design | stack | `stack-decider`, `api-and-interface-design` |
 | add AI, chatbot, recommendations, model | AI level | `ai-ladder`, then `llm-feature-safety`, `llm-eval` |
-| design, screens, colors, make it look clean | design | `ui-ux-design`, with `frontend-design` (web) or `flutter-build-responsive-layout` (Flutter) |
+| navbar, header, footer, page, form, button, dashboard, colors, make it look clean or nicer | design | `ui-ux-design`, with `frontend-design` (web) or `flutter-build-responsive-layout` (Flutter) |
 | review the UI, accessibility, consistency | design review | `ui-ux-design` review, `web-design-guidelines`, `accessibility-engineering` |
 | is it safe, security, login, user data | security | `security-and-hardening`, `differential-review` (changes), `llm-feature-safety` (AI) |
-| slow, faster, performance, load time | speed | `performance-optimization`, then `sustainability-check` if cost changes |
+| slow, laggy, faster, takes long to load | speed | `performance-optimization`, then `sustainability-check` if cost changes |
 | review my code, clean it up | code review | `code-review-and-quality`, then `scope-guard` on anything it adds |
-| bug, error, failing test | debugging | `systematic-debugging`, then `verification-before-completion` |
+| bug, error, crash, not working, failing test | debugging | `systematic-debugging`, then `verification-before-completion` |
 | analytics, users, what to measure, logs | measuring | `behavior-insights`, `observability-and-instrumentation` |
 | cost, upkeep, can we afford it | sustainability | `sustainability-check` |
 | ready to launch, deploy, demo | launch | `output-auditor`, then `ship-check` with `shipping-and-launch` |
 | Flutter app | mobile | `flutter-app`, with `flutter-apply-architecture-best-practices`, `flutter-add-widget-test` |
 | RRL, related studies, sources | research | `literature-review` (scite), `citation-management` for sources scite lacks |
 | capstone, thesis, chapter, defense | paper | `capstone-paper`, `statistical-analysis` (Chapter 4), `peer-review` (before defense), or the `capstone-researcher` agent |
-| it sounds like AI, fix the wording | wording | `plain-writing` |
+| it sounds like AI, fix the wording | wording |
+| what can you do, which skill should I use | help | list the jobs in this table in plain words and ask what they want | `plain-writing` |
+
+## Missing skills, or no skill fits
+
+- **An Aaron Intelligence or external skill is not installed:** do the job by its row
+  here and its line in `aaeyron-start`, with every gate. Tell the user once, in one line,
+  what was missing and the install command (`python setup.py`, or
+  `python external-skills/install.py --profile <profile> --project .`).
+- **No skill in this map fits the job:** do it with care, still run the gates that apply
+  (`scope-guard`, `verification-before-completion`, `output-auditor`), and end with one
+  line: "No Aaron Intelligence skill covers <job> yet; a skill for it could be added."
+- **A skill fits but its advice looks outdated** (a newer framework version, a changed
+  standard): follow the official source, say what differs, and suggest updating the skill.
+- Never stop or refuse a job only because a skill is missing.
 
 ## Brain: Aaron Intelligence (decide and check)
 

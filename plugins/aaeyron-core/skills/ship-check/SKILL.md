@@ -1,6 +1,6 @@
 ---
 name: ship-check
-description: Final release gate before an app, feature or AI capability goes to real users or a demo. Use when the user says deploy, ship, launch, release, go live, or demo day, or after output-auditor passes on user-facing work.
+description: Final release gate before an app, feature or AI capability goes to real users or a demo. Use when the user says deploy, ship, launch, release, go live, demo day, "is it ready" or "can we go live", or after output-auditor passes on user-facing work.
 ---
 
 # ship-check

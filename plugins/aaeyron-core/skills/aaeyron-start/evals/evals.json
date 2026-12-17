@@ -54,6 +54,24 @@
       "prompt": "review the UI of my Flutter app and fix accessibility issues",
       "expected_output": "Routes to ui-ux-design review with the flutter profile helpers (flutter-build-responsive-layout); fixes blocking [B] items; suggests install.py --profile flutter if those skills are missing.",
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "make the navbar look nicer",
+      "expected_output": "No / command needed: matches 'navbar' and 'look nicer' to the design row; uses ui-ux-design tokens on a tiny or feature path; does not ask the user to name a skill.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "my app is laggy when I scroll the list (performance-optimization is not installed)",
+      "expected_output": "Routes to the speed job; measures first and does the work with every gate; tells the user once that performance-optimization is missing with the install command; does not stop.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "set up a Chrome extension that saves my bookmarks",
+      "expected_output": "No skill in the map fits: builds it with scope-guard, verification-before-completion and output-auditor, and ends with one line saying no Aaron Intelligence skill covers Chrome extensions yet.",
+      "files": []
     }
   ]
 }

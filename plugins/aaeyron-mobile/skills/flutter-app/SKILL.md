@@ -1,6 +1,6 @@
 ---
 name: flutter-app
-description: Builds, structures, tests and releases Flutter mobile apps with safe, simple defaults. Use when creating a Flutter app, adding features or screens to one, connecting it to Supabase or an API, adding on-device or cloud AI to it, writing widget tests, or preparing an Android or iOS release.
+description: Builds, structures, tests and releases Flutter mobile apps with safe, simple defaults. Use when creating a Flutter or Dart app, adding features or screens to one, connecting it to Supabase or an API, adding on-device or cloud AI to it, writing widget tests, or preparing an Android or iOS release.
 ---
 
 # flutter-app

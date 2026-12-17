@@ -1,6 +1,6 @@
 ---
 name: llm-feature-safety
-description: Safety baseline for any LLM, chatbot, RAG, agent or AI feature inside a web or mobile app. Use when designing or reviewing such a feature, before it ships, or when the user asks about prompt injection, AI security, data privacy with LLMs, or AI guardrails.
+description: Safety baseline for any LLM, chatbot, RAG, agent or AI feature inside a web or mobile app. Use when designing or reviewing such a feature, before it ships, or when the user asks "is the chatbot safe", or about prompt injection, AI security, data privacy with LLMs, or guardrails.
 ---
 
 # llm-feature-safety

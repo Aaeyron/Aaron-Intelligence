@@ -1,6 +1,6 @@
 ---
 name: scope-guard
-description: Anti-over-engineering gate. Use after the stack and AI level are chosen and before a plan is approved, again before merging a large change, and whenever a design adds new infrastructure, services, databases, agents, model training or abstractions. Blocks complexity that the current scope does not need.
+description: Anti-over-engineering gate. Use after the stack and AI level are chosen and before a plan is approved, again before merging a large change, and whenever a design adds new infrastructure, services, databases, agents, model training or abstractions. Also when the user asks "is this overkill" or "too complicated". Blocks complexity the current scope does not need.
 ---
 
 # scope-guard

@@ -1,12 +1,11 @@
 ---
 name: ui-ux-design
-description: Designs clean, consistent UI and UX for web and mobile apps using Google Material 3 (Expressive), Apple's Human Interface Guidelines and WCAG 2.2, then checks screens for usability, accessibility and consistency. Use when designing or restyling screens, choosing colors, fonts, spacing or a design system, building any user-facing UI, or reviewing a UI before it ships.
+description: Designs clean, consistent UI and UX for web and mobile apps using Google Material 3 (Expressive), Apple's Human Interface Guidelines and WCAG 2.2, then checks screens for usability, accessibility and consistency. Use when building or restyling any page or part of one (navbar, form, dashboard, card), choosing colors, fonts or a design system, "make it look clean", or reviewing a UI.
 ---
 
 # ui-ux-design
 
-Clean design is not decoration. It is a small set of rules used the same way on every
-screen. This skill has two modes: **Design** (before screens are built) and **Review**
+Clean design is a small set of rules used the same way on every screen. This skill has two modes: **Design** (before screens are built) and **Review**
 (after they are built, before `output-auditor`).
 
 ## The standards it combines

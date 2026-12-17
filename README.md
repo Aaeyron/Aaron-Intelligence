@@ -2,6 +2,10 @@
 
 **Aaeyron's Skills: turn a one-line idea into a web, mobile or AI app that is ready to launch.**
 
+> **This is the generative and agentic AI workflow set that I, Aaron, use** to plan, build,
+> check and launch my own apps and research. It's the same set of skills and steps I
+> follow in my own projects, shared so you can use it too.
+
 By [Aaron Seth Nagtalon (Aaeyron)](https://github.com/Aaeyron).
 
 **Quick navigation:** [Start here](#start-here-find-what-you-need) · [How it works](#how-it-works-the-brain-and-the-hands) · [Workflow](#my-workflow-step-by-step) · [All skills](#all-my-skills) · [Install](#how-to-install) · [VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal) · [Prompt examples (PDF)](#prompt-examples-pdf) · [How to use it](#how-to-use-it) · [Research](#research-and-capstone-papers-with-scite) · [Files](#whats-in-this-repo)
@@ -762,9 +766,15 @@ The Contents page in the PDF is clickable. To change the examples, edit
 
 ## How to use it
 
-Just describe what you want in plain words. `aaeyron-start` starts on its own for any
-request it covers: building, continuing, designing, reviewing, securing, speeding up,
-launching or research. For example:
+Just describe what you want in plain words. **No `/` command is needed.** `aaeyron-start`
+starts on its own for any request it covers: building, continuing, designing, reviewing,
+securing, speeding up, launching or research. It matches your everyday words ("make the
+navbar look nicer", "my app is laggy", "where did we leave off?") to the skills each
+job needs.
+
+If a skill it needs isn't installed, it still does the job with every check and tells
+you the one command to install it. If no skill covers your job yet, it does the job
+carefully and tells you, so a skill for it can be added later. For example:
 
 > Build a canteen pre-order app where students can order ahead and get AI menu suggestions.
 

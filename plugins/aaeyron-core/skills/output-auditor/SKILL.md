@@ -1,6 +1,6 @@
 ---
 name: output-auditor
-description: Checks what an AI agent actually produced against the spec and explains it in plain language. Use after a feature or task is built, before claiming it is done, when the user asks what the agent changed or whether it works, or when reviewing AI-generated code, content or LLM outputs.
+description: Checks what an AI agent actually produced against the spec and explains it in plain language. Use after a feature or task is built, before claiming it is done, when the user asks what changed, "did it do what I asked" or whether it works, or when reviewing AI-generated code, content or LLM outputs.
 ---
 
 # output-auditor

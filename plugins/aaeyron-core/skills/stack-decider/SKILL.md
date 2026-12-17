@@ -1,6 +1,6 @@
 ---
 name: stack-decider
-description: Chooses the safest, simplest tech stack for a new web app, mobile app, API or AI-powered product, or for a major addition to an existing one. Use when aaeyron-start routes here, or when the user asks which framework, database, hosting or architecture to use. Records the choice in DECISIONS.md.
+description: Chooses the safest, simplest tech stack for a new web app, mobile app, API or AI-powered product, or for a major addition to an existing one. Use when aaeyron-start routes here, or when the user asks "what should I use", or which framework, database, hosting or architecture. Records the choice in DECISIONS.md.
 ---
 
 # stack-decider

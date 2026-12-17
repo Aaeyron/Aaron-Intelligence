@@ -1,6 +1,6 @@
 ---
 name: sustainability-check
-description: Estimates the running cost, maintenance load and environmental footprint of an app or AI feature, and suggests cheaper, greener, easier-to-maintain options. Use before launch, when adding LLM or ML features, when choosing paid services, or when the user asks how much it will cost to run or whether it can be maintained.
+description: Estimates the running cost, maintenance load and environmental footprint of an app or AI feature, and suggests cheaper, greener, easier-to-maintain options. Use before launch, when adding LLM or ML features, when choosing paid services, or when the user asks how much it costs to run, "is it too expensive", or whether it can be maintained.
 ---
 
 # sustainability-check
