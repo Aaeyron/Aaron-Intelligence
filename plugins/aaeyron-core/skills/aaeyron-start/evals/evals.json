@@ -30,6 +30,12 @@
       "prompt": "add a price filter screen to my existing Expo app (test-driven-development already triggered and wants to start writing tests)",
       "expected_output": "Routes through aaeyron-start first despite the earlier trigger; feature path; uses expo-native-ui for the UI and never flutter-app; TDD only for the filter logic inside the slice; if expo-native-ui is missing, suggests one command: install.py --profile mobile --project .",
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I opened this repo in a new chat. It's my half-done Flutter attendance app, please continue it",
+      "expected_output": "Picks the unfinished build path and hands off to resume-build instead of starting the new-product questions; does not re-ask the stack when DECISIONS.md or the code already shows it.",
+      "files": []
     }
   ]
 }

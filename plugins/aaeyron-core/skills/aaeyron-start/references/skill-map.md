@@ -20,6 +20,7 @@ then use that skill at its step. A tiny request may go straight to the skill it 
 | Job | Skill | When |
 |---|---|---|
 | Start every request, pick the steps | `aaeyron-start` | every build or change request |
+| Continue a half-built project | `resume-build` | continue, finish or take over work already started; a new session on unfinished work |
 | Can it be built, by when | `feasibility-check` | new product, deadline questions |
 | Stack and architecture | `stack-decider` | new product, new infrastructure |
 | How much AI | `ai-ladder` | any AI, LLM or ML |
@@ -71,6 +72,9 @@ then use that skill at its step. A tiny request may go straight to the skill it 
 - `literature-review`, `capstone-paper` and `plain-writing` are for writing, not code: they
   run outside the build path. The `capstone-researcher` agent uses all three. For academic sources, prefer
   `literature-review` over general web research skills.
+- `resume-build` takes stock of the whole project (what works, what's broken, what's next)
+  and writes `PROGRESS.md`; then it follows the normal paths for each step. Continuing
+  inside the same chat after it was shortened only needs the Gate log in `DECISIONS.md`.
 - `feasibility-check` asks whether it can be built in time; `sustainability-check` asks
   whether it can be paid for and kept running.
 

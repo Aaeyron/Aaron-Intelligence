@@ -11,6 +11,7 @@ For any request to build or change an app, API, AI feature or ML model, start wi
 | Skill | Path | Use when |
 |---|---|---|
 | aaeyron-start | plugins/aaeyron-core/skills/aaeyron-start/SKILL.md | any build or change request (always first) |
+| resume-build | plugins/aaeyron-core/skills/resume-build/SKILL.md | continuing, finishing or taking over a project that is already partly built |
 | stack-decider | plugins/aaeyron-core/skills/stack-decider/SKILL.md | choosing frameworks, database, hosting, architecture |
 | ai-ladder | plugins/aaeyron-core/skills/ai-ladder/SKILL.md | adding any AI, LLM or ML |
 | scope-guard | plugins/aaeyron-core/skills/scope-guard/SKILL.md | before approving a plan; when adding infrastructure |

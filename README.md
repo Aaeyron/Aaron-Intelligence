@@ -42,6 +42,7 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | Know which skill handles which job | [skill-map.md](plugins/aaeyron-core/skills/aaeyron-start/references/skill-map.md) |
 | See the questions asked for a new product | [core-questions.md](plugins/aaeyron-core/skills/aaeyron-start/references/core-questions.md) |
 | See the decision record it creates in my project | [DECISIONS.md template](plugins/aaeyron-core/skills/aaeyron-start/assets/DECISIONS.md) |
+| See the progress file it keeps when continuing a project | [PROGRESS.md template](plugins/aaeyron-core/skills/resume-build/assets/PROGRESS.md) |
 | See the AI safety checklist | [checklist.md](plugins/aaeyron-llm/skills/llm-feature-safety/references/checklist.md) |
 | See the design rules: colors, fonts, spacing, shapes, motion | [design-tokens.md](plugins/aaeyron-behavior/skills/ui-ux-design/references/design-tokens.md) |
 | Do deep research or an RRL with checked citations | [Research and capstone papers](#research-and-capstone-papers-with-scite) |
@@ -169,6 +170,13 @@ sensible default, which it tells you.
 - **New product:** about 7 key questions, one at a time.
 
 ### Step 3: Follow the right path for the size
+
+**Unfinished project** (you ask it to continue, finish or take over something already
+started): `resume-build` runs the build, tests and app to see what really works, sorts
+every task into done, broken, half done or not started, and writes it all in
+`PROGRESS.md`. Then it fixes broken things first, finishes half-done work next, and only
+then starts new tasks, one small step at a time, using the paths below. The next session
+reads `PROGRESS.md` and continues from there.
 
 **Tiny job** (one file, an obvious fix): build it, check it works, done.
 
@@ -405,6 +413,7 @@ the key papers and understand every sentence, because you will defend it.
 | Plugin | Skill | What it does, in plain words |
 |---|---|---|
 | **aaeyron-core** (install this first) | [`aaeyron-start`](plugins/aaeyron-core/skills/aaeyron-start/SKILL.md) | The starting point. Reads your request, sorts it, and decides which steps and skills to use. |
+| | [`resume-build`](plugins/aaeyron-core/skills/resume-build/SKILL.md) | Picks up a project that is already partly built. Runs it to see what really works, writes `PROGRESS.md`, fixes what is broken first, then continues one small step at a time. |
 | | [`stack-decider`](plugins/aaeyron-core/skills/stack-decider/SKILL.md) | Picks the simplest, safest tools for your app and writes down why. |
 | | [`ai-ladder`](plugins/aaeyron-core/skills/ai-ladder/SKILL.md) | Decides how much AI a feature really needs, from none (L0) to a custom model (L6). |
 | | [`scope-guard`](plugins/aaeyron-core/skills/scope-guard/SKILL.md) | Stops the project from becoming more complicated than it needs to be. |
@@ -460,7 +469,7 @@ cd Aaron-Intelligence
 python setup.py
 ```
 
-This installs **all 16 skills, the `capstone-researcher` agent, and the external skills**
+This installs **all 17 skills, the `capstone-researcher` agent, and the external skills**
 for all your projects. Then restart your AI assistant.
 
 | If you want to... | Run |
@@ -560,6 +569,7 @@ assistant loads it whenever your request matches what the skill is for.
 | A check that stops over-complicated designs | [`scope-guard`](plugins/aaeyron-core/skills/scope-guard/SKILL.md) |
 | Help deciding how much AI to use | [`ai-ladder`](plugins/aaeyron-core/skills/ai-ladder/SKILL.md) |
 | A launch checklist | [`ship-check`](plugins/aaeyron-core/skills/ship-check/SKILL.md) |
+| Continue a half-built app safely | [`resume-build`](plugins/aaeyron-core/skills/resume-build/SKILL.md) |
 | Safety and quality tests for an AI feature | the `aaeyron-llm` plugin ([`llm-feature-safety`](plugins/aaeyron-llm/skills/llm-feature-safety/SKILL.md), [`llm-eval`](plugins/aaeyron-llm/skills/llm-eval/SKILL.md)) |
 | Project planning: deadline, budget, running cost | the `aaeyron-strategy` plugin |
 | Clean, consistent UI/UX design and a design check | [`ui-ux-design`](plugins/aaeyron-behavior/skills/ui-ux-design/SKILL.md) (in the `aaeyron-behavior` plugin) |
@@ -620,6 +630,13 @@ What you'll see:
    that has passed.
 5. The building, one tested piece at a time.
 6. A final GO or NO-GO from `ship-check`.
+
+To continue a project that is already started, just say:
+
+> Continue building this app. Check what works first.
+
+You'll get a `PROGRESS.md` file, a short status with the results of each check, and one
+next step to approve.
 
 For research or a capstone paper, just ask:
 

@@ -12,7 +12,7 @@
     {
       "name": "aaeyron-core",
       "source": "./plugins/aaeyron-core",
-      "description": "Aaron Intelligence core: router, stack decider, AI ladder, scope guard, output auditor and ship check. Install this first."
+      "description": "Aaron Intelligence core: router, resume build for unfinished projects, stack decider, AI ladder, scope guard, output auditor and ship check. Install this first."
     },
     {
       "name": "aaeyron-strategy",
