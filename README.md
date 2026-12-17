@@ -18,6 +18,9 @@ step by step, the way an experienced developer would:
 7. build it in small, tested pieces,
 8. check the finished work before it reaches real users.
 
+Already started building? It can also **pick up a project that is partly done**: it checks
+what really works, writes down where things stand, fixes what's broken, and continues.
+
 It also helps with **research and BSIT capstone papers**: deep research based on
 [scite](https://scite.ai), a Review of Related Literature (RRL) with checked citations,
 a paper from title proposal to defense that matches the system you actually built, and
@@ -39,6 +42,7 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | See every skill and what it does | [All my skills](#all-my-skills) |
 | Read the exact instructions a skill gives the AI | the skill's `SKILL.md`, linked in [All my skills](#all-my-skills) |
 | See the full step-by-step workflow | [My workflow, step by step](#my-workflow-step-by-step) |
+| Continue a project I already started | [`resume-build`](plugins/aaeyron-core/skills/resume-build/SKILL.md): say *"Continue building this app. Check what works first."* |
 | Know which skill handles which job | [skill-map.md](plugins/aaeyron-core/skills/aaeyron-start/references/skill-map.md) |
 | See the questions asked for a new product | [core-questions.md](plugins/aaeyron-core/skills/aaeyron-start/references/core-questions.md) |
 | See the decision record it creates in my project | [DECISIONS.md template](plugins/aaeyron-core/skills/aaeyron-start/assets/DECISIONS.md) |
@@ -94,6 +98,7 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | **Design system** | One set of rules for colors, fonts, spacing, shapes and components, used the same way on every screen. |
 | **Design tokens** | The named values in a design system (like `primary` color or `medium` corner size), used in code instead of raw numbers. |
 | **`DECISIONS.md`** | A file Aaron Intelligence creates in your project. It records what was decided and why, so the assistant remembers it next time. |
+| **`PROGRESS.md`** | A file `resume-build` keeps in your project. It shows what works, what's broken, what's half done and the next steps, so a new chat can continue where the last one stopped. |
 
 ---
 
@@ -158,7 +163,7 @@ It looks at five things and writes them down:
 | How much AI? | level L0 (none) to L6 (train your own model) |
 | What kind of data? | public, personal (names, emails, location), or sensitive (health, money, minors, IDs) |
 | How many users? | a demo or hackathon, real users, or a live product run by a team |
-| How big is the job? | tiny, one feature, or a whole new product |
+| How big is the job? | tiny, one feature, a whole new product, or an unfinished project to continue |
 
 ### Step 2: Ask only the questions that matter
 
