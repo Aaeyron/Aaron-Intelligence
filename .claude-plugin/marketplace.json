@@ -17,7 +17,7 @@
     {
       "name": "aaeyron-strategy",
       "source": "./plugins/aaeyron-strategy",
-      "description": "Aaron Intelligence strategy: feasibility and sustainability (cost, maintainability, green) checks."
+      "description": "Aaron Intelligence quality and strategy: is it worth building (viability), can it be built (feasibility), can it be paid for and maintained (sustainability), does it keep working (reliability), and is personal data handled lawfully (privacy, RA 10173)."
     },
     {
       "name": "aaeyron-llm",

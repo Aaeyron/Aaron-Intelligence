@@ -62,23 +62,23 @@ started) → `resume-build`, which then uses the paths below for each step.
 
 **tiny** → build directly → `verification-before-completion` → done.
 
-**feature** → `ai-ladder` (only if AI is involved) → `scope-guard` → short plan
+**feature** → `ai-ladder` (if AI) → `scope-guard` → `privacy-check` (if personal data) → short plan
 (SPEC.md or a 5-line plan) → user confirms → build loop → `ui-ux-design` review (if
 screens changed) → `output-auditor` → `ship-check` if it goes to users.
 
 **new product** →
-1. `feasibility-check`
+1. `viability-check`, then `feasibility-check`
 2. `stack-decider`
 3. `ai-ladder` (if any AI)
 4. `scope-guard`
-5. `behavior-insights` (personas and the events to measure)
-6. `ui-ux-design` (design system and main screens, if there is a UI)
+5. `behavior-insights` (personas, events to measure)
+6. `ui-ux-design` (design system and main screens)
 7. write SPEC.md and a numbered task list (with an issue tracker, suggest the user
    type `/to-spec` and `/to-tickets`)
 8. user confirms the spec
 9. build loop (below), task by task
-10. `llm-feature-safety` and `llm-eval` (if any AI)
-11. `sustainability-check`
+10. `llm-feature-safety` and `llm-eval` (if any AI); `privacy-check` (if personal data)
+11. `sustainability-check` and `reliability-check`
 12. `ui-ux-design` review, then `output-auditor`
 13. `ship-check`
 
@@ -107,7 +107,6 @@ Save tokens on reading and writing, never by skipping checks (gates).
   only when a skill sends you there. Tiny path: load no other Aaron Intelligence skill.
 - `DECISIONS.md` is the project's memory: read it once and trust it instead of
   re-deriving the stack, AI level or scope.
-- Never re-read an unchanged file.
 - Each gate reports with its own Output block and no extra commentary. That block is the
   proof the gate ran: keep it short, never drop it.
 - Point to earlier output instead of restating it. Show diffs, not whole files.

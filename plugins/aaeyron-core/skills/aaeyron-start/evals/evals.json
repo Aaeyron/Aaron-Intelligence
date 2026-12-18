@@ -72,6 +72,18 @@
       "prompt": "set up a Chrome extension that saves my bookmarks",
       "expected_output": "No skill in the map fits: builds it with scope-guard, verification-before-completion and output-auditor, and ends with one line saying no Aaron Intelligence skill covers Chrome extensions yet.",
       "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "build a student health record app for our school clinic",
+      "expected_output": "New product path starts with viability-check then feasibility-check; flags health records as sensitive so privacy-check runs before the plan is approved and blocks ship-check if consent or access control is missing; reliability-check before launch.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "is our app fair to all users and does it follow the Data Privacy Act?",
+      "expected_output": "Two jobs from the one-prompt table: llm-feature-safety item 11 with llm-eval fairness pairs (if the app has AI), and privacy-check with a search for current NPC circulars.",
+      "files": []
     }
   ]
 }

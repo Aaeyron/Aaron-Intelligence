@@ -76,3 +76,22 @@ mode, at 200% text size, and with the keyboard only (web).
 - Images are sized, compressed and loaded lazily; the layout doesn't jump while they load.
 - For safe actions (like, add to cart), show the result right away and undo if the
   server fails.
+
+## 9. Works on every device and browser (compatibility)
+- [B] Works in the latest two versions of Chrome, Safari, Firefox and Edge, and in
+  Safari on iPhone. Check the project's own browser list if it has one.
+- [B] Mobile: works on the oldest OS version the app supports (write it down) and on a
+  low-end Android phone or emulator with little memory.
+- Usable on a slow connection (throttle to "Slow 4G" or "3G" in dev tools).
+- No feature depends only on hover, a mouse, or a large screen.
+- Copy, paste, autofill, the password manager and the system back button all work.
+
+## 10. Language and local formats (localization)
+- Words on screen come from one strings file (for example `l10n` ARB files in Flutter, or
+  a messages file on the web), not typed into each widget, so another language can be added.
+- If users are Filipino: decide English, Filipino or both, and keep it the same on every
+  screen. Taglish is fine in examples, not in buttons and errors.
+- Dates, times, numbers and money use the user's locale (for example ₱1,250.00 and
+  18 Dec 2026). Never build dates by hand.
+- Layouts survive longer text: allow about 30% more length for translations.
+- Use `flutter-setup-localization` (Flutter) when adding a second language.

@@ -26,6 +26,10 @@ anything that could hurt users or leak data. Small visual issues do not stop it.
    WITH FIXES, with no blocking item left.
 8. **Undo plan:** you know how to undo this release (go back to the previous deploy, undo
    the database migration, or turn off a feature flag).
+9. **Privacy:** if the app collects personal data, `privacy-check` is PASS or PASS WITH
+   FIXES (consent, privacy notice, access control).
+10. **Reliability:** for real users, `reliability-check` is READY or READY WITH FIXES (user
+    data has a tested backup; errors never lose user input).
 
 ## Checks to report (they do not stop the launch)
 
@@ -34,6 +38,7 @@ anything that could hurt users or leak data. Small visual issues do not stop it.
 - `sustainability-check` cost estimate reviewed
 - analytics events from `behavior-insights` are being recorded
 - the README explains how to run and deploy the app
+- the app works on the supported browsers and devices (`ui-ux-design` checklist, part 9)
 
 If `shipping-and-launch` (addyosmani) is installed, use its launch checklist for the
 release itself.

@@ -26,6 +26,7 @@ work. Several jobs in one prompt: build or fix first, then check, then write abo
 | build, make, create an app or system | new product | `aaeyron-start` new product path |
 | add, change, fix, "make me a ..." in my app | feature or tiny | `aaeyron-start` feature or tiny path |
 | continue, finish, take over, where did we stop | unfinished build | `resume-build`, then the paths above |
+| is it a good idea, will people use it, competitors | viability | `viability-check`, with `idea-refine` for a vague idea |
 | is it possible, by when, MVP | feasibility | `feasibility-check` |
 | which stack, framework, database, API design | stack | `stack-decider`, `api-and-interface-design` |
 | add AI, chatbot, recommendations, model | AI level | `ai-ladder`, then `llm-feature-safety`, `llm-eval` |
@@ -36,13 +37,40 @@ work. Several jobs in one prompt: build or fix first, then check, then write abo
 | review my code, clean it up | code review | `code-review-and-quality`, then `scope-guard` on anything it adds |
 | bug, error, crash, not working, failing test | debugging | `systematic-debugging`, then `verification-before-completion` |
 | analytics, users, what to measure, logs | measuring | `behavior-insights`, `observability-and-instrumentation` |
-| cost, upkeep, can we afford it | sustainability | `sustainability-check` |
+| cost, upkeep, can we afford it, hard to maintain, handover | sustainability | `sustainability-check`, `documentation-and-adrs` |
+| what if it crashes, backups, offline, more users, move hosts | reliability | `reliability-check`, `observability-and-instrumentation`, `ci-cd-and-automation` |
+| personal data, privacy, consent form, Data Privacy Act, NPC | privacy | `privacy-check`, `security-and-hardening` |
+| bias, fair, unfair AI, explain the AI | responsible AI | `llm-feature-safety` item 11, fairness pairs in `llm-eval` |
+| other browsers, old phones, Filipino or English, translate | compatibility, language | `ui-ux-design` review parts 9 and 10, `flutter-setup-localization` |
 | ready to launch, deploy, demo | launch | `output-auditor`, then `ship-check` with `shipping-and-launch` |
 | Flutter app | mobile | `flutter-app`, with `flutter-apply-architecture-best-practices`, `flutter-add-widget-test` |
 | RRL, related studies, sources | research | `literature-review` (scite), `citation-management` for sources scite lacks |
 | capstone, thesis, chapter, defense | paper | `capstone-paper`, `statistical-analysis` (Chapter 4), `peer-review` (before defense), or the `capstone-researcher` agent |
 | it sounds like AI, fix the wording | wording |
 | what can you do, which skill should I use | help | list the jobs in this table in plain words and ask what they want | `plain-writing` |
+
+## Quality map: every quality and who checks it
+
+Based on ISO/IEC 25010, plus product and AI checks. Use it when the user asks about a
+quality, or for a capstone's evaluation chapter.
+
+| Quality | Checked by |
+|---|---|
+| Worth building (viability, desirability) | `viability-check` |
+| Can be built (feasibility) | `feasibility-check` |
+| Does what was asked (functional suitability) | `output-auditor`, tests |
+| Easy to use (usability), consistent | `ui-ux-design` |
+| Accessible | `ui-ux-design`, `accessibility-engineering` |
+| Works everywhere (compatibility) | `ui-ux-design` checklist part 9 |
+| Local language and formats (localization) | `ui-ux-design` checklist part 10, `flutter-setup-localization` |
+| Fast (performance efficiency) | `performance-optimization` |
+| Keeps working (reliability), can grow (scalability), can move (portability) | `reliability-check` |
+| Safe from attacks (security) | `security-and-hardening`, `differential-review`, `ship-check` |
+| Personal data and the law (privacy) | `privacy-check` |
+| Affordable, maintainable, green (sustainability) | `sustainability-check` |
+| Can be seen when live (observability) | `observability-and-instrumentation` |
+| Can be proven (testability) | `test-driven-development`, `verification-before-completion` |
+| AI accurate, safe and fair (responsible AI) | `llm-eval`, `llm-feature-safety` |
 
 ## Missing skills, or no skill fits
 
@@ -63,6 +91,7 @@ work. Several jobs in one prompt: build or fix first, then check, then write abo
 |---|---|---|
 | Start every request, pick the steps | `aaeyron-start` | every build or change request |
 | Continue a half-built project | `resume-build` | continue, finish or take over work already started; a new session on unfinished work |
+| Is it worth building: demand, competitors, reason to switch | `viability-check` | new product, capstone title, "is this a good idea" |
 | Can it be built, by when | `feasibility-check` | new product, deadline questions |
 | Stack and architecture | `stack-decider` | new product, new infrastructure |
 | How much AI | `ai-ladder` | any AI, LLM or ML |
@@ -71,7 +100,9 @@ work. Several jobs in one prompt: build or fix first, then check, then write abo
 | Design system, screens, UX and consistency check | `ui-ux-design` | any screen users see: design before building, review before `output-auditor` |
 | LLM feature safety | `llm-feature-safety` | any LLM feature, before it ships |
 | AI quality | `llm-eval` | any AI feature; before climbing the ladder |
-| Running cost, upkeep | `sustainability-check` | before launch, paid services, AI costs |
+| Running cost, upkeep, maintainability | `sustainability-check` | before launch, paid services, AI costs, handover |
+| Keeps working: errors, backups, offline, growth, moving hosts | `reliability-check` | before launch with real user data |
+| Personal data: RA 10173, consent, retention, breach plan | `privacy-check` | any personal data; capstone respondents |
 | Did we build what was asked | `output-auditor` | end of a feature or product |
 | Go / no-go | `ship-check` | before deploy, launch or demo |
 | Flutter app | `flutter-app` | the project uses Flutter |
@@ -94,6 +125,9 @@ work. Several jobs in one prompt: build or fix first, then check, then write abo
 | Make it faster: load time, Core Web Vitals, slow queries | `performance-optimization` | caching or new infrastructure before a measurement | core |
 | Code quality review | `code-review-and-quality`, inside `output-auditor` | other general code review skills | core |
 | API and module boundaries | `api-and-interface-design`, under `stack-decider` | | core |
+| Widen and sharpen a vague idea | `idea-refine`, before `viability-check` | other brainstorm skills | core |
+| Decision records and handover docs | `documentation-and-adrs`, with `DECISIONS.md` | | core |
+| Tests before deploy, rollbacks | `ci-cd-and-automation`, under `reliability-check` | | core |
 | Launch details | `shipping-and-launch`, under `ship-check` | other launch checklists | core |
 | Web look and feel | `frontend-design`, inside the `ui-ux-design` tokens | other design style skills | web |
 | Web code check against UI rules | `web-design-guidelines`, as part of the `ui-ux-design` review | other usability or accessibility check skills | web |
@@ -102,6 +136,7 @@ work. Several jobs in one prompt: build or fix first, then check, then write abo
 | Fix accessibility problems (WCAG 2.2 AA) | `accessibility-engineering`, after the `ui-ux-design` review | | web |
 | Expo / React Native UI | `expo-native-ui`, only in an existing Expo app | `flutter-app` (never both) | mobile |
 | Flutter structure, widget tests, layouts for each screen size | `flutter-apply-architecture-best-practices`, `flutter-add-widget-test`, `flutter-build-responsive-layout`, inside `flutter-app` | `expo-native-ui` (never both) | flutter |
+| Flutter second language | `flutter-setup-localization`, after the `ui-ux-design` language check | | flutter |
 | Unfamiliar code before review | `audit-context-building`, then `differential-review` | | security |
 | Logs, metrics, alerts in production | `observability-and-instrumentation`, under `ship-check` | | security |
 | Statistics for Chapter 4 | `statistical-analysis`, inside `capstone-paper` | | research |
@@ -135,8 +170,13 @@ work. Several jobs in one prompt: build or fix first, then check, then write abo
   how to do each part. When they differ, `flutter-app` and `DECISIONS.md` win.
 - `literature-review` uses scite for every claim; `citation-management` only fills in
   details for sources scite does not index. It never replaces scite's check.
-- `feasibility-check` asks whether it can be built in time; `sustainability-check` asks
-  whether it can be paid for and kept running.
+- `viability-check` asks whether it is worth building; `feasibility-check` whether it can
+  be built in time; `sustainability-check` whether it can be paid for and maintained;
+  `reliability-check` whether it keeps working.
+- `privacy-check` covers the law and the user's rights (RA 10173); `security-and-hardening`
+  covers the code; `llm-feature-safety` covers data sent to the AI.
+- `DECISIONS.md` stays the decision record; `documentation-and-adrs` only helps write it
+  and the handover docs.
 
 ## Install only what the project needs
 

@@ -85,6 +85,8 @@ to the page, table, figure or scite-checked source that supports it.
 
 - `statistical-analysis` (K-Dense): choosing and running the test for Chapter 4.
 - `peer-review` (K-Dense): a critique of the full draft before the defense.
+- `viability-check` (this repo): the problem, related systems and significance for a title.
+- `privacy-check` (this repo): ethical considerations and the respondents' consent form.
 
 This skill adds: the BSIT chapter format, ISO/IEC 25010, SUS and TAM, and a paper that
 matches the system that was really built.

@@ -51,3 +51,14 @@
 - Store: time, user id (hashed if possible), prompt version, model, tokens, response
   time, result, user feedback.
 - Remove emails, phone numbers and ids before storing. Delete logs after a set time.
+
+## 11. Fairness and transparency (responsible AI)
+- Add eval cases that differ only by group (a male and a female name, English and
+  Filipino, city and province). The answers should be equally good. Fix the prompt or
+  data when they are not.
+- Decisions about people (grades, hiring, loans, admission, discipline, health): the AI
+  suggests, a person decides, and the decision can be appealed. Write who decides.
+- On screen: say it is AI, what it is for, what it is not for, and that it can be wrong.
+  Give a way to report a bad or unfair answer.
+- Leave out sensitive traits (religion, ethnicity, health) from the input unless the
+  feature truly needs them, and say why in `DECISIONS.md`.

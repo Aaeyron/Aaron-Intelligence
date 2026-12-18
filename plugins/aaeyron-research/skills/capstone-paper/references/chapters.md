@@ -98,6 +98,20 @@ Find and cite the original source of each with scite.
   maintainability, flexibility (was portability), safety.
 - Use the edition the school asks for. Usually rated on a 5 point Likert scale by IT
   experts and end users. Cite the ISO standard itself as an official source.
+- Evidence for each characteristic from the Aaron Intelligence checks (use their Output
+  blocks in Chapter 3 or 4, alongside the survey):
+
+| Characteristic | Evidence from |
+|---|---|
+| Functional suitability | `output-auditor`, tests |
+| Performance efficiency | `performance-optimization` measurements |
+| Compatibility | `ui-ux-design` checklist part 9 (browsers, devices) |
+| Usability / interaction capability | `ui-ux-design` review, SUS |
+| Reliability | `reliability-check` |
+| Security | `security-and-hardening`, `ship-check`, `privacy-check` |
+| Maintainability | `sustainability-check` (upkeep and maintainability) |
+| Portability / flexibility | `reliability-check` (moving out plan) |
+| Safety (2023) | `llm-feature-safety` for AI features, `privacy-check` |
 
 **System Usability Scale (SUS).** 10 statements, 1 to 5 scale. Score: for odd items
 subtract 1; for even items subtract the answer from 5; add them and multiply by 2.5

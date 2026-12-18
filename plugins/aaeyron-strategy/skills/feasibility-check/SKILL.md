@@ -40,6 +40,7 @@ proves the risky part works or shows it does not. Spikes run first.
 ## Open source helpers
 
 - `/grill-me` (Matt Pocock, typed by the user): a longer interview when the idea is unclear.
+- `viability-check` (this repo) runs first: is the idea worth building at all?
 
 This skill adds: the five risk ratings and the cut down MVP.
 

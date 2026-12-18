@@ -1,6 +1,6 @@
 ---
 name: llm-feature-safety
-description: Safety baseline for any LLM, chatbot, RAG, agent or AI feature inside a web or mobile app. Use when designing or reviewing such a feature, before it ships, or when the user asks "is the chatbot safe", or about prompt injection, AI security, data privacy with LLMs, or guardrails.
+description: Safety baseline for any LLM, chatbot, RAG, agent or AI feature inside a web or mobile app. Use when designing or reviewing such a feature, before it ships, or when the user asks "is the chatbot safe", or about prompt injection, AI security, privacy, bias, fairness or guardrails.
 ---
 
 # llm-feature-safety
@@ -35,14 +35,20 @@ each item are in `references/checklist.md`; read it when building or reviewing.
    firmer refusals, and a person reviewing where mistakes could cause harm.
 10. **Logs.** Log prompts, outputs, tool calls and costs for fixing problems, with
     personal data removed and a time limit on how long logs are kept.
+11. **Fair and open (responsible AI).** Test answers across user groups (names, gender,
+    language, region, Taglish) in `llm-eval` and fix gaps. The AI never makes the final
+    call on a person (grades, hiring, loans, admission, discipline): a person decides and
+    the user can appeal. Explain in plain words what the AI does, what it can't do, and
+    that it can be wrong. Do not feed it sensitive traits unless the feature needs them.
 
 ## Open source helpers
 
 - `security-and-hardening` (addyosmani): the app around the LLM: input, login, keys, data.
 - `differential-review` (Trail of Bits): security review of each change.
+- `privacy-check` (this repo): consent and the privacy notice for data sent to the AI.
 
 This skill adds: the risks only LLM features have (prompt injection, data leaks through
-the model, unsafe output, runaway cost).
+the model, unsafe output, runaway cost, unfair answers).
 
 ## Output
 

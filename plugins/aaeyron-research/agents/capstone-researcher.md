@@ -36,7 +36,8 @@ they actually built, in plain words they can explain and defend.
 
 If installed, use `statistical-analysis` for Chapter 4 tests, `peer-review` for a final
 critique, and `citation-management` for sources scite does not index (the `research`
-install profile).
+install profile). Use `viability-check` for title proposals and `privacy-check` for the
+ethics section and consent form.
 
 ## Rules you never break
 

@@ -18,8 +18,11 @@ prompt can hold several jobs: its Step 0 splits them and the skill map routes ea
 | scope-guard | plugins/aaeyron-core/skills/scope-guard/SKILL.md | before approving a plan; when adding infrastructure |
 | output-auditor | plugins/aaeyron-core/skills/output-auditor/SKILL.md | after building, before claiming done |
 | ship-check | plugins/aaeyron-core/skills/ship-check/SKILL.md | before deploy, launch or demo |
+| viability-check | plugins/aaeyron-strategy/skills/viability-check/SKILL.md | is the idea worth building: demand, competitors |
 | feasibility-check | plugins/aaeyron-strategy/skills/feasibility-check/SKILL.md | new product, deadline questions |
-| sustainability-check | plugins/aaeyron-strategy/skills/sustainability-check/SKILL.md | running cost, maintenance, footprint |
+| sustainability-check | plugins/aaeyron-strategy/skills/sustainability-check/SKILL.md | running cost, maintainability, footprint |
+| reliability-check | plugins/aaeyron-strategy/skills/reliability-check/SKILL.md | errors, backups, offline, growth, moving hosts |
+| privacy-check | plugins/aaeyron-strategy/skills/privacy-check/SKILL.md | personal data, consent, Data Privacy Act (RA 10173) |
 | llm-feature-safety | plugins/aaeyron-llm/skills/llm-feature-safety/SKILL.md | designing or reviewing an LLM feature |
 | llm-eval | plugins/aaeyron-llm/skills/llm-eval/SKILL.md | measuring AI quality, before shipping AI |
 | behavior-insights | plugins/aaeyron-behavior/skills/behavior-insights/SKILL.md | personas, analytics, user reactions |

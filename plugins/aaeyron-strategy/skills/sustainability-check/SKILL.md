@@ -6,7 +6,7 @@ description: Estimates the running cost, maintenance load and environmental foot
 # sustainability-check
 
 A product is not done if it cannot pay its bills, or if nobody can keep it running after
-the builder leaves. Check three things: money, upkeep and environmental impact.
+the builder leaves. Check three things: money, upkeep (maintainability) and environmental impact.
 
 ## 1. Money: monthly running cost
 
@@ -29,14 +29,18 @@ Ways to lower AI costs, cheapest first:
 - Group jobs that are not urgent and run them together.
 - Set a hard monthly spending limit and limits on requests per user.
 
-## 2. Upkeep: who keeps it running
+## 2. Upkeep and maintainability: who keeps it running
 
 - If the builder is gone, can one other person run, deploy and fix it using only the README?
 - How many libraries it depends on, and how many are no longer updated or still early
   versions (before 1.0).
 - Free plans that pause or end (projects that sleep when unused), and what happens then.
 - For client work: accounts are owned by the client or organization, not a personal account.
-- Backups, and how to restore them.
+- Backups, and how to restore them (tested in `reliability-check`).
+- Code health: a linter runs in CI; tests cover the main flows; no file so long or
+  tangled that only its author can change it (`code-review-and-quality` finds these).
+- Handover: the README explains setup, deploy and common fixes; big decisions are in
+  `DECISIONS.md` so the next person knows why.
 
 ## 3. Environmental impact: greener choices
 
@@ -49,15 +53,17 @@ Ways to lower AI costs, cheapest first:
 ## Open source helpers
 
 - `performance-optimization` (addyosmani): make it use less compute before paying for more.
+- `documentation-and-adrs` (addyosmani): handover docs and decision records.
+- `code-review-and-quality` (addyosmani): finds code that is hard to maintain.
 
-This skill adds: monthly cost, upkeep and environmental impact, in numbers.
+This skill adds: monthly cost, upkeep, maintainability and environmental impact, in numbers.
 
 ## Output
 
 ```
 Monthly cost (at <N> users): ~<amount>, biggest driver: <item>
 Cost risks: <list>, with limits set: yes/no
-Maintenance risks: <list>
+Maintenance risks: <list>, handover ready: yes/no
 Greener / cheaper options: <list>
 ```
 

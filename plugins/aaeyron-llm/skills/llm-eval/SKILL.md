@@ -14,7 +14,9 @@ are also the proof `ai-ladder` and `scope-guard` need before anything gets more 
    - normal cases (most of them),
    - unusual cases (empty, very long, another language, Taglish, typos),
    - attack cases (prompt injection, off-topic requests, requests the feature must refuse),
-   - cases where the right answer is "I don't know" or "not in our data".
+   - cases where the right answer is "I don't know" or "not in our data",
+   - fairness pairs: the same case with a different name, gender or language; answers
+     should be equally good.
 2. For each one, write the **expected answer**, or the **criteria** a good answer meets.
 3. Save them as `evals/<feature>.jsonl` in the project, one case per line:
    `{"id": "...", "input": ..., "expected": ..., "criteria": ["..."], "tags": ["edge"]}`

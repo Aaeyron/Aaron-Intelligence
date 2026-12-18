@@ -1,7 +1,7 @@
 {
   "_comment": "The 'hands' of Aaron Intelligence: one curated upstream skill per job. 'ref' is a branch, tag or commit. Replace 'main' with a commit SHA to pin (python external-skills/install.py --pin does it for you). Check each repo's LICENSE before redistributing anything; this repo installs them, it does not copy them. 'user_only': the skill sets disable-model-invocation, so Claude cannot call it; the user types /<skill>. 'profile': which install profile brings the skill; core is always included.",
   "profiles": {
-    "core": "always: clarify, slices, TDD, debugging, verification, security (diff review and hardening), performance, code quality, API design, launch",
+    "core": "always: clarify, slices, TDD, debugging, verification, security (diff review and hardening), performance, code quality, API design, idea refining, decision docs, CI/CD, launch",
     "web": "Classification product is web or both",
     "mobile": "product is mobile or both and the app uses Expo",
     "ml": "ai-ladder reached L5 or L6",
@@ -225,6 +225,35 @@
       "repo": "K-Dense-AI/scientific-agent-skills",
       "ref": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
       "profile": "research",
+      "optional": true
+    },
+    {
+      "slot": "idea",
+      "skill": "idea-refine",
+      "repo": "addyosmani/agent-skills",
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "profile": "core"
+    },
+    {
+      "slot": "docs",
+      "skill": "documentation-and-adrs",
+      "repo": "addyosmani/agent-skills",
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "profile": "core"
+    },
+    {
+      "slot": "ci-cd",
+      "skill": "ci-cd-and-automation",
+      "repo": "addyosmani/agent-skills",
+      "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "profile": "core"
+    },
+    {
+      "slot": "flutter-localization",
+      "skill": "flutter-setup-localization",
+      "repo": "flutter/skills",
+      "ref": "0ffe36981289c0c551426036efe4b0c72cd8717d",
+      "profile": "flutter",
       "optional": true
     }
   ]

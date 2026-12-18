@@ -83,8 +83,19 @@ SECTIONS = [
               "A quick check of tests, secrets, user data, design and a way to undo the release."),
          ]),
      ]),
-    ("plan", "2. Plan, cost and upkeep", "Use these before you build, or when money and time matter.",
+    ("plan", "2. Plan and quality checks",
+     "Use these before you build, and before real users arrive: is it worth it, can we build "
+     "it, can we afford it, will it keep working, and is personal data handled lawfully.",
      [
+         ("viability-check", "Is the idea worth building? Demand, competitors, the reason to switch.", [
+             ("/viability-check is a QR attendance app for our school a good capstone idea?",
+              "The problem in one sentence, real competitors with links, the one reason to "
+              "switch, and a cheap test to run before coding."),
+             ("/viability-check who are the competitors of our clinic appointment system?",
+              "3 to 6 real related systems with sources, ready for the RRL and significance."),
+             ("/viability-check will students actually use our canteen pre-order app?",
+              "A plan to prove it: 5 short user talks or a sign-up count, with a pass mark."),
+         ]),
          ("feasibility-check", "Can it be built with your time, people and budget?", [
              ("/feasibility-check can 3 students build a food delivery app in 8 weeks?",
               "Five risk ratings and a cut-down MVP that fits the deadline."),
@@ -96,6 +107,26 @@ SECTIONS = [
               "A monthly cost estimate per service, and cheaper options."),
              ("/sustainability-check who will maintain this after we graduate?",
               "An upkeep plan: what needs care, how often, and how to make it easier."),
+             ("/sustainability-check is our code easy for the next team to maintain?",
+              "Code health and handover check: linter, tests on main flows, README, decisions."),
+         ]),
+         ("reliability-check", "Keeps working: errors, backups, offline, growth, moving hosts.", [
+             ("/reliability-check we launch next week. What if it crashes?",
+              "READY or NOT READY: error handling, backups with a tested restore, alerts, "
+              "tests before deploy, and a rollback plan."),
+             ("/reliability-check our app is used where the signal is weak",
+              "Time limits, offline data, saving actions to send later, no double submits."),
+             ("/reliability-check will our app handle 10,000 users?",
+              "A growth plan: the first limit you will hit, the sign to watch, what to do then."),
+         ]),
+         ("privacy-check", "Personal data and the Data Privacy Act of 2012 (RA 10173).", [
+             ("/privacy-check our app collects student names, ID numbers and grades",
+              "A data map, fields to cut, consent and privacy notice, access control, "
+              "how long to keep it, and a breach plan."),
+             ("/privacy-check make a consent form for our survey of senior high students",
+              "An informed consent form, with parent or guardian consent for minors."),
+             ("/privacy-check write the privacy notice for our app",
+              "A plain-words privacy notice from the template, filled in for your app."),
          ]),
      ]),
     ("design", "3. Design and users", "Use these for screens, parts of screens, and the people who use them.",
@@ -112,6 +143,10 @@ SECTIONS = [
               "A cleaner layout, one main button, clear errors, and good contrast."),
              ("/ui-ux-design review my app screens for consistency and accessibility",
               "A checklist review. Items marked [B] block the launch until fixed."),
+             ("/ui-ux-design check it works on Safari, old Android phones and slow internet",
+              "The compatibility part of the review, with what to fix."),
+             ("/ui-ux-design make the app support Filipino and English",
+              "All words moved to one strings file, local date and money formats, room for longer text."),
          ]),
          ("behavior-insights", "Who your users are and what to measure.", [
              ("/behavior-insights who are the users of this app and what should we measure?",
@@ -127,6 +162,9 @@ SECTIONS = [
               "A safety list with what passes, what fails and how to fix it."),
              ("/llm-feature-safety is it safe to send student records to the AI?",
               "What data must never be sent, and a safer setup."),
+             ("/llm-feature-safety is our AI grader fair to every student?",
+              "Fairness tests across names, gender and language, and a rule that a teacher "
+              "makes the final grade, with a way to appeal."),
          ]),
          ("llm-eval", "Tests that measure if the AI is good enough.", [
              ("/llm-eval make a test set for our AI menu suggestions",
@@ -195,6 +233,10 @@ SECTIONS = [
               "Clicks through the real app and reports what breaks."),
              ("/statistical-analysis which test compares two groups' SUS scores?",
               "The right test, the steps to run it, and how to report it."),
+             ("/idea-refine I want to make something for tricycle drivers",
+              "Many options first, then the sharpest few, ready for viability-check."),
+             ("/documentation-and-adrs write the handover docs for this project",
+              "Setup, deploy and decision notes the next team can follow."),
          ]),
          (None, "Commands only you can type (the assistant cannot start these)", [
              ("/grill-me", "A deep interview about your app idea before planning."),
@@ -212,6 +254,9 @@ MANY_JOBS = [
      "ui-ux-design tokens, the build loop for each part, then the ui-ux-design review."),
     ("Add AI recommendations to my store and make sure they are safe.",
      "ai-ladder, the build loop, then llm-feature-safety and llm-eval."),
+    ("Our clinic app stores health records. Is it safe, legal and ready for real patients?",
+     "privacy-check (health records are sensitive), security-and-hardening, reliability-check, "
+     "then ship-check."),
     ("Review my whole app before the demo and tell me what to fix first.",
      "ui-ux-design review, output-auditor, then ship-check, sorted by what blocks the demo."),
 ]

@@ -8,21 +8,23 @@
 
 By [Aaron Seth Nagtalon (Aaeyron)](https://github.com/Aaeyron).
 
-**Quick navigation:** [Start here](#start-here-find-what-you-need) · [How it works](#how-it-works-the-brain-and-the-hands) · [Workflow](#my-workflow-step-by-step) · [All skills](#all-my-skills) · [Install](#one-line-copy-paste-done) · [VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal) · [Prompt examples (PDF)](#prompt-examples-pdf) · [How to use it](#how-to-use-it) · [Research](#research-and-capstone-papers-with-scite) · [Files](#whats-in-this-repo)
+**Quick navigation:** [Start here](#start-here-find-what-you-need) · [How it works](#how-it-works-the-brain-and-the-hands) · [Workflow](#my-workflow-step-by-step) · [All skills](#all-my-skills) · [Install](#one-line-copy-paste-done) · [VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal) · [Prompt examples (PDF)](#prompt-examples-pdf) · [How to use it](#how-to-use-it) · [Research](#research-and-capstone-papers-with-scite) · [Quality checks](#quality-checks-everything-it-checks) · [Files](#whats-in-this-repo)
 
 You type a short request like *"build a booking app"* or *"add an AI chatbot to my school
 portal"*. Aaron Intelligence then guides your AI coding assistant through the whole job,
 step by step, the way an experienced developer would:
 
 1. understand what you really want,
-2. check if it can be built in your time and budget,
+2. check if it's worth building and if it can be built in your time and budget,
 3. pick simple, proven tools,
 4. use only as much AI as the feature truly needs,
 5. stop the project from growing too big or too complicated,
 6. design clean, consistent screens using Google's Material 3, Apple's design rules and
    accessibility standards,
 7. build it in small, tested pieces,
-8. check the finished work before it reaches real users.
+8. check the finished work before it reaches real users: speed, security, privacy
+   (Data Privacy Act), reliability, cost and every other quality in
+   [Quality checks](#quality-checks-everything-it-checks).
 
 Already started building? It can also **pick up a project that is partly done**: it checks
 what really works, writes down where things stand, fixes what's broken, and continues.
@@ -48,6 +50,8 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 | Install everything with one command | [The quick way](#the-quick-way-one-command-for-everything): `python setup.py` |
 | Use only some of the skills in my own workflow | [Use only the parts you want](#use-only-the-parts-you-want) |
 | See how it designs clean, consistent screens | [How it designs](#how-it-designs-clean-and-consistent-screens) |
+| See every quality it checks (ISO/IEC 25010, privacy, AI) | [Quality checks](#quality-checks-everything-it-checks) |
+| Get a privacy notice or capstone consent form template | [ra10173-checklist.md](plugins/aaeyron-strategy/skills/privacy-check/references/ra10173-checklist.md) |
 | See every skill and what it does | [All my skills](#all-my-skills) |
 | Read the exact instructions a skill gives the AI | the skill's `SKILL.md`, linked in [All my skills](#all-my-skills) |
 | See the full step-by-step workflow | [My workflow, step by step](#my-workflow-step-by-step) |
@@ -78,14 +82,15 @@ It works in **Claude Code**, and in any other AI coding assistant that supports 
 5. [The default tools (stack)](#the-default-tools-stack)
 6. [How it designs: clean and consistent screens](#how-it-designs-clean-and-consistent-screens)
 7. [Research and capstone papers (with scite)](#research-and-capstone-papers-with-scite)
-8. [All my skills](#all-my-skills)
-9. [The external skills it uses](#the-external-skills-it-uses-the-hands)
-10. [How to install](#how-to-install) (with a [step by step VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal))
-11. [Use only the parts you want](#use-only-the-parts-you-want)
-12. [Prompt examples (PDF)](#prompt-examples-pdf)
-13. [How to use it](#how-to-use-it)
-14. [Keeping it fast and cheap](#keeping-it-fast-and-cheap-token-budget)
-15. [What's in this repo](#whats-in-this-repo)
+8. [Quality checks](#quality-checks-everything-it-checks)
+9. [All my skills](#all-my-skills)
+10. [The external skills it uses](#the-external-skills-it-uses-the-hands)
+11. [How to install](#how-to-install) (with a [step by step VS Code guide](#step-by-step-set-it-up-in-vs-code-using-the-terminal))
+12. [Use only the parts you want](#use-only-the-parts-you-want)
+13. [Prompt examples (PDF)](#prompt-examples-pdf)
+14. [How to use it](#how-to-use-it)
+15. [Keeping it fast and cheap](#keeping-it-fast-and-cheap-token-budget)
+16. [What's in this repo](#whats-in-this-repo)
 
 <sub>[Back to top](#aaron-intelligence-ai)</sub>
 
@@ -207,7 +212,8 @@ reads `PROGRESS.md` and continues from there.
 **Tiny job** (one file, an obvious fix): build it, check it works, done.
 
 **One feature** (one new capability in an existing app):
-decide the AI level (if AI is involved) → check it isn't too complicated → short plan →
+decide the AI level (if AI is involved) → check it isn't too complicated → check personal
+data (if any) → short plan →
 **you approve the plan** → build → design check (if screens changed) → check the result →
 launch check (if real users will see it).
 
@@ -215,7 +221,7 @@ launch check (if real users will see it).
 
 | # | Step | Skill used |
 |---|---|---|
-| 1 | Can it be built with your time, people and budget? Cut it down to an MVP. | `feasibility-check` |
+| 1 | Is it worth building? Real demand, competitors, the reason to switch. Then: can it be built with your time, people and budget? Cut it down to an MVP. | `viability-check`, `feasibility-check` |
 | 2 | Choose the tools (stack). | `stack-decider` |
 | 3 | Decide how much AI is needed. | `ai-ladder` |
 | 4 | Remove anything too complicated for now. | `scope-guard` |
@@ -224,8 +230,8 @@ launch check (if real users will see it).
 | 7 | Write the plan (`SPEC.md`) and a numbered task list. | |
 | 8 | **You approve the plan.** | |
 | 9 | Build it, one task at a time (see Step 4). | external skills |
-| 10 | Make the AI features safe and test their quality. | `llm-feature-safety`, `llm-eval` |
-| 11 | Check the monthly cost and upkeep. | `sustainability-check` |
+| 10 | Make the AI features safe, fair and accurate. Check personal data against the Data Privacy Act. | `llm-feature-safety`, `llm-eval`, `privacy-check` |
+| 11 | Check the monthly cost and upkeep, then that it keeps working: backups, errors, offline, growth. | `sustainability-check`, `reliability-check` |
 | 12 | Check the design, ease of use and consistency of every screen. | `ui-ux-design` |
 | 13 | Compare what was built with what was asked. | `output-auditor` |
 | 14 | Final go / no-go before launch. | `ship-check` |
@@ -257,8 +263,9 @@ For each task in the list:
   in plain words so you can trust it or spot what's missing.
 - **`ship-check`** is the final gate. It **blocks** the launch if tests fail, secret keys
   are exposed, user data isn't protected, the security review finds a problem, the design
-  check found a blocking problem, AI features haven't passed their safety and quality checks, or there's no way to undo the
-  release. Small cosmetic issues are reported but do not block.
+  check found a blocking problem, AI features haven't passed their safety and quality checks,
+  personal data has no consent or protection (`privacy-check`), user data has no tested
+  backup (`reliability-check`), or there's no way to undo the release. Small cosmetic issues are reported but do not block.
 
 <sub>[Back to top](#aaron-intelligence-ai)</sub>
 
@@ -446,6 +453,41 @@ the key papers and understand every sentence, because you will defend it.
 
 ---
 
+## Quality checks: everything it checks
+
+A good app is more than "it works". Aaron Intelligence checks every quality below, based
+on **ISO/IEC 25010** (the software quality standard BSIT panels use) plus product, privacy
+and AI checks. My own skills make the decision; open source skills do the detailed work.
+
+| Quality | The question | My skill | Open source helpers |
+|---|---|---|---|
+| **Viability** | Is it worth building? Do people want it? Who are the competitors? | `viability-check` | `idea-refine` |
+| **Feasibility** | Can it be built with this time, team and budget? | `feasibility-check` | `/grill-me` |
+| **Functional suitability** | Does it do what was asked? | `output-auditor` | `code-review-and-quality`, `verification-before-completion` |
+| **Usability and consistency** | Is it easy to use, and does every screen match? | `ui-ux-design` | `frontend-design`, `web-design-guidelines` |
+| **Accessibility** | Can people with disabilities use it? | `ui-ux-design` | `accessibility-engineering` |
+| **Compatibility** | Does it work on other browsers, old phones, slow internet? | `ui-ux-design` (checklist part 9) | `webapp-testing` |
+| **Localization** | Filipino or English, local dates and ₱ money formats? | `ui-ux-design` (checklist part 10) | `flutter-setup-localization` |
+| **Performance** | Is it fast? | `ship-check`, `sustainability-check` | `performance-optimization` |
+| **Reliability** | Does it keep working? Errors, backups that restore, offline use | `reliability-check` | `observability-and-instrumentation`, `ci-cd-and-automation` |
+| **Scalability** | Can it handle more users later, and when do we act? | `reliability-check` (growth plan) | `performance-optimization` |
+| **Portability** | Can we move to another host without a rewrite? | `reliability-check` (moving out plan) | `documentation-and-adrs` |
+| **Security** | Is it safe from attacks and leaks? | `ship-check` | `security-and-hardening`, `differential-review` |
+| **Privacy** | Does it follow the Data Privacy Act (RA 10173)? Consent, notice, deletion | `privacy-check` | `security-and-hardening` |
+| **Sustainability** | Can we pay for it and keep it running? Is it green? | `sustainability-check` | `performance-optimization` |
+| **Maintainability** | Can someone else fix it after we leave? | `sustainability-check` | `documentation-and-adrs`, `code-review-and-quality` |
+| **Observability** | Can we see what's wrong when it's live? | `reliability-check` | `observability-and-instrumentation` |
+| **Testability** | Can we prove it works? | the build loop | `test-driven-development`, `verification-before-completion` |
+| **AI quality** | Is the AI accurate enough? | `llm-eval` | |
+| **Responsible AI** | Is the AI safe, fair to every group, and honest about being AI? | `llm-feature-safety` | `security-and-hardening` |
+
+For a capstone, these checks also give evidence for each ISO/IEC 25010 characteristic in
+Chapter 4 (see `capstone-paper`).
+
+<sub>[Back to top](#aaron-intelligence-ai)</sub>
+
+---
+
 ## All my skills
 
 | Plugin | Skill | What it does, in plain words |
@@ -457,8 +499,11 @@ the key papers and understand every sentence, because you will defend it.
 | | [`scope-guard`](plugins/aaeyron-core/skills/scope-guard/SKILL.md) | Stops the project from becoming more complicated than it needs to be. |
 | | [`output-auditor`](plugins/aaeyron-core/skills/output-auditor/SKILL.md) | Checks that what the AI built matches what you asked for, and explains it simply. |
 | | [`ship-check`](plugins/aaeyron-core/skills/ship-check/SKILL.md) | The final checklist before launch. Says GO or NO-GO. |
-| **aaeyron-strategy** | [`feasibility-check`](plugins/aaeyron-strategy/skills/feasibility-check/SKILL.md) | Can this be built by these people, by this date, for this budget? Cuts it down to an MVP. |
-| | [`sustainability-check`](plugins/aaeyron-strategy/skills/sustainability-check/SKILL.md) | Estimates the monthly running cost and upkeep, and suggests cheaper and greener options. |
+| **aaeyron-strategy** | [`viability-check`](plugins/aaeyron-strategy/skills/viability-check/SKILL.md) | Is the idea worth building? Real demand, competitors with sources, the one reason users would switch, and a cheap test before coding. |
+| | [`feasibility-check`](plugins/aaeyron-strategy/skills/feasibility-check/SKILL.md) | Can this be built by these people, by this date, for this budget? Cuts it down to an MVP. |
+| | [`sustainability-check`](plugins/aaeyron-strategy/skills/sustainability-check/SKILL.md) | Estimates the monthly running cost and upkeep, checks that others can maintain it, and suggests cheaper and greener options. |
+| | [`reliability-check`](plugins/aaeyron-strategy/skills/reliability-check/SKILL.md) | Checks that the app keeps working: errors, backups that really restore, offline use, outside services failing, alerts, plus a growth plan and a moving-out plan. |
+| | [`privacy-check`](plugins/aaeyron-strategy/skills/privacy-check/SKILL.md) | Checks personal data against the Philippine Data Privacy Act (RA 10173): consent, privacy notice, keeping only what's needed, deletion, breach plan. Includes a privacy notice and a capstone consent form template. |
 | **aaeyron-llm** | [`llm-feature-safety`](plugins/aaeyron-llm/skills/llm-feature-safety/SKILL.md) | A safety checklist for any AI feature: protects against tricky inputs, data leaks and wrong answers. |
 | | [`llm-eval`](plugins/aaeyron-llm/skills/llm-eval/SKILL.md) | Builds a small test set for an AI feature and sets the score it must reach before launch. |
 | **aaeyron-behavior** | [`behavior-insights`](plugins/aaeyron-behavior/skills/behavior-insights/SKILL.md) | Describes who will use the app, predicts how they'll really behave, and decides what to measure. |
@@ -507,6 +552,10 @@ The full list, with exact versions, is in [`external-skills/skills.json`](extern
 | Statistics for Chapter 4 | `statistical-analysis` | K-Dense |
 | Critique the paper before the defense | `peer-review` | K-Dense |
 | Source details scite doesn't have (books, local theses) | `citation-management` | K-Dense |
+| Widen and sharpen a vague idea | `idea-refine` | addyosmani |
+| Decision records and handover docs | `documentation-and-adrs` | addyosmani |
+| Tests before every deploy, rollbacks | `ci-cd-and-automation` | addyosmani |
+| Add a second language to a Flutter app | `flutter-setup-localization` | Flutter team |
 | Write new skills | `skill-creator` | Anthropic |
 
 <sub>[Back to top](#aaron-intelligence-ai)</sub>
@@ -611,7 +660,7 @@ cd Aaron-Intelligence
 python setup.py
 ```
 
-This installs **all 17 skills, the `capstone-researcher` agent, and the external skills**
+This installs **all 20 skills, the `capstone-researcher` agent, and the external skills**
 for all your projects. Then restart your AI assistant.
 
 | If you want to... | Run |
@@ -718,7 +767,7 @@ assistant loads it whenever your request matches what the skill is for.
 | A launch checklist | [`ship-check`](plugins/aaeyron-core/skills/ship-check/SKILL.md) |
 | Continue a half-built app safely | [`resume-build`](plugins/aaeyron-core/skills/resume-build/SKILL.md) |
 | Safety and quality tests for an AI feature | the `aaeyron-llm` plugin ([`llm-feature-safety`](plugins/aaeyron-llm/skills/llm-feature-safety/SKILL.md), [`llm-eval`](plugins/aaeyron-llm/skills/llm-eval/SKILL.md)) |
-| Project planning: deadline, budget, running cost | the `aaeyron-strategy` plugin |
+| Quality and planning checks: worth building, deadline, budget, running cost, reliability, privacy | the `aaeyron-strategy` plugin |
 | Clean, consistent UI/UX design and a design check | [`ui-ux-design`](plugins/aaeyron-behavior/skills/ui-ux-design/SKILL.md) (in the `aaeyron-behavior` plugin) |
 | Research, an RRL or a capstone paper | the `aaeyron-research` plugin (plus scite) |
 | User personas and analytics | the `aaeyron-behavior` plugin |
@@ -771,12 +820,13 @@ It lists ready-to-use prompts for every skill, with what you get back. For examp
 | `/resume-build continue building this app, check what works first` | A `PROGRESS.md` file and one next step to approve. |
 | `/ship-check are we ready to launch on Friday?` | GO or NO-GO, with what blocks it. |
 | `/capstone-paper write Chapter 3 based on our system` | Methods that match the system you really built. |
+| `/privacy-check make a consent form for our survey` | An informed consent form, with guardian consent for minors. |
 
 Inside the PDF:
 
 1. How to use a skill (plain words, `/skill-name`, or `/plugin:skill-name`)
 2. Start, build and continue
-3. Plan, cost and upkeep
+3. Plan and quality checks (worth it, can we build it, cost, reliability, privacy)
 4. Design and users
 5. AI features
 6. Mobile apps
